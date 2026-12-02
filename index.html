@@ -431,7 +431,9 @@
      (.cover-bg / .hslide-bg, injected by the script from the same
      src), darkened so the sharp foreground stays the focus and the
      card still reads as one full, designed image area. Without JS
-     the area simply rests on the dark background above. */
+     the area simply rests on the dark background above.
+     Social Media cards are the one exception — see the rule right
+     after the cover rules below. */
   .work-media .cover-bg,
   .work-media .hslide-bg{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
@@ -448,6 +450,19 @@
   .work-media>img:not(.cover-bg):not(.hslide-bg):not(.hslide){
     position:relative;z-index:2;
   }
+  /* Social Media exception: these covers are portrait social posts
+     (4:5 / near-square), and the contain treatment above shrank each
+     post into a narrow pillar in the middle of the wide 3:2 frame,
+     flanked by dark blurred bars — the posts looked broken. Social
+     covers and their hover slides fill the frame edge to edge
+     again, exactly as they did before the no-crop change, and the
+     blurred backdrops are hidden for these cards because a filled
+     frame leaves nothing around the image for them to fill. The
+     full, uncropped post still shows in the project's own gallery. */
+  .work-card[data-cat="social"] .work-media>img:not(.cover-bg):not(.hslide-bg):not(.hslide),
+  .work-card[data-cat="social"] .work-media .hslide{object-fit:cover}
+  .work-card[data-cat="social"] .work-media .cover-bg,
+  .work-card[data-cat="social"] .work-media .hslide-bg{display:none}
   .work-media::after{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
     background:linear-gradient(180deg,rgba(13,43,39,0) 55%,rgba(9,18,24,.5) 100%);
