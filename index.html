@@ -609,6 +609,61 @@
   .svc ul{margin:14px 0 0;padding:0;list-style:none}
   .svc li{font-size:13.5px;color:var(--muted);padding:5px 0 5px 18px;position:relative}
   .svc li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+  /* Services motion — each card gets: (1) a staggered fade/slide-up
+     entrance when the shared reveal observer adds .in, (2) a very
+     gentle continuous float, and (3) a hover/tap lift with a mint
+     glow and a small icon pop. The float animates the standalone
+     `translate` property so it never fights the entrance/hover
+     `transform`. Entrance hidden state applies only when JS runs
+     (html.js-reveal), so no-JS visitors always see the cards. */
+  #services .svc{
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .38s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .38s ease;
+    animation:svcFloat 7s ease-in-out infinite;
+    animation-delay:var(--fd,-.2s);
+  }
+  #services .svc-icon{transition:transform .4s cubic-bezier(.34,1.45,.5,1),box-shadow .35s ease}
+  /* Stagger: entrance delay (--d) and out-of-sync float phase (--fd,
+     negative so each card starts mid-bob, out of sync with the rest) */
+  #services .svc-grid .svc:nth-child(1){--d:0s;--fd:-.2s}
+  #services .svc-grid .svc:nth-child(2){--d:.09s;--fd:-1.35s}
+  #services .svc-grid .svc:nth-child(3){--d:.18s;--fd:-2.5s}
+  #services .svc-grid .svc:nth-child(4){--d:.27s;--fd:-3.65s}
+  #services .svc-grid .svc:nth-child(5){--d:.36s;--fd:-4.8s}
+  #services .svc-grid .svc:nth-child(6){--d:.45s;--fd:-5.95s}
+  @keyframes svcFloat{
+    0%,100%{translate:0 0}
+    50%{translate:0 -4px}
+  }
+  @keyframes svcIn{
+    from{opacity:0;transform:translateY(26px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  html.js-reveal #services .svc{opacity:0}
+  html.js-reveal #services .svc.in{
+    opacity:1;
+    animation:svcIn .7s cubic-bezier(.22,.61,.21,1) var(--d,0s) backwards,
+              svcFloat 7s ease-in-out var(--fd,-.2s) infinite;
+  }
+  @media (hover:hover) and (pointer:fine){
+    #services .svc:hover{
+      transform:translateY(-7px);
+      border-color:rgba(63,208,186,.55);
+      box-shadow:0 18px 34px rgba(0,0,0,.5),0 0 0 1px rgba(63,208,186,.14),0 0 22px rgba(49,184,164,.30);
+    }
+    #services .svc:hover .svc-icon{
+      transform:scale(1.12) rotate(-6deg);
+      box-shadow:0 0 16px rgba(49,184,164,.45);
+    }
+  }
+  #services .svc:active{transform:translateY(-2px) scale(.985);transition-duration:.12s}
+  #services .svc:active .svc-icon{transform:scale(.94) rotate(3deg);transition-duration:.12s}
+  @media (prefers-reduced-motion: reduce){
+    #services .svc,#services .svc-icon{animation:none;transition:none}
+    html.js-reveal #services .svc{opacity:1}
+    #services .svc:hover,#services .svc:active{transform:none;box-shadow:none}
+    #services .svc:hover .svc-icon,#services .svc:active .svc-icon{transform:none;box-shadow:none}
+  }
 
   /* Skills — tool cards matching the reference layout */
   .skills-head{text-align:center;max-width:640px;margin:0 auto 46px}
