@@ -1381,7 +1381,7 @@
       <article class="work-card reveal" data-cat="logo" data-project="hibrayer">
         <div class="work-media">
           <img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="Hibrayer 2026 — hybrid Arabic typography compositions" loading="lazy" />
-          <span class="badge">+17 media</span>
+          <span class="badge">▶ Video · +18 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -1996,7 +1996,7 @@
     bouklet:      ['assets/b420c96e74de.webp', 'assets/b420c96e74de.webp', 'assets/bf84e2c4cfe1.webp', 'assets/9602413c7e27.webp'],
     skincare:     ['assets/ba51b3eef10a.webp', 'assets/1d9730e705a9.webp', 'assets/12dc94dcf02b.webp', 'assets/5a8d2ae4606a.webp', 'assets/f4d09157e0cd.webp', 'assets/d64b5d58a47c.webp', 'assets/50bdf9ec6e86.webp', 'assets/d64b5d58a47c.webp', 'assets/50bdf9ec6e86.webp'],
     sketches:     ['assets/d1f0a14d68dc.webp', 'assets/27b0d9d26933.webp', 'assets/33740e8bfd6f.webp', 'assets/55c750f7f5e0.webp', 'assets/58b03dfdd33a.webp'],
-    hibrayer:     ['assets/d324a4d84a29.webp', 'assets/0ad80c85ec2d.webp', 'assets/2dde45769c80.webp', 'assets/5446e19412ea.webp', 'assets/e9ab583ba58b.webp', 'assets/387f41299e9b.webp', 'assets/6ab6a8599ca7.webp', 'assets/833ce8da4aa3.webp', 'assets/632b018685eb.webp', 'assets/02d6aa00c213.webp', 'assets/0ad80c85ec2d.webp', 'assets/2dde45769c80.webp', 'assets/5446e19412ea.webp', 'assets/e9ab583ba58b.webp', 'assets/387f41299e9b.webp', 'assets/6ab6a8599ca7.webp', 'assets/833ce8da4aa3.webp', 'assets/632b018685eb.webp'],
+    hibrayer:     ['assets/fa1b5d3064c0.webp', 'assets/d324a4d84a29.webp', 'assets/0ad80c85ec2d.webp', 'assets/2dde45769c80.webp', 'assets/5446e19412ea.webp', 'assets/e9ab583ba58b.webp', 'assets/387f41299e9b.webp', 'assets/6ab6a8599ca7.webp', 'assets/833ce8da4aa3.webp', 'assets/632b018685eb.webp', 'assets/02d6aa00c213.webp', 'assets/0ad80c85ec2d.webp', 'assets/2dde45769c80.webp', 'assets/5446e19412ea.webp', 'assets/e9ab583ba58b.webp', 'assets/387f41299e9b.webp', 'assets/6ab6a8599ca7.webp', 'assets/833ce8da4aa3.webp', 'assets/632b018685eb.webp'],
     hibrayer2025: ['assets/dd99becac35a.webp', 'assets/41fbd5671d1a.webp', 'assets/487adc0b86e0.webp', 'assets/12188e3544ed.webp', 'assets/b071fb5862f6.webp', 'assets/ac9ac182bdfe.webp', 'assets/a7fa3542b4e5.webp', 'assets/5ef6f3153c91.webp', 'assets/60499bdf2ccd.webp', 'assets/158d26c70161.webp', 'assets/222bccc014ca.webp', 'assets/0e69580fcb5e.webp', 'assets/2b5042a1e336.webp'],
     kaas:         ['assets/665f54460a4b.webp', 'assets/70bb8c1353a2.webp', 'assets/f23d4cff88a2.webp', 'assets/8f96c6e7c703.webp'],
     khubza:       ['assets/b0ea55682972.webp', 'assets/7b04460eb5ca.webp', 'assets/faa39684397a.webp', 'assets/8ae83d9d397d.webp', 'assets/23a1a333995e.webp'],
@@ -2022,7 +2022,14 @@
     // The Kaizen film: the same treatment — a single self-hosted
     // clip as the kaizen gallery's first item, its poster frame
     // (kaizen-poster.webp) being the gallery still at that index.
-    kaizen: ['assets/videos/sketches-07.mp4']
+    kaizen: ['assets/videos/sketches-07.mp4'],
+    // The Hibrayer 2026 logo-animation film: the same treatment —
+    // a single self-hosted clip as the hibrayer gallery's first
+    // item, its poster frame (hibrayer2026-poster.webp, the final
+    // filled logo) being the gallery still at that index. This
+    // project has no external video page, so there is no fallback
+    // link entry for it below.
+    hibrayer: ['assets/videos/sketches-08.mp4']
   };
   var GALLERY_LINKS = {
     sketches: ['https://www.tiktok.com/@dena.belal.higazy/video/7489172895227251976', 'https://www.tiktok.com/@dena.belal.higazy/video/7488768334620527880', 'https://www.tiktok.com/@dena.belal.higazy/video/7488748257942752530', 'https://www.tiktok.com/@dena.belal.higazy/video/7493999337018592519', 'https://www.tiktok.com/@dena.belal.higazy/video/7494003334429281554'],
@@ -2185,9 +2192,13 @@
     gThumbs.setAttribute('data-slug', slug);
     GALLERIES[slug].forEach(function(src, i) {
       var link = (GALLERY_LINKS[slug] || [])[i];
+      // An item is a video when it has a self-hosted clip; the
+      // external watch link (when the project has one) only drives
+      // the fallback link under the stage.
+      var isVid = link || (GALLERY_VIDEOS[slug] || [])[i];
       var b = document.createElement('button');
       b.type = 'button';
-      if (link) {
+      if (isVid) {
         // Video thumbnail: clicking selects the item and starts its
         // self-hosted clip playing inline in the stage — the page
         // never navigates away (the watch link under the stage is
@@ -2202,10 +2213,10 @@
       im.alt = '';
       im.loading = 'lazy';
       b.appendChild(im);
-      if (link) b.appendChild(playBadge());
+      if (isVid) b.appendChild(playBadge());
       b.addEventListener('click', function() {
         gShow(i);
-        if (link) gPlayCurrent();
+        if (isVid) gPlayCurrent();
       });
       gThumbs.appendChild(b);
     });
@@ -2557,6 +2568,10 @@
       pvIndex = 0;
       pvImgs.forEach(function(src, i) {
         var link = (GALLERY_LINKS[pvSlug] || [])[i];
+        // An item is a video when it has a self-hosted clip; the
+        // external watch link (when the project has one) only
+        // drives the fallback link under the stage.
+        var isVid = link || (GALLERY_VIDEOS[pvSlug] || [])[i];
         // Video items (the TikTok sketches) are buttons, not links:
         // clicking one loads that video's self-hosted clip into the
         // stage above and plays it inline; the "Watch on TikTok"
@@ -2564,28 +2579,28 @@
         // itself.
         var tb = document.createElement('button');
         tb.type = 'button';
-        tb.setAttribute('aria-label', link ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) : 'Show image ' + (i + 1));
+        tb.setAttribute('aria-label', isVid ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) : 'Show image ' + (i + 1));
         var tim = document.createElement('img');
         tim.src = src; tim.alt = ''; tim.loading = 'lazy';
         tb.appendChild(tim);
-        if (link) tb.appendChild(playBadge());
+        if (isVid) tb.appendChild(playBadge());
         tb.addEventListener('click', function() {
           pvShow(i);
-          if (link) pvPlayCurrent();
+          if (isVid) pvPlayCurrent();
         });
         pvThumbs.appendChild(tb);
         var gb = document.createElement('button');
         gb.type = 'button';
-        gb.setAttribute('aria-label', link ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) + ' of ' + pvTitle : 'View image ' + (i + 1) + ' of ' + pvTitle);
+        gb.setAttribute('aria-label', isVid ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) + ' of ' + pvTitle : 'View image ' + (i + 1) + ' of ' + pvTitle);
         var gim = document.createElement('img');
         gim.src = src;
         gim.alt = pvTitle + ' — gallery image ' + (i + 1);
         gim.loading = 'lazy';
         gb.appendChild(gim);
-        if (link) gb.appendChild(playBadge());
+        if (isVid) gb.appendChild(playBadge());
         gb.addEventListener('click', function() {
           pvShow(i);
-          if (link) pvPlayCurrent();
+          if (isVid) pvPlayCurrent();
           pvStage.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
         });
         pvGrid.appendChild(gb);
