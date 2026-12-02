@@ -1227,10 +1227,10 @@
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Karka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
 
-      <article class="work-card reveal featured" data-cat="presentation" data-project="healthcare" data-video="https://vimeo.com/1250113457?share=copy&fl=sv&fe=ci">
+      <article class="work-card reveal featured" data-cat="presentation" data-project="healthcare">
         <div class="work-media">
           <img width="578" height="727" decoding="async" src="assets/2e9784b1d385.webp" alt="Healthcare rebranding — hospital billboard in warm orange with Arabic typography" loading="lazy" />
-          <span class="badge">▶ Video · +18 media</span>
+          <span class="badge">▶ Video · +19 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -2004,7 +2004,7 @@
   // image gallery (cover first, then every gallery image from the project).
   var GALLERIES = {
     karka:        ['assets/f15d4e7862ff.webp', 'assets/5d5530d19376.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
-    healthcare:   ['assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp', 'assets/4ff6f1eb1b73.webp'],
+    healthcare:   ['assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp', 'assets/4ff6f1eb1b73.webp'],
     solvia:       ['assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/9269f23120e8.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     luppo:        ['assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
     nabd:         ['assets/8142bec783ca.webp', 'assets/fb5280f937f4.webp', 'assets/f438a4cd8e59.webp', 'assets/61e5d711da11.webp', 'assets/16f4ac09a64a.webp', 'assets/1dfa59030708.webp', 'assets/1a3a2e51534f.webp', 'assets/6518cca3d536.webp', 'assets/e209619e8d29.webp', 'assets/c37f603e3f66.webp', 'assets/25c6dc7c3723.webp', 'assets/37a8ed842344.webp', 'assets/78a6e466042e.webp', 'assets/4347e05648fe.webp'],
@@ -2032,11 +2032,40 @@
   // kept only as the "Watch on TikTok" fallback link under the stage.
   // Projects absent here keep the plain image behaviour everywhere.
   var GALLERY_VIDEOS = {
-    sketches: ['assets/videos/sketches-01.mp4', 'assets/videos/sketches-02.mp4', 'assets/videos/sketches-03.mp4', 'assets/videos/sketches-04.mp4', 'assets/videos/sketches-05.mp4']
+    sketches: ['assets/videos/sketches-01.mp4', 'assets/videos/sketches-02.mp4', 'assets/videos/sketches-03.mp4', 'assets/videos/sketches-04.mp4', 'assets/videos/sketches-05.mp4'],
+    // The Al Rehab Hospital film: a single self-hosted clip as the
+    // healthcare gallery's first item (its poster frame is the
+    // gallery still at the same index); later indices stay unset,
+    // so those items keep the plain image behaviour.
+    healthcare: ['assets/videos/sketches-06.mp4']
   };
   var GALLERY_LINKS = {
-    sketches: ['https://www.tiktok.com/@dena.belal.higazy/video/7489172895227251976', 'https://www.tiktok.com/@dena.belal.higazy/video/7488768334620527880', 'https://www.tiktok.com/@dena.belal.higazy/video/7488748257942752530', 'https://www.tiktok.com/@dena.belal.higazy/video/7493999337018592519', 'https://www.tiktok.com/@dena.belal.higazy/video/7494003334429281554']
+    sketches: ['https://www.tiktok.com/@dena.belal.higazy/video/7489172895227251976', 'https://www.tiktok.com/@dena.belal.higazy/video/7488768334620527880', 'https://www.tiktok.com/@dena.belal.higazy/video/7488748257942752530', 'https://www.tiktok.com/@dena.belal.higazy/video/7493999337018592519', 'https://www.tiktok.com/@dena.belal.higazy/video/7494003334429281554'],
+    // Fallback for the hospital film: the same video on Vimeo,
+    // offered as the "Watch on Vimeo" link under the stage.
+    healthcare: ['https://vimeo.com/1250113457?share=copy&fl=sv&fe=ci']
   };
+  // Video items are announced by what they are: the sketches are
+  // "sketch videos", any other project's clip is just a "video".
+  function videoNoun(slug) { return slug === 'sketches' ? 'sketch video' : 'video'; }
+  // Point a stage's fallback link at a video's canonical page and
+  // label it for the host it opens (TikTok for the sketches, Vimeo
+  // for the hospital film). data-host lets the language switcher
+  // re-label the link in Arabic without losing which host it is.
+  function setFallback(linkEl, url) {
+    var host = url.indexOf('vimeo.com') > -1 ? 'vimeo' : 'tiktok';
+    linkEl.href = url;
+    linkEl.setAttribute('data-host', host);
+    linkEl.textContent = host === 'vimeo' ? 'Watch on Vimeo ↗' : 'Watch on TikTok ↗';
+  }
+  // Keep a stage play button's label true to the current project:
+  // "Play this sketch video" only for the sketches themselves.
+  function setPlayLabel(btn, slug) {
+    if (!btn) return;
+    var kind = slug === 'sketches' ? 'sketch' : 'video';
+    btn.setAttribute('data-play-kind', kind);
+    btn.setAttribute('aria-label', kind === 'sketch' ? 'Play this sketch video' : 'Play this video');
+  }
   function playBadge(big) {
     var s = document.createElement('span');
     s.className = 'thumb-play';
@@ -2127,8 +2156,9 @@
     var gLink = gLinks ? gLinks[gIndex] : null;
     var gVids = GALLERY_VIDEOS[gCurrent];
     if (gPlayBtn) gPlayBtn.hidden = !(gVids && gVids[gIndex]);
+    if (gVids && gVids[gIndex]) setPlayLabel(gPlayBtn, gCurrent);
     if (gFallback && gFallbackLink) {
-      if (gLink) { gFallbackLink.href = gLink; gFallback.hidden = false; }
+      if (gLink) { setFallback(gFallbackLink, gLink); gFallback.hidden = false; }
       else { gFallback.hidden = true; }
     }
     var multi = imgs.length > 1;
@@ -2163,6 +2193,7 @@
     if (video) { gVideoLink.href = video; gVideo.hidden = false; }
     else { gVideo.hidden = true; }
     gThumbs.innerHTML = '';
+    gThumbs.setAttribute('data-slug', slug);
     GALLERIES[slug].forEach(function(src, i) {
       var link = (GALLERY_LINKS[slug] || [])[i];
       var b = document.createElement('button');
@@ -2173,7 +2204,7 @@
         // never navigates away (the watch link under the stage is
         // the fallback for opening TikTok itself).
         b.setAttribute('data-video-thumb', '');
-        b.setAttribute('aria-label', 'Play sketch video ' + (i + 1));
+        b.setAttribute('aria-label', 'Play ' + videoNoun(slug) + ' ' + (i + 1));
       } else {
         b.setAttribute('aria-label', 'Show image ' + (i + 1));
       }
@@ -2485,8 +2516,9 @@
     var pvLink = pvLinks ? pvLinks[pvIndex] : null;
     var pvVids = GALLERY_VIDEOS[pvCurrent];
     if (pvPlayBtn) pvPlayBtn.hidden = !(pvVids && pvVids[pvIndex]);
+    if (pvVids && pvVids[pvIndex]) setPlayLabel(pvPlayBtn, pvCurrent);
     if (pvFallback && pvFallbackLink) {
-      if (pvLink) { pvFallbackLink.href = pvLink; pvFallback.hidden = false; }
+      if (pvLink) { setFallback(pvFallbackLink, pvLink); pvFallback.hidden = false; }
       else { pvFallback.hidden = true; }
     }
     var multi = pvImgs.length > 1;
@@ -2553,7 +2585,7 @@
         // itself.
         var tb = document.createElement('button');
         tb.type = 'button';
-        tb.setAttribute('aria-label', link ? 'Play sketch video ' + (i + 1) : 'Show image ' + (i + 1));
+        tb.setAttribute('aria-label', link ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) : 'Show image ' + (i + 1));
         var tim = document.createElement('img');
         tim.src = src; tim.alt = ''; tim.loading = 'lazy';
         tb.appendChild(tim);
@@ -2565,7 +2597,7 @@
         pvThumbs.appendChild(tb);
         var gb = document.createElement('button');
         gb.type = 'button';
-        gb.setAttribute('aria-label', link ? 'Play sketch video ' + (i + 1) + ' of ' + pvTitle : 'View image ' + (i + 1) + ' of ' + pvTitle);
+        gb.setAttribute('aria-label', link ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) + ' of ' + pvTitle : 'View image ' + (i + 1) + ' of ' + pvTitle);
         var gim = document.createElement('img');
         gim.src = src;
         gim.alt = pvTitle + ' — gallery image ' + (i + 1);
@@ -2933,7 +2965,7 @@
     emailSmall:'راسلني في أي وقت', waSmall:'واتساب وتيليجرام', chatBtn:'تحدّث على واتساب ↗',
     footer:'© 2026 Dina Belall Higazy. جميع الحقوق محفوظة.',
     cursor:'دخول', video:'شاهد فيديو المشروع ↗',
-    watchTikTok:'المشاهدة على تيك توك ↗', playSketch:'تشغيل فيديو الاسكتش', stopVideo:'إيقاف الفيديو', playSketchN:'تشغيل فيديو الاسكتش ',
+    watchTikTok:'المشاهدة على تيك توك ↗', watchVimeo:'المشاهدة على فيميو ↗', playSketch:'تشغيل فيديو الاسكتش', playVideo:'تشغيل هذا الفيديو', stopVideo:'إيقاف الفيديو', playSketchN:'تشغيل فيديو الاسكتش ', playVideoN:'تشغيل الفيديو ',
     pvBack:'رجوع للبورتفوليو', pvGallery:'معرض المشروع',
     openPage:'فتح صفحة مشروع ', openPageSuffix:'',
     burger:'فتح القائمة', showFor:'عرض تفاصيل ', hideFor:'إخفاء تفاصيل ', showImage:'عرض الصورة '
@@ -2969,7 +3001,7 @@
     contactLead: txt($('#contact .lead')),
     footer: txt($('footer .foot p')),
     cursor: txt($('#cursorDot span')), video: txt($('#galleryVideoLink')),
-    watchTikTok: txt($('#galleryFallbackLink')), playSketch: 'Play this sketch video', stopVideo: 'Stop the video', playSketchN: 'Play sketch video ',
+    watchTikTok: txt($('#galleryFallbackLink')), watchVimeo: 'Watch on Vimeo ↗', playSketch: 'Play this sketch video', playVideo: 'Play this video', stopVideo: 'Stop the video', playSketchN: 'Play sketch video ', playVideoN: 'Play video ',
     pvBack: txt($('#pvBackText')), pvGallery: txt($('#pvGalleryTitle')),
     openPage: 'Open the project page for ', openPageSuffix: '',
     burger: 'Open menu', showFor: 'Show details for ', hideFor: 'Hide details for ', showImage: 'Show image '
@@ -3106,11 +3138,16 @@
     setText($('footer .foot p'), S.footer);
     setText($('#cursorDot span'), S.cursor);
     setText($('#galleryVideoLink'), S.video);
-    setText($('#galleryFallbackLink'), S.watchTikTok);
-    setText($('#pvFallbackLink'), S.watchTikTok);
+    // Fallback links keep the label of the host they open (TikTok
+    // for the sketches, Vimeo for the hospital film) — the main
+    // script stamps data-host on the link whenever it is pointed
+    // at a video's canonical page.
+    [$('#galleryFallbackLink'), $('#pvFallbackLink')].forEach(function(a){
+      if (a) setText(a, a.getAttribute('data-host') === 'vimeo' ? S.watchVimeo : S.watchTikTok);
+    });
     var playBtnG = $('#galleryPlay'), playBtnP = $('#pvPlay'), stopBtnG = $('#galleryStop'), stopBtnP = $('#pvStop');
-    if (playBtnG) playBtnG.setAttribute('aria-label', S.playSketch);
-    if (playBtnP) playBtnP.setAttribute('aria-label', S.playSketch);
+    if (playBtnG) playBtnG.setAttribute('aria-label', playBtnG.getAttribute('data-play-kind') === 'video' ? S.playVideo : S.playSketch);
+    if (playBtnP) playBtnP.setAttribute('aria-label', playBtnP.getAttribute('data-play-kind') === 'video' ? S.playVideo : S.playSketch);
     if (stopBtnG) stopBtnG.setAttribute('aria-label', S.stopVideo);
     if (stopBtnP) stopBtnP.setAttribute('aria-label', S.stopVideo);
     var burger = $('#burger');
@@ -3194,7 +3231,8 @@
   if (gThumbs && 'MutationObserver' in window) {
     new MutationObserver(function(){
       if (current !== 'ar') return;
-      $$('button', gThumbs).forEach(function(b, i){ b.setAttribute('aria-label', (b.hasAttribute('data-video-thumb') ? STR_AR.playSketchN : STR_AR.showImage) + (i + 1)); });
+      var gSlug = gThumbs.getAttribute('data-slug');
+      $$('button', gThumbs).forEach(function(b, i){ b.setAttribute('aria-label', (b.hasAttribute('data-video-thumb') ? (gSlug === 'sketches' ? STR_AR.playSketchN : STR_AR.playVideoN) : STR_AR.showImage) + (i + 1)); });
     }).observe(gThumbs, { childList: true });
   }
 
