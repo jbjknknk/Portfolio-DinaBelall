@@ -401,17 +401,21 @@
   .lead{color:var(--muted);max-width:720px;margin:0}
   /* Scroll reveal — scroll-linked and proportional: the script
      continuously sets each element's --rp (reveal progress, 0–1)
-     and --rpy (its matching rise offset) from how much of the
-     element is actually inside the viewport at that moment, and
-     opacity / transform below are computed straight from them.
-     An element fades in gradually across its entry travel, rests
-     at full opacity while fully in view, and fades back out
-     gradually as it leaves — top or bottom — reaching invisible
-     only as its last slice exits; scrolling back retraces the
-     same path in reverse. The hidden state applies only when JS
-     runs (html.js-reveal is set by the inline head script), so
-     no-JS visitors see all content at once, and reduced-motion
-     users get everything statically with no fading at all. */
+     and --rpy (its matching rise offset) from the element's own
+     visible fraction — how much of it is inside the visible area
+     below the fixed header at that moment, measured on its layout
+     box so its own rise never feeds back into the measurement —
+     and opacity / transform below are computed straight from
+     them. An element fades in gradually across its entry travel,
+     rests at full opacity while fully inside the visible area
+     wherever it sits, and fades back out gradually from the first
+     pixel as it leaves — top or bottom, identically — reaching
+     invisible only as its last slice exits; scrolling back
+     retraces the same path in reverse. The hidden state applies
+     only when JS runs (html.js-reveal is set by the inline head
+     script), so no-JS visitors see all content at once, and
+     reduced-motion users get everything statically with no
+     fading at all. */
   .reveal{opacity:1}
   html.js-reveal .reveal{
     --rp:0;--rpy:28px;
@@ -2870,39 +2874,64 @@
   });
 
   // Scroll reveal — scroll-linked and proportional, in both
-  // directions. Each element's opacity (and slight rise) tracks how
-  // much of it is inside the viewport right now: entering, its
-  // visible fraction grows and it fades in gradually across that
-  // travel; fully in view, it rests at full opacity; leaving — top
-  // or bottom — the fraction shrinks and it fades back out
-  // gradually while part of it is still on screen, reaching
-  // invisible only as its last slice exits. Scrolling back retraces
-  // the same path. The fraction is measured against the smaller of
-  // the element's own height and the viewport height, so a block
-  // taller than the screen reaches full opacity once it fills the
-  // screen and holds it until it starts to leave. The script writes
-  // --rp / --rpy (which the CSS turns into opacity / translateY),
-  // eased toward the scroll-implied target in a rAF loop so the
-  // fade stays smooth between scroll events; the loop runs only
-  // while an element is near the viewport or still settling, and an
-  // observer with a small margin tracks which elements those are.
-  // Reduced-motion (and no-IntersectionObserver) rests everything
-  // fully visible instead.
+  // directions. Each element's opacity (and slight rise) is a pure
+  // function of the element's OWN visible fraction: the height of
+  // it currently inside the visible area divided by the smaller of
+  // its own height and the visible area's height. Entering, the
+  // fraction grows and it fades in gradually across that travel;
+  // fully inside the visible area it rests at exactly full opacity
+  // wherever it sits; leaving — top or bottom — the fraction
+  // shrinks and it fades back out gradually from the very first
+  // pixel that leaves, reaching invisible only as its last slice
+  // exits. Scrolling back retraces the same path. Two measurement
+  // details keep the fade identical at both edges:
+  //   1. The visible area starts BELOW the fixed header, not at
+  //      the top of the window — a slice sliding under the header
+  //      is already gone for the reader, so it no longer counts as
+  //      visible (counting it was what made top exits dim late).
+  //   2. The fraction is measured on the element's layout box, with
+  //      the element's own reveal rise ((1 - p) * 28px, the offset
+  //      currently applied to it) subtracted back off its painted
+  //      rect. Measuring the painted rect fed the fade back into
+  //      itself: sinking as it dimmed pushed a top-exiting element
+  //      back into view (so it barely dimmed) and pushed a
+  //      bottom-edge element further out (so even fully-on-screen
+  //      small elements sat over-dimmed).
+  // The eased fraction maps through a linear/smoothstep blend —
+  // 100% visible → 1.00, 75% → ~0.80, 50% → ~0.50, 25% → ~0.20,
+  // 0% → 0. The script writes --rp / --rpy (which the CSS turns
+  // into opacity / translateY), eased toward the scroll-implied
+  // target in a rAF loop so the fade stays smooth between scroll
+  // events; the loop runs only while an element is near the
+  // viewport or still settling, and an observer with a small
+  // margin tracks which elements those are. Reduced-motion (and
+  // no-IntersectionObserver) rests everything fully visible.
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var revealHeader = document.querySelector('header');
   function revealSet(el, p) {
     el._rp = p;
     el.style.setProperty('--rp', p.toFixed(3));
     el.style.setProperty('--rpy', ((1 - p) * 28).toFixed(1) + 'px');
   }
-  function revealTarget(el, vh) {
+  function revealTarget(el, vh, topEdge) {
     var r = el.getBoundingClientRect();
     if (r.height <= 0) return el._rpTarget; // hidden (e.g. filtered out): leave as-is
-    var vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    // Layout box: undo this element's own current reveal rise, so
+    // the measurement never includes the fade's own transform.
+    var shift = (1 - (el._rp || 0)) * 28;
+    var top = r.top - shift;
+    var bottom = r.bottom - shift;
+    var effH = vh - topEdge;
+    if (effH <= 0) effH = vh;
+    var vis = Math.min(bottom, vh) - Math.max(top, topEdge);
     if (vis <= 0) return 0;
-    var p = vis / Math.min(r.height, vh);
-    if (p > 1) p = 1;
-    // Smoothstep: the fade is gentlest at the very edges of travel
-    return p * p * (3 - 2 * p);
+    var p = vis / Math.min(r.height, effH);
+    if (p >= 1) return 1;
+    // Linear/smoothstep blend: dimming starts the moment any part
+    // leaves, stays proportional through the middle of the travel,
+    // and settles gently into invisible at the very end.
+    var s = p * p * (3 - 2 * p);
+    return (p + s) / 2;
   }
   revealEls.forEach(function(el){
     el._rp = 0; el._rpTarget = 0; el._rpNear = false;
@@ -2910,15 +2939,23 @@
   var revealTicking = false;
   function revealFrame() {
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    // Effective viewport top: the fixed header's bottom edge, so
+    // the top-exit fade is measured against the area the reader
+    // can actually see below the header.
+    var topEdge = 0;
+    if (revealHeader) {
+      var hr = revealHeader.getBoundingClientRect();
+      if (hr.height > 0 && hr.height < vh * 0.5) topEdge = Math.max(0, hr.bottom);
+    }
     var settled = true;
     for (var i = 0; i < revealEls.length; i++) {
       var el = revealEls[i];
-      if (el._rpNear) el._rpTarget = revealTarget(el, vh);
+      if (el._rpNear) el._rpTarget = revealTarget(el, vh, topEdge);
       if (el._rp === el._rpTarget) continue;
       settled = false;
       var diff = el._rpTarget - el._rp;
       if (Math.abs(diff) < 0.003) revealSet(el, el._rpTarget);
-      else revealSet(el, el._rp + diff * 0.22);
+      else revealSet(el, el._rp + diff * 0.3);
     }
     if (!settled) requestAnimationFrame(revealFrame);
     else revealTicking = false;
