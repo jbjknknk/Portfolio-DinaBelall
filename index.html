@@ -422,47 +422,23 @@
   .more-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
   .more-btn.expanded svg{transform:rotate(180deg)}
   .work-media{
-    border-radius:15px 15px 0 0;overflow:hidden;position:relative;aspect-ratio:3/2;background:#05090e;flex:none;isolation:isolate;
+    border-radius:15px 15px 0 0;overflow:hidden;position:relative;background:#05090e;flex:none;isolation:isolate;
   }
-  /* Cover images are shown in full with object-fit:contain so no
-     side is ever cropped (portrait, landscape and wide covers all
-     keep their edges). The area around the contained image is
-     filled by a blurred, scaled-up copy of the same image
-     (.cover-bg / .hslide-bg, injected by the script from the same
-     src), darkened so the sharp foreground stays the focus and the
-     card still reads as one full, designed image area. Without JS
-     the area simply rests on the dark background above.
-     Social Media cards are the one exception — see the rule right
-     after the cover rules below. */
-  .work-media .cover-bg,
-  .work-media .hslide-bg{
-    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    filter:blur(22px) brightness(.52) saturate(1.15);
-    transform:scale(1.22);pointer-events:none;
-  }
-  .work-media .cover-bg{z-index:0}
-  .work-media .hslide-bg{z-index:1;opacity:0;transition:opacity .45s ease}
-  .work-media .hslide-bg.on{opacity:1}
-  .work-media img{
-    width:100%;height:100%;object-fit:contain;
+  /* Adaptive framing — every card's image area takes its own cover
+     image's natural aspect ratio, in every section including Social
+     Media. The script sets the frame's aspect-ratio from the cover's
+     intrinsic dimensions (its width/height attributes, refined from
+     naturalWidth/naturalHeight once loaded), and the cover itself is
+     in normal flow at width:100% / height:auto, so the image fills
+     the card edge to edge at full size — landscape, portrait and
+     wide covers alike — with zero cropping, no letterbox bars and
+     no blurred backdrop copies. Cards in a grid row simply align to
+     the top (the grid already uses align-items:start), so rows of
+     mixed landscape/portrait covers sit gracefully. */
+  .work-media>img:not(.hslide){
+    position:relative;z-index:2;width:100%;height:auto;display:block;
     transition:transform .8s cubic-bezier(.22,.61,.21,1),filter .5s ease;
   }
-  .work-media>img:not(.cover-bg):not(.hslide-bg):not(.hslide){
-    position:relative;z-index:2;
-  }
-  /* Social Media exception: these covers are portrait social posts
-     (4:5 / near-square), and the contain treatment above shrank each
-     post into a narrow pillar in the middle of the wide 3:2 frame,
-     flanked by dark blurred bars — the posts looked broken. Social
-     covers and their hover slides fill the frame edge to edge
-     again, exactly as they did before the no-crop change, and the
-     blurred backdrops are hidden for these cards because a filled
-     frame leaves nothing around the image for them to fill. The
-     full, uncropped post still shows in the project's own gallery. */
-  .work-card[data-cat="social"] .work-media>img:not(.cover-bg):not(.hslide-bg):not(.hslide),
-  .work-card[data-cat="social"] .work-media .hslide{object-fit:cover}
-  .work-card[data-cat="social"] .work-media .cover-bg,
-  .work-card[data-cat="social"] .work-media .hslide-bg{display:none}
   .work-media::after{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
     background:linear-gradient(180deg,rgba(13,43,39,0) 55%,rgba(9,18,24,.5) 100%);
@@ -536,15 +512,22 @@
   .work-card.expanded .work-toggle svg{transform:rotate(180deg)}
   /* Hover motion — pointer devices only, so touch never gets stuck states */
   @media (hover:hover) and (pointer:fine){
-    .work-card:hover .work-media img:not(.cover-bg):not(.hslide-bg){transform:scale(1.05);filter:brightness(1.04) saturate(1.05)}
+    /* No zoom on hover: scaling the cover (or a cycling slide) past
+       the frame would clip its edges, and no cover is ever cropped
+       on any side — hover only lifts the image's brightness. */
+    .work-card:hover .work-media img{filter:brightness(1.04) saturate(1.05)}
     .work-card:hover .work-media::after{opacity:1}
     .work-card:hover .work-toggle{transform:translateX(-50%) scale(1.1)}
   }
   /* Hover slideshow — while the pointer is over a card (or pressed and
      moving on touch), the project's own gallery images crossfade over the
      cover one after another; the bars mark which image is showing */
+  /* Cycling slides keep the cover's frame (its aspect ratio never
+     changes mid-cycle, so the card never jumps) and are shown
+     contain-fit on the frame's solid dark background — a slide of a
+     different shape is shown whole, never cropped. */
   .work-media .hslide{
-    position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;
+    position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain;background:#05090e;
     opacity:0;pointer-events:none;
     transition:opacity .45s ease,transform .8s cubic-bezier(.22,.61,.21,1),filter .5s ease;
   }
@@ -563,10 +546,8 @@
   @media (prefers-reduced-motion: reduce){
     .work-media img,.work-media::after,.work-expand,.work-expand-pad,
     .work-head h3,.work-toggle svg,.preview-btn,
-    .work-media .hslide,.work-media .hslide-bg,.hover-dots{transition:none}
+    .work-media .hslide,.hover-dots{transition:none}
     .work-card:hover .work-media img{transform:none}
-    .work-card:hover .work-media .cover-bg,
-    .work-card:hover .work-media .hslide-bg{transform:scale(1.22)}
     .work-card:hover .work-media::after{opacity:0}
   }
 
@@ -1346,10 +1327,10 @@
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Infographic 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
 
-      <article class="work-card reveal" data-cat="presentation" data-project="kaizen" data-video="https://vimeo.com/1180297689?share=copy&fl=sv&fe=ci">
+      <article class="work-card reveal" data-cat="presentation" data-project="kaizen">
         <div class="work-media">
           <img width="1200" height="685" decoding="async" src="assets/a387e43d376c.webp" alt="Kaizen — KAIZEN Coffee brand, barista preparing specialty coffee" loading="lazy" />
-          <span class="badge">▶ Video</span>
+          <span class="badge">▶ Video · +1 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -2011,7 +1992,7 @@
     guideline:    ['assets/6305e01ba53b.webp', 'assets/fdeb9d692e61.webp', 'assets/ee4c4bdf53d0.webp', 'assets/b38c1d8154bd.webp', 'assets/4c0c5c5af24d.webp', 'assets/7ab761993f88.webp', 'assets/a73da99c926c.webp', 'assets/8ee150fbf33a.webp', 'assets/d00bde42c5f0.webp', 'assets/29d6799e7f54.webp', 'assets/c1f131e04d63.webp', 'assets/857b385e16aa.webp', 'assets/f5d73bf1e32f.webp', 'assets/7b3b94dde51f.webp', 'assets/893a85326348.webp', 'assets/f42fbb0e3d7e.webp', 'assets/95cf40c9ec3b.webp', 'assets/44e1cbf2bad0.webp', 'assets/010b6dfb2cdf.webp', 'assets/3d6549a00b75.webp', 'assets/3e66a76974cc.webp', 'assets/54f6965af768.webp', 'assets/0264b8c3a5a7.webp', 'assets/1a4978fc2b7c.webp', 'assets/515542b4da86.webp', 'assets/95529d870cf0.webp', 'assets/523e08a82e47.webp', 'assets/883f697d0c05.webp', 'assets/c1f6de96a908.webp', 'assets/79cb5dfc2dd8.webp', 'assets/18327504b7d1.webp', 'assets/2538b9c28fd8.webp'],
     kafaah:       ['assets/9ef83eb23555.webp'],
     infographic2: ['assets/598c82d20a20.webp', 'assets/efafee6e68f8.webp', 'assets/4a740c78e949.webp', 'assets/daa5c809a0a0.webp'],
-    kaizen:       ['assets/a387e43d376c.webp'],
+    kaizen:       ['assets/0d7f19f82d6e.webp', 'assets/a387e43d376c.webp'],
     bouklet:      ['assets/b420c96e74de.webp', 'assets/b420c96e74de.webp', 'assets/bf84e2c4cfe1.webp', 'assets/9602413c7e27.webp'],
     skincare:     ['assets/ba51b3eef10a.webp', 'assets/1d9730e705a9.webp', 'assets/12dc94dcf02b.webp', 'assets/5a8d2ae4606a.webp', 'assets/f4d09157e0cd.webp', 'assets/d64b5d58a47c.webp', 'assets/50bdf9ec6e86.webp', 'assets/d64b5d58a47c.webp', 'assets/50bdf9ec6e86.webp'],
     sketches:     ['assets/d1f0a14d68dc.webp', 'assets/27b0d9d26933.webp', 'assets/33740e8bfd6f.webp', 'assets/55c750f7f5e0.webp', 'assets/58b03dfdd33a.webp'],
@@ -2037,13 +2018,21 @@
     // healthcare gallery's first item (its poster frame is the
     // gallery still at the same index); later indices stay unset,
     // so those items keep the plain image behaviour.
-    healthcare: ['assets/videos/sketches-06.mp4']
+    healthcare: ['assets/videos/sketches-06.mp4'],
+    // The Kaizen film: the same treatment — a single self-hosted
+    // clip as the kaizen gallery's first item, its poster frame
+    // (kaizen-poster.webp) being the gallery still at that index.
+    kaizen: ['assets/videos/sketches-07.mp4']
   };
   var GALLERY_LINKS = {
     sketches: ['https://www.tiktok.com/@dena.belal.higazy/video/7489172895227251976', 'https://www.tiktok.com/@dena.belal.higazy/video/7488768334620527880', 'https://www.tiktok.com/@dena.belal.higazy/video/7488748257942752530', 'https://www.tiktok.com/@dena.belal.higazy/video/7493999337018592519', 'https://www.tiktok.com/@dena.belal.higazy/video/7494003334429281554'],
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage.
-    healthcare: ['https://vimeo.com/1250113457?share=copy&fl=sv&fe=ci']
+    healthcare: ['https://vimeo.com/1250113457?share=copy&fl=sv&fe=ci'],
+    // Fallback for the Kaizen film: its original Vimeo page (the
+    // card's old external video link), kept only as the small
+    // "Watch on Vimeo" link under the player.
+    kaizen: ['https://vimeo.com/1180297689?share=copy&fl=sv&fe=ci']
   };
   // Video items are announced by what they are: the sketches are
   // "sketch videos", any other project's clip is just a "video".
@@ -2297,22 +2286,23 @@
       });
     }
   });
-  // Blurred cover backdrops: each card's cover is shown in full
-  // (object-fit:contain in the CSS), so a blurred copy of the same
-  // image is placed behind it to fill the rest of the image area.
-  // The copy reuses the cover's own src — no extra files — and is
-  // decorative only.
+  // Adaptive cover framing: each card's image area takes its cover
+  // image's own natural aspect ratio, so the cover fills the card
+  // edge to edge at full size with zero cropping and no backdrop
+  // bars — landscape and portrait covers alike, in every section.
+  // The ratio comes from the cover's width/height attributes right
+  // away (so the frame is reserved before the file arrives) and is
+  // refined from the loaded image's intrinsic dimensions.
   document.querySelectorAll('.work-card[data-project] .work-media').forEach(function(media) {
-    var cover = media.querySelector('img:not(.cover-bg):not(.hslide):not(.hslide-bg)');
-    if (!cover || media.querySelector('.cover-bg')) return;
-    var bg = document.createElement('img');
-    bg.className = 'cover-bg';
-    bg.src = cover.currentSrc || cover.src;
-    bg.alt = '';
-    bg.setAttribute('aria-hidden', 'true');
-    bg.setAttribute('loading', 'lazy');
-    bg.setAttribute('decoding', 'async');
-    media.insertBefore(bg, media.firstChild);
+    var cover = media.querySelector('img:not(.hslide)');
+    if (!cover) return;
+    function fitCoverFrame() {
+      var w = cover.naturalWidth || parseInt(cover.getAttribute('width'), 10);
+      var h = cover.naturalHeight || parseInt(cover.getAttribute('height'), 10);
+      if (w && h) media.style.aspectRatio = w + ' / ' + h;
+    }
+    fitCoverFrame();
+    if (!cover.complete) cover.addEventListener('load', fitCoverFrame);
   });
   // Hover slideshow: while the pointer is over a card — or pressed and
   // moving over it on touch — the cover crossfades through the project's
@@ -2327,7 +2317,7 @@
       var media = card.querySelector('.work-media');
       if (!media) return;
       var cycle = all.slice(0, 7); // cover + up to six gallery images
-      var slideEls = [], slideBgs = [], dotsEl = null, built = false;
+      var slideEls = [], dotsEl = null, built = false;
       var timer = null, idx = 0;
       // Warm the cycle's images into the cache ahead of the first
       // hover — when the card nears the viewport or gains keyboard
@@ -2345,16 +2335,9 @@
       function build() {
         built = true;
         for (var i = 1; i < cycle.length; i++) {
-          // Each slide gets the same treatment as the cover: a
-          // blurred copy behind the contained foreground image, so
-          // cycling images are never cropped either.
-          var bgIm = document.createElement('img');
-          bgIm.className = 'hslide-bg';
-          bgIm.src = cycle[i];
-          bgIm.alt = '';
-          bgIm.setAttribute('aria-hidden', 'true');
-          media.appendChild(bgIm);
-          slideBgs.push(bgIm);
+          // Slides are shown contain-fit inside the cover's frame
+          // (see the .hslide CSS), so a cycling image is never
+          // cropped and the frame never changes size mid-cycle.
           var im = document.createElement('img');
           im.className = 'hslide';
           im.src = cycle[i];
@@ -2374,9 +2357,6 @@
       function show(n) {
         idx = n;
         slideEls.forEach(function(el, i) {
-          el.classList.toggle('on', i === idx - 1);
-        });
-        slideBgs.forEach(function(el, i) {
           el.classList.toggle('on', i === idx - 1);
         });
         if (dotsEl) {
@@ -2399,7 +2379,6 @@
         if (timer) { clearInterval(timer); timer = null; }
         card.classList.remove('slideshow-on');
         slideEls.forEach(function(el) { el.classList.remove('on'); });
-        slideBgs.forEach(function(el) { el.classList.remove('on'); });
         idx = 0;
       }
       card.addEventListener('pointerenter', function(ev) {
