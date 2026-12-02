@@ -625,90 +625,85 @@
     font-size:clamp(26px,3.8vw,36px);line-height:1.15;margin:0;color:var(--text);
   }
   .ai-tools-head .skills-rule{margin-top:16px}
-  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;margin:0 auto}
+  /* Tools — compact icon-only row: no visible names or descriptions,
+     just the program icons side by side in one wrapping row, taking a
+     fraction of the space the old large cards used. Each program's
+     name stays available as a tooltip (title) and aria-label. */
+  .ai-tools-head{margin:40px auto 24px}
+  .skills-head{margin-bottom:30px}
+  .tools-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px;max-width:760px;margin:0 auto}
   .tool-card{
-    position:relative;overflow:hidden;
-    background:#0c1016;border:1px solid rgba(63,208,186,.22);border-radius:20px;
-    padding:30px 28px 36px;min-height:196px;cursor:pointer;
+    position:relative;overflow:hidden;flex:0 0 auto;
+    width:76px;height:76px;display:grid;place-items:center;
+    background:#0c1016;border:1px solid rgba(63,208,186,.22);border-radius:18px;
+    padding:10px;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
-    transition:transform .38s cubic-bezier(.22,.61,.21,1),border-color .3s ease,
-      box-shadow .38s ease,background .3s ease;
+    transition:transform .35s cubic-bezier(.22,.61,.21,1),border-color .3s ease,
+      box-shadow .35s ease,background .3s ease;
   }
-  /* Soft teal sheen that sweeps across the card on hover / press */
   .tool-card::after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 30%,rgba(63,208,186,.09) 50%,transparent 70%);
+    background:linear-gradient(115deg,transparent 30%,rgba(63,208,186,.10) 50%,transparent 70%);
     transform:translateX(-110%);
-    transition:transform .7s cubic-bezier(.22,.61,.21,1);
+    transition:transform .6s cubic-bezier(.22,.61,.21,1);
   }
-  .tool-dash{
-    width:44px;height:5px;border-radius:3px;background:var(--teal-bright);margin-bottom:24px;
-    transition:width .38s cubic-bezier(.22,.61,.21,1),box-shadow .3s ease;
-  }
-  .tool-card h3{
-    color:var(--teal-bright);font-size:clamp(21px,2.6vw,27px);font-weight:800;line-height:1.2;margin:0;
-    transition:transform .38s cubic-bezier(.22,.61,.21,1);
-  }
-  /* Brand icon stacked above each tool name, in the program's own colors,
-     so the full name always fits the card width and is never clipped */
-  .tool-head{display:flex;flex-direction:column;align-items:flex-start;gap:13px;margin:0 0 12px}
   .tool-icon{
     width:50px;height:50px;flex:none;display:grid;place-items:center;
-    transition:transform .38s cubic-bezier(.34,1.45,.5,1),box-shadow .3s ease;
+    animation:toolFloat 3.8s ease-in-out infinite;
+    transition:transform .35s cubic-bezier(.34,1.45,.5,1),filter .3s ease;
+  }
+  /* Staggered float delays so the icons bob gently out of sync */
+  .tools-grid .tool-card:nth-child(1) .tool-icon{animation-delay:0s}
+  .tools-grid .tool-card:nth-child(2) .tool-icon{animation-delay:.35s}
+  .tools-grid .tool-card:nth-child(3) .tool-icon{animation-delay:.7s}
+  .tools-grid .tool-card:nth-child(4) .tool-icon{animation-delay:1.05s}
+  .tools-grid .tool-card:nth-child(5) .tool-icon{animation-delay:1.4s}
+  .tools-grid .tool-card:nth-child(6) .tool-icon{animation-delay:1.75s}
+  @keyframes toolFloat{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
   }
   .tool-icon svg{display:block;max-width:100%;height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
   @media (hover:hover) and (pointer:fine){
+    .tool-card:hover{
+      transform:translateY(-7px);
+      border-color:rgba(63,208,186,.6);
+      background:#0d1319;
+      box-shadow:0 16px 30px rgba(0,0,0,.5),0 0 0 1px rgba(63,208,186,.14),0 0 20px var(--glow,rgba(49,184,164,.28));
+    }
+    .tool-card:hover::after{transform:translateX(110%)}
     .tool-card:hover .tool-icon{
-      transform:scale(1.16) rotate(-7deg);
+      animation:none;
+      transform:scale(1.16) rotate(-7deg) translateY(-2px);
       filter:drop-shadow(0 0 14px var(--glow,rgba(63,208,186,.45)));
     }
   }
-  .tool-card:active .tool-icon{transform:scale(.9) rotate(4deg);transition-duration:.1s}
+  .tool-card:active{transform:translateY(-2px) scale(.94);transition-duration:.1s}
+  .tool-card:active .tool-icon{animation:none;transform:scale(.9) rotate(4deg);transition-duration:.1s}
+  .tool-card.tapped{animation:toolTap .5s cubic-bezier(.22,.61,.21,1)}
   .tool-card.tapped .tool-icon{animation:iconPop .5s cubic-bezier(.22,.61,.21,1)}
   @keyframes iconPop{
     0%{transform:scale(1) rotate(0deg)}
     40%{transform:scale(1.24) rotate(190deg)}
     100%{transform:scale(1) rotate(360deg)}
   }
-  .tool-card p{color:var(--muted);font-size:16.5px;line-height:1.55;margin:0;transition:color .3s ease}
-  /* Hover motion — pointer devices only, so touch never gets stuck states */
-  @media (hover:hover) and (pointer:fine){
-    .tool-card:hover{
-      transform:translateY(-7px);
-      border-color:rgba(63,208,186,.6);
-      background:#0d1319;
-      box-shadow:0 22px 42px rgba(0,0,0,.5),0 0 0 1px rgba(63,208,186,.14),0 14px 34px rgba(49,184,164,.13);
-    }
-    .tool-card:hover::after{transform:translateX(110%)}
-    .tool-card:hover .tool-dash{width:72px;box-shadow:0 0 12px rgba(63,208,186,.55)}
-    .tool-card:hover h3{transform:translateX(5px)}
-    .tool-card:hover p{color:#bcc7d1}
-  }
-  /* Press / tap — the card dips in, then pops back with a teal pulse ring
-     (the .tapped class is added by JS so the pulse also plays on touch,
-     where :active alone is too brief to see) */
-  .tool-card:active{transform:translateY(-2px) scale(.975);transition-duration:.1s}
-  .tool-card.tapped{animation:toolTap .5s cubic-bezier(.22,.61,.21,1)}
   @keyframes toolTap{
     0%{box-shadow:0 0 0 0 rgba(63,208,186,.45)}
-    100%{box-shadow:0 0 0 16px rgba(63,208,186,0)}
+    100%{box-shadow:0 0 0 14px rgba(63,208,186,0)}
   }
   .tool-card:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
   @media (prefers-reduced-motion: reduce){
-    .tool-card,.tool-card::after,.tool-dash,.tool-card h3,.tool-card p,.tool-icon{transition:none}
+    .tool-card,.tool-card::after,.tool-icon,
+    .tools-grid .tool-card .tool-icon{transition:none;animation:none}
     .tool-card:hover,.tool-card:active{transform:none}
-    .tool-card:hover .tool-icon,.tool-card:active .tool-icon{transform:none;filter:none}
-    .tool-card.tapped{animation:none}
-    .tool-card.tapped .tool-icon{animation:none}
+    .tool-card:hover .tool-icon,.tool-card:active .tool-icon{transform:none;filter:none;animation:none}
+    .tool-card.tapped,.tool-card.tapped .tool-icon{animation:none}
   }
   @media (max-width:560px){
     .tools-grid{gap:14px}
-    .tool-card{padding:22px 16px 26px;min-height:0;border-radius:16px}
-    .tool-dash{margin-bottom:17px}
-    .tool-head{gap:10px}
+    .tool-card{width:64px;height:64px;border-radius:16px;padding:8px}
     .tool-icon{width:42px;height:42px}
-    .tool-card h3{font-size:18px}
-    .tool-card p{font-size:14.5px}
+    .tool-icon svg{max-height:42px}
   }
 
   /* Contact */
@@ -1583,53 +1578,23 @@
       <div class="skills-rule" aria-hidden="true"></div>
     </div>
     <div class="tools-grid reveal">
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(49,168,255,.5)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#001E36"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#31A8FF">Ps</text></svg></span>
-          <h3>Photoshop</h3>
-        </div>
-        <p>Social designs and photo editing</p>
+      <div class="tool-card" style="--glow:rgba(49,168,255,.5)" title="Photoshop" aria-label="Photoshop" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#001E36"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#31A8FF">Ps</text></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(255,154,0,.5)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#330000"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#FF9A00">Ai</text></svg></span>
-          <h3>Illustrator</h3>
-        </div>
-        <p>Logos and brand identities</p>
+      <div class="tool-card" style="--glow:rgba(255,154,0,.5)" title="Illustrator" aria-label="Illustrator" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#330000"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#FF9A00">Ai</text></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(255,51,102,.5)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#49021F"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#FF3366">Id</text></svg></span>
-          <h3>InDesign</h3>
-        </div>
-        <p>Brochures and guidelines</p>
+      <div class="tool-card" style="--glow:rgba(255,51,102,.5)" title="InDesign" aria-label="InDesign" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><rect width="48" height="48" rx="9" fill="#49021F"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="21" font-weight="700" fill="#FF3366">Id</text></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(162,89,255,.5)" aria-hidden="true"><svg width="34" height="50" viewBox="0 0 200 300"><path fill="#0ACF83" d="M50 300c27.6 0 50-22.4 50-50v-50H50c-27.6 0-50 22.4-50 50s22.4 50 50 50z"/><path fill="#A259FF" d="M0 150c0-27.6 22.4-50 50-50h50v100H50c-27.6 0-50-22.4-50-50z"/><path fill="#F24E1E" d="M0 50C0 22.4 22.4 0 50 0h50v100H50C22.4 100 0 77.6 0 50z"/><path fill="#FF7262" d="M100 0h50c27.6 0 50 22.4 50 50s-22.4 50-50 50h-50z"/><path fill="#1ABCFE" d="M200 150c0 27.6-22.4 50-50 50s-50-22.4-50-50 22.4-50 50-50 50 22.4 50 50z"/></svg></span>
-          <h3>Figma</h3>
-        </div>
-        <p>Digital interfaces and systems</p>
+      <div class="tool-card" style="--glow:rgba(162,89,255,.5)" title="Figma" aria-label="Figma" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="34" height="50" viewBox="0 0 200 300"><path fill="#0ACF83" d="M50 300c27.6 0 50-22.4 50-50v-50H50c-27.6 0-50 22.4-50 50s22.4 50 50 50z"/><path fill="#A259FF" d="M0 150c0-27.6 22.4-50 50-50h50v100H50c-27.6 0-50-22.4-50-50z"/><path fill="#F24E1E" d="M0 50C0 22.4 22.4 0 50 0h50v100H50C22.4 100 0 77.6 0 50z"/><path fill="#FF7262" d="M100 0h50c27.6 0 50 22.4 50 50s-22.4 50-50 50h-50z"/><path fill="#1ABCFE" d="M200 150c0 27.6-22.4 50-50 50s-50-22.4-50-50 22.4-50 50-50 50 22.4 50 50z"/></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(0,196,204,.5)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><defs><linearGradient id="canvaGrad" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00C4CC"/><stop offset=".55" stop-color="#2D6CDF"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><rect width="48" height="48" rx="9" fill="url(#canvaGrad)"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" fill="#FFFFFF">Canva</text></svg></span>
-          <h3>Canva</h3>
-        </div>
-        <p>Fast content templates</p>
+      <div class="tool-card" style="--glow:rgba(0,196,204,.5)" title="Canva" aria-label="Canva" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><defs><linearGradient id="canvaGrad" x1="0" y1="48" x2="48" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00C4CC"/><stop offset=".55" stop-color="#2D6CDF"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs><rect width="48" height="48" rx="9" fill="url(#canvaGrad)"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-style="italic" font-size="12.5" font-weight="700" fill="#FFFFFF">Canva</text></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(237,108,71,.55)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><defs><linearGradient id="pptGrad" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ED6C47"/><stop offset="1" stop-color="#C43E1C"/></linearGradient></defs><rect width="48" height="48" rx="9" fill="url(#pptGrad)"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="23" font-weight="800" fill="#FFFFFF">P</text></svg></span>
-          <h3>PowerPoint</h3>
-        </div>
-        <p>Presentations</p>
+      <div class="tool-card" style="--glow:rgba(237,108,71,.55)" title="PowerPoint" aria-label="PowerPoint" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><defs><linearGradient id="pptGrad" x1="0" y1="0" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ED6C47"/><stop offset="1" stop-color="#C43E1C"/></linearGradient></defs><rect width="48" height="48" rx="9" fill="url(#pptGrad)"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="23" font-weight="800" fill="#FFFFFF">P</text></svg></span>
       </div>
     </div>
     <div class="ai-tools-head reveal">
@@ -1637,37 +1602,17 @@
       <div class="skills-rule" aria-hidden="true"></div>
     </div>
     <div class="tools-grid ai-tools-grid reveal">
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(255,255,255,.5)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FFFFFF"/><path fill="#111111" d="M25.6 9.3c.6 4.9 2.3 9.5 5.1 13.5 1 1.5 2.2 2.9 3.6 4.1-2.9.5-5.9.4-8.8-.3.4-5.4.5-11.2.1-17.3zM22 15c.3 4 .2 8-.3 11.9-1.9.3-3.8.2-5.7-.3C18.3 23.1 20.2 19.2 21.7 15zM13.1 30.4c7.3 1.7 14.8 1.7 22.1 0-.7 2-2 3.7-3.6 5-2.4-.9-5-1.4-7.6-1.4s-5.2.5-7.6 1.4c-1.6-1.3-2.9-3-3.6-5z"/></svg></span>
-          <h3>Midjourney</h3>
-        </div>
-        <p>AI image generation</p>
+      <div class="tool-card" style="--glow:rgba(255,255,255,.5)" title="Midjourney" aria-label="Midjourney" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#FFFFFF"/><path fill="#111111" d="M25.6 9.3c.6 4.9 2.3 9.5 5.1 13.5 1 1.5 2.2 2.9 3.6 4.1-2.9.5-5.9.4-8.8-.3.4-5.4.5-11.2.1-17.3zM22 15c.3 4 .2 8-.3 11.9-1.9.3-3.8.2-5.7-.3C18.3 23.1 20.2 19.2 21.7 15zM13.1 30.4c7.3 1.7 14.8 1.7 22.1 0-.7 2-2 3.7-3.6 5-2.4-.9-5-1.4-7.6-1.4s-5.2.5-7.6 1.4c-1.6-1.3-2.9-3-3.6-5z"/></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(255,64,54,.55)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><defs><linearGradient id="fireflyGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A18"/><stop offset=".55" stop-color="#FF2E2E"/><stop offset="1" stop-color="#D6006D"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#fireflyGrad)"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="19" font-weight="800" fill="#FFFFFF">Fi</text></svg></span>
-          <h3>Adobe Firefly</h3>
-        </div>
-        <p>AI image &amp; design</p>
+      <div class="tool-card" style="--glow:rgba(255,64,54,.55)" title="Adobe Firefly" aria-label="Adobe Firefly" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><defs><linearGradient id="fireflyGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A18"/><stop offset=".55" stop-color="#FF2E2E"/><stop offset="1" stop-color="#D6006D"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#fireflyGrad)"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="19" font-weight="800" fill="#FFFFFF">Fi</text></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(255,255,255,.45)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#111111"/><g fill="none" stroke="#FFFFFF" stroke-width="1.9"><ellipse cx="24" cy="24" rx="6" ry="11"/><ellipse cx="24" cy="24" rx="6" ry="11" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="6" ry="11" transform="rotate(120 24 24)"/></g></svg></span>
-          <h3>ChatGPT</h3>
-        </div>
-        <p>AI ideas &amp; concepts</p>
+      <div class="tool-card" style="--glow:rgba(255,255,255,.45)" title="ChatGPT" aria-label="ChatGPT" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#111111"/><g fill="none" stroke="#FFFFFF" stroke-width="1.9"><ellipse cx="24" cy="24" rx="6" ry="11"/><ellipse cx="24" cy="24" rx="6" ry="11" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="6" ry="11" transform="rotate(120 24 24)"/></g></svg></span>
       </div>
-      <div class="tool-card">
-        <div class="tool-dash" aria-hidden="true"></div>
-        <div class="tool-head">
-          <span class="tool-icon" style="--glow:rgba(18,115,222,.6)" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1273DE"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">F</text></svg></span>
-          <h3>Freepik AI</h3>
-        </div>
-        <p>AI visuals &amp; assets</p>
+      <div class="tool-card" style="--glow:rgba(18,115,222,.6)" title="Freepik AI" aria-label="Freepik AI" role="img" tabindex="0">
+        <span class="tool-icon" aria-hidden="true"><svg width="50" height="50" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#1273DE"/><text x="24" y="25" text-anchor="middle" dominant-baseline="central" font-family="Manrope,Arial,sans-serif" font-size="24" font-weight="800" fill="#FFFFFF">F</text></svg></span>
       </div>
     </div>
   </div>
@@ -3137,5 +3082,3 @@
 </script>
 </body>
 </html>
-
-<!-- publish trigger 2026-12-02 -->
