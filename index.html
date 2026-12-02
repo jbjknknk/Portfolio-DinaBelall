@@ -399,27 +399,27 @@
   }
   h2.title{font-family:"Playfair Display",serif;font-size:clamp(34px,4.6vw,48px);font-weight:700;line-height:1.12;margin:0 0 18px}
   .lead{color:var(--muted);max-width:720px;margin:0}
-  /* Scroll reveal — reversible: elements fade in with a clear
-     rise as they enter the screen and fade back out as they leave,
-     driven by the .in class the observer toggles both ways. The
-     observer drops .in while a slice of the element is still on
-     screen (see the script), so the fade-out itself is visible
-     instead of happening off-screen. The fades run just under a
-     second with a per-element stagger delay (--rd, set by the
-     script from each element's order among its reveal siblings),
-     so cards in a grid cascade in — and out — one after another.
-     The hidden state applies only when JS runs (html.js-reveal is
-     set by the inline head script), so no-JS visitors see all
-     content at once, and reduced-motion users get everything
-     statically with no fading at all. */
+  /* Scroll reveal — scroll-linked and proportional: the script
+     continuously sets each element's --rp (reveal progress, 0–1)
+     and --rpy (its matching rise offset) from how much of the
+     element is actually inside the viewport at that moment, and
+     opacity / transform below are computed straight from them.
+     An element fades in gradually across its entry travel, rests
+     at full opacity while fully in view, and fades back out
+     gradually as it leaves — top or bottom — reaching invisible
+     only as its last slice exits; scrolling back retraces the
+     same path in reverse. The hidden state applies only when JS
+     runs (html.js-reveal is set by the inline head script), so
+     no-JS visitors see all content at once, and reduced-motion
+     users get everything statically with no fading at all. */
   .reveal{opacity:1}
   html.js-reveal .reveal{
-    opacity:0;transform:translateY(30px);
-    transition:opacity .95s ease var(--rd,0s),transform .95s cubic-bezier(.22,.61,.21,1) var(--rd,0s);
+    --rp:0;--rpy:28px;
+    opacity:var(--rp);
+    transform:translateY(var(--rpy));
   }
-  html.js-reveal .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){
-    html.js-reveal .reveal{opacity:1;transform:none;transition:none}
+    html.js-reveal .reveal{--rp:1;--rpy:0px;opacity:1;transform:none}
   }
 
   /* About */
@@ -716,22 +716,26 @@
   .svc ul{margin:14px 0 0;padding:0;list-style:none}
   .svc li{font-size:13.5px;color:var(--muted);padding:5px 0 5px 18px;position:relative}
   .svc li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:50%;background:var(--teal)}
-  /* Services motion — each card gets: (1) a staggered fade/slide-up
-     entrance when the shared reveal observer adds .in, (2) a very
-     gentle continuous float, and (3) a hover/tap lift with a mint
-     glow and a small icon pop. The float animates the standalone
-     `translate` property so it never fights the entrance/hover
-     `transform`. Entrance hidden state applies only when JS runs
-     (html.js-reveal), so no-JS visitors always see the cards. */
+  /* Services motion — each card gets: (1) the shared scroll-linked
+     reveal (its opacity and rise track how much of the card is on
+     screen, via the --rp/--rpy properties the reveal script sets),
+     (2) a very gentle continuous float, and (3) a hover/tap lift
+     with a mint glow and a small icon pop. The float animates the
+     standalone `translate` property so it never fights the
+     reveal/hover `transform`. Opacity is deliberately NOT in the
+     transition list: the reveal script updates it frame by frame
+     while scrolling, and a transition would make it trail behind
+     the scroll position. */
   #services .svc{
     -webkit-tap-highlight-color:transparent;
-    transition:transform .38s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .38s ease,opacity .6s ease;
+    transition:transform .38s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .38s ease;
     animation:svcFloat 7s ease-in-out infinite;
     animation-delay:var(--fd,-.2s);
   }
   #services .svc-icon{transition:transform .4s cubic-bezier(.34,1.45,.5,1),box-shadow .35s ease}
-  /* Stagger: entrance delay (--d) and out-of-sync float phase (--fd,
-     negative so each card starts mid-bob, out of sync with the rest) */
+  /* Out-of-sync float phase (--fd, negative so each card starts
+     mid-bob, out of sync with the rest; --d is kept from the older
+     entrance stagger and no longer used) */
   #services .svc-grid .svc:nth-child(1){--d:0s;--fd:-.2s}
   #services .svc-grid .svc:nth-child(2){--d:.09s;--fd:-1.35s}
   #services .svc-grid .svc:nth-child(3){--d:.18s;--fd:-2.5s}
@@ -742,16 +746,9 @@
     0%,100%{translate:0 0}
     50%{translate:0 -4px}
   }
-  @keyframes svcIn{
-    from{opacity:0;transform:translateY(26px)}
-    to{opacity:1;transform:translateY(0)}
-  }
-  html.js-reveal #services .svc{opacity:0}
-  html.js-reveal #services .svc.in{
-    opacity:1;
-    animation:svcIn .7s cubic-bezier(.22,.61,.21,1) var(--d,0s) backwards,
-              svcFloat 7s ease-in-out var(--fd,-.2s) infinite;
-  }
+  /* No separate svc entrance rule: the shared .reveal properties
+     drive these cards' fade and rise too, and the float runs from
+     the base #services .svc rule above. */
   @media (hover:hover) and (pointer:fine){
     #services .svc:hover{
       transform:translateY(-7px);
@@ -2872,60 +2869,91 @@
     });
   });
 
-  // Scroll reveal — truly reversible, in both directions, every
-  // time. An element counts as "in" while at least a clear slice
-  // of it (about a quarter, less for very tall blocks) is inside
-  // the screen; the moment it drops below that slice the .in class
-  // is removed, so the fade-out plays while the last part of the
-  // element is still visible — not after it has already left.
-  // Scrolling back re-adds .in at the same slice, so sections and
-  // cards fade in again on every return. Nothing is ever
-  // unobserved, and elements in view on load are reported by the
-  // observer's first callback, so nothing can be left stuck
-  // invisible.
-  var revealEls = document.querySelectorAll('.reveal');
-  // Stagger: each element's fade is delayed a step by its order
-  // among the .reveal siblings sharing its parent (cycling every
-  // four), so grid cards cascade one after another both ways.
+  // Scroll reveal — scroll-linked and proportional, in both
+  // directions. Each element's opacity (and slight rise) tracks how
+  // much of it is inside the viewport right now: entering, its
+  // visible fraction grows and it fades in gradually across that
+  // travel; fully in view, it rests at full opacity; leaving — top
+  // or bottom — the fraction shrinks and it fades back out
+  // gradually while part of it is still on screen, reaching
+  // invisible only as its last slice exits. Scrolling back retraces
+  // the same path. The fraction is measured against the smaller of
+  // the element's own height and the viewport height, so a block
+  // taller than the screen reaches full opacity once it fills the
+  // screen and holds it until it starts to leave. The script writes
+  // --rp / --rpy (which the CSS turns into opacity / translateY),
+  // eased toward the scroll-implied target in a rAF loop so the
+  // fade stays smooth between scroll events; the loop runs only
+  // while an element is near the viewport or still settling, and an
+  // observer with a small margin tracks which elements those are.
+  // Reduced-motion (and no-IntersectionObserver) rests everything
+  // fully visible instead.
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function revealSet(el, p) {
+    el._rp = p;
+    el.style.setProperty('--rp', p.toFixed(3));
+    el.style.setProperty('--rpy', ((1 - p) * 28).toFixed(1) + 'px');
+  }
+  function revealTarget(el, vh) {
+    var r = el.getBoundingClientRect();
+    if (r.height <= 0) return el._rpTarget; // hidden (e.g. filtered out): leave as-is
+    var vis = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (vis <= 0) return 0;
+    var p = vis / Math.min(r.height, vh);
+    if (p > 1) p = 1;
+    // Smoothstep: the fade is gentlest at the very edges of travel
+    return p * p * (3 - 2 * p);
+  }
   revealEls.forEach(function(el){
-    var idx = 0, sib = el.previousElementSibling;
-    while (sib) {
-      if (sib.classList && sib.classList.contains('reveal')) idx++;
-      sib = sib.previousElementSibling;
-    }
-    el.style.setProperty('--rd', ((idx % 4) * 0.09).toFixed(2) + 's');
+    el._rp = 0; el._rpTarget = 0; el._rpNear = false;
   });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var el = e.target;
-        var h = el.offsetHeight || 1;
-        var vh = window.innerHeight || document.documentElement.clientHeight || 1;
-        // Visible slice required to stay "in": ~25% of the element,
-        // capped so a block much taller than the screen only needs
-        // about half a screenful of itself showing.
-        var need = Math.min(0.25, (vh * 0.5) / h);
-        el.classList.toggle('in', e.isIntersecting && e.intersectionRatio >= need - 0.001);
-      });
-    }, { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.65, 0.8, 1],
-         rootMargin: '-4% 0px -6% 0px' });
-    revealEls.forEach(function(el){ io.observe(el); });
+  var revealTicking = false;
+  function revealFrame() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var settled = true;
+    for (var i = 0; i < revealEls.length; i++) {
+      var el = revealEls[i];
+      if (el._rpNear) el._rpTarget = revealTarget(el, vh);
+      if (el._rp === el._rpTarget) continue;
+      settled = false;
+      var diff = el._rpTarget - el._rp;
+      if (Math.abs(diff) < 0.003) revealSet(el, el._rpTarget);
+      else revealSet(el, el._rp + diff * 0.22);
+    }
+    if (!settled) requestAnimationFrame(revealFrame);
+    else revealTicking = false;
+  }
+  function revealKick() {
+    if (revealTicking) return;
+    revealTicking = true;
+    requestAnimationFrame(revealFrame);
+  }
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el._rpTarget = 1; revealSet(el, 1); });
   } else {
-    revealEls.forEach(function(el){ el.classList.add('in'); });
+    var rio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ e.target._rpNear = e.isIntersecting; });
+      revealKick();
+    }, { rootMargin: '12% 0px 12% 0px', threshold: 0 });
+    revealEls.forEach(function(el){ rio.observe(el); });
+    window.addEventListener('scroll', revealKick, { passive: true });
+    window.addEventListener('resize', revealKick, { passive: true });
+    revealKick();
   }
   // Safety net: never leave content hidden WHILE IT IS ON SCREEN.
   // A couple of seconds after load, anything whose box actually
-  // intersects the viewport but somehow missed its reveal is shown.
-  // Off-screen elements are deliberately NOT force-shown — the
-  // observer alone owns them, so their fade-in and fade-out stay
-  // gradual in both directions instead of being pre-revealed.
+  // intersects the viewport is (re)marked near and the loop kicked,
+  // so a missed observer callback can never strand visible content
+  // at zero opacity. Off-screen elements are deliberately NOT
+  // force-shown — their fade stays scroll-linked in both directions.
   setTimeout(function(){
+    if (reduceMotion) return;
     var vh2 = window.innerHeight || document.documentElement.clientHeight || 0;
     revealEls.forEach(function(el){
-      if (el.classList.contains('in')) return;
       var r = el.getBoundingClientRect();
-      if (r.height > 0 && r.bottom > 0 && r.top < vh2) el.classList.add('in');
+      if (r.height > 0 && r.bottom > 0 && r.top < vh2) el._rpNear = true;
     });
+    revealKick();
   }, 2400);
   // Hero text safety: whatever happened with the logo timing, the
   // hero words rest fully visible a few seconds after load.
