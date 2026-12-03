@@ -2076,7 +2076,7 @@
       b.classList.toggle('active', b.getAttribute('data-filter') === key);
     });
     currentFilter = key;
-    projectsExpanded = false;
+    projectsExpanded = (key !== 'all');
     applyWorkVisibility();
   }
   function applyWorkVisibility() {
