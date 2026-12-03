@@ -113,19 +113,21 @@
     linear-gradient(180deg,rgba(1,2,3,.86) 0%,rgba(1,2,3,.42) 30%,rgba(1,2,3,.28) 50%,rgba(1,2,3,.62) 74%,#020406 100%)}
   .hero-inner{position:relative;z-index:2;text-align:center;padding:126px 22px 88px;max-width:860px;margin:0 auto;width:100%}
   /* Scroll-linked hero fade — the reveal script drives --hp (0–1)
-     from how much of the hero content is still inside the visible
-     area below the fixed header, the same proportional measure the
-     .reveal elements use: the whole content group (Arabic logo,
-     name, headline, subtext, buttons) dims gradually as it leaves
-     the screen — top edge first, from the very first pixel — and
-     brightens gradually on the way back, resting at full opacity
-     at the top. The fade lives on .hero-inner itself so it
-     composes with, and never replaces, the entrance animations and
-     the logo's hover/click spin, which all run on the children
-     inside it. --hp defaults to 1, and the script never writes it
-     for reduced-motion users, so no-JS and reduced-motion both
-     keep the hero fully visible and static. The background photo
-     and shade are outside .hero-inner and stay put. */
+     from scroll progress through the hero itself: progress =
+     scrollY / (heroHeight * 0.9), opacity = 1 - smoothstep(progress).
+     The whole content group (Arabic logo, name, headline, subtext,
+     buttons) therefore starts dimming with the very first pixels of
+     scroll — even on phones where the hero is taller than the
+     viewport — reaches ~0.84 at 25% through the hero, ~0.50 at 50%,
+     ~0.16 at 75%, and ~0 as the hero finishes leaving; scrolling
+     back to the top restores exactly 1. The fade lives on
+     .hero-inner itself so it composes with, and never replaces,
+     the entrance animations and the logo's hover/click spin, which
+     all run on the children inside it. --hp defaults to 1, and the
+     script never writes it for reduced-motion users, so no-JS and
+     reduced-motion both keep the hero fully visible and static.
+     The background photo and shade are outside .hero-inner and
+     stay put, as does the fixed header. */
   .hero-inner{opacity:var(--hp,1)}
   .hero h1,.hero-headline,.hero-sub,.hero-role,.hero-ar{
     text-shadow:0 2px 16px rgba(0,0,0,.68),0 1px 3px rgba(0,0,0,.72);
@@ -2952,40 +2954,52 @@
     el._rp = 0; el._rpTarget = 0; el._rpNear = false;
   });
   // Hero fade — the hero content group (.hero-inner: the Arabic
-  // logo, name, headline, subtext and buttons) takes part in the
-  // same scroll-linked fade as everything else, driven from this
-  // same rAF loop. Its progress is the visible fraction of its own
-  // box inside the area below the fixed header, mapped through the
-  // same linear/smoothstep blend as revealTarget, and written to
-  // --hp, which the CSS turns into .hero-inner's opacity. Unlike
-  // the .reveal elements it gets NO rise transform: its children
-  // run their own entrance animations and the logo's 3D spin, and
-  // it starts at full opacity (never hidden at load), so the
-  // entrance plays exactly as before and the scroll fade simply
-  // takes over the group's opacity as the visitor scrolls — back
-  // to exactly 1 at the top. Once fully faded it also drops
-  // pointer events, so its invisible buttons can never intercept
-  // a tap meant for content below; at or near full opacity they
-  // stay clickable as usual. Reduced-motion never runs this loop,
-  // so the hero rests fully visible there.
+  // logo, name, headline, subtext and buttons) fades by scroll
+  // progress through the hero itself, driven from this same rAF
+  // loop and written to --hp, which the CSS turns into
+  // .hero-inner's opacity. It deliberately does NOT use the
+  // viewport-capped visible fraction the .reveal elements use:
+  // on a phone the hero is taller than the screen, so that
+  // fraction stays at 1.00 for the whole first stretch of
+  // scrolling while the hero still fills the screen, and the
+  // fade only began near the end — which read as "not fading".
+  // Instead: progress = clamp(scrollY / (heroHeight * 0.9), 0, 1)
+  // and opacity = 1 - smoothstep(progress), so dimming starts
+  // with the first pixel of scroll at any viewport size
+  // (~0.84 at 25% through the hero, ~0.50 at 50%, ~0.16 at 75%,
+  // ~0 as the hero finishes leaving) and scrolling back to the
+  // top restores exactly 1. Unlike the .reveal elements it gets
+  // NO rise transform: its children run their own entrance
+  // animations and the logo's 3D spin, and it starts at full
+  // opacity (never hidden at load), so the entrance plays exactly
+  // as before. Once nearly invisible it also drops pointer
+  // events, so its faded buttons can never intercept a tap meant
+  // for content below; near the top they stay clickable as usual.
+  // Reduced-motion never runs this loop, so the hero rests fully
+  // visible there. The header and hero background are outside
+  // .hero-inner and never fade.
   var heroFadeEl = document.querySelector('.hero-inner');
+  var heroEl = document.querySelector('.hero');
   if (heroFadeEl) { heroFadeEl._hp = 1; heroFadeEl._hpTarget = 1; }
   function heroSet(p) {
     heroFadeEl._hp = p;
     heroFadeEl.style.setProperty('--hp', p.toFixed(3));
     heroFadeEl.style.pointerEvents = p <= 0.02 ? 'none' : '';
   }
-  function heroTarget(vh, topEdge) {
-    var r = heroFadeEl.getBoundingClientRect();
-    if (r.height <= 0) return heroFadeEl._hpTarget; // hidden (project view): leave as-is
-    var effH = vh - topEdge;
-    if (effH <= 0) effH = vh;
-    var vis = Math.min(r.bottom, vh) - Math.max(r.top, topEdge);
-    if (vis <= 0) return 0;
-    var p = vis / Math.min(r.height, effH);
-    if (p >= 1) return 1;
-    var s = p * p * (3 - 2 * p);
-    return (p + s) / 2;
+  function heroTarget() {
+    if (!heroFadeEl || !heroEl) return heroFadeEl ? heroFadeEl._hpTarget : 1;
+    var heroH = heroEl.offsetHeight || 0;
+    if (heroH <= 0) return heroFadeEl._hpTarget; // hidden (project view): leave as-is
+    var sy = window.scrollY || window.pageYOffset || 0;
+    // Hero's document offset (0 at the top of the page) so the
+    // progress measures scrolling through the hero itself.
+    var heroTop = heroEl.getBoundingClientRect().top + sy;
+    var scrolled = sy - heroTop;
+    if (scrolled <= 0) return 1;
+    var progress = scrolled / (heroH * 0.9);
+    if (progress >= 1) return 0;
+    var s = progress * progress * (3 - 2 * progress);
+    return 1 - s;
   }
   var revealTicking = false;
   function revealFrame() {
@@ -3009,7 +3023,7 @@
       else revealSet(el, el._rp + diff * 0.3);
     }
     if (heroFadeEl) {
-      heroFadeEl._hpTarget = heroTarget(vh, topEdge);
+      heroFadeEl._hpTarget = heroTarget();
       if (heroFadeEl._hp !== heroFadeEl._hpTarget) {
         settled = false;
         var hdiff = heroFadeEl._hpTarget - heroFadeEl._hp;
