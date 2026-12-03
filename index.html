@@ -112,6 +112,21 @@
     radial-gradient(ellipse 88% 58% at 50% 44%,rgba(1,2,3,.34) 0%,rgba(1,2,3,.48) 52%,rgba(1,2,3,.78) 100%),
     linear-gradient(180deg,rgba(1,2,3,.86) 0%,rgba(1,2,3,.42) 30%,rgba(1,2,3,.28) 50%,rgba(1,2,3,.62) 74%,#020406 100%)}
   .hero-inner{position:relative;z-index:2;text-align:center;padding:126px 22px 88px;max-width:860px;margin:0 auto;width:100%}
+  /* Scroll-linked hero fade — the reveal script drives --hp (0–1)
+     from how much of the hero content is still inside the visible
+     area below the fixed header, the same proportional measure the
+     .reveal elements use: the whole content group (Arabic logo,
+     name, headline, subtext, buttons) dims gradually as it leaves
+     the screen — top edge first, from the very first pixel — and
+     brightens gradually on the way back, resting at full opacity
+     at the top. The fade lives on .hero-inner itself so it
+     composes with, and never replaces, the entrance animations and
+     the logo's hover/click spin, which all run on the children
+     inside it. --hp defaults to 1, and the script never writes it
+     for reduced-motion users, so no-JS and reduced-motion both
+     keep the hero fully visible and static. The background photo
+     and shade are outside .hero-inner and stay put. */
+  .hero-inner{opacity:var(--hp,1)}
   .hero h1,.hero-headline,.hero-sub,.hero-role,.hero-ar{
     text-shadow:0 2px 16px rgba(0,0,0,.68),0 1px 3px rgba(0,0,0,.72);
   }
@@ -2936,6 +2951,42 @@
   revealEls.forEach(function(el){
     el._rp = 0; el._rpTarget = 0; el._rpNear = false;
   });
+  // Hero fade — the hero content group (.hero-inner: the Arabic
+  // logo, name, headline, subtext and buttons) takes part in the
+  // same scroll-linked fade as everything else, driven from this
+  // same rAF loop. Its progress is the visible fraction of its own
+  // box inside the area below the fixed header, mapped through the
+  // same linear/smoothstep blend as revealTarget, and written to
+  // --hp, which the CSS turns into .hero-inner's opacity. Unlike
+  // the .reveal elements it gets NO rise transform: its children
+  // run their own entrance animations and the logo's 3D spin, and
+  // it starts at full opacity (never hidden at load), so the
+  // entrance plays exactly as before and the scroll fade simply
+  // takes over the group's opacity as the visitor scrolls — back
+  // to exactly 1 at the top. Once fully faded it also drops
+  // pointer events, so its invisible buttons can never intercept
+  // a tap meant for content below; at or near full opacity they
+  // stay clickable as usual. Reduced-motion never runs this loop,
+  // so the hero rests fully visible there.
+  var heroFadeEl = document.querySelector('.hero-inner');
+  if (heroFadeEl) { heroFadeEl._hp = 1; heroFadeEl._hpTarget = 1; }
+  function heroSet(p) {
+    heroFadeEl._hp = p;
+    heroFadeEl.style.setProperty('--hp', p.toFixed(3));
+    heroFadeEl.style.pointerEvents = p <= 0.02 ? 'none' : '';
+  }
+  function heroTarget(vh, topEdge) {
+    var r = heroFadeEl.getBoundingClientRect();
+    if (r.height <= 0) return heroFadeEl._hpTarget; // hidden (project view): leave as-is
+    var effH = vh - topEdge;
+    if (effH <= 0) effH = vh;
+    var vis = Math.min(r.bottom, vh) - Math.max(r.top, topEdge);
+    if (vis <= 0) return 0;
+    var p = vis / Math.min(r.height, effH);
+    if (p >= 1) return 1;
+    var s = p * p * (3 - 2 * p);
+    return (p + s) / 2;
+  }
   var revealTicking = false;
   function revealFrame() {
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -2956,6 +3007,15 @@
       var diff = el._rpTarget - el._rp;
       if (Math.abs(diff) < 0.003) revealSet(el, el._rpTarget);
       else revealSet(el, el._rp + diff * 0.3);
+    }
+    if (heroFadeEl) {
+      heroFadeEl._hpTarget = heroTarget(vh, topEdge);
+      if (heroFadeEl._hp !== heroFadeEl._hpTarget) {
+        settled = false;
+        var hdiff = heroFadeEl._hpTarget - heroFadeEl._hp;
+        if (Math.abs(hdiff) < 0.003) heroSet(heroFadeEl._hpTarget);
+        else heroSet(heroFadeEl._hp + hdiff * 0.3);
+      }
     }
     if (!settled) requestAnimationFrame(revealFrame);
     else revealTicking = false;
