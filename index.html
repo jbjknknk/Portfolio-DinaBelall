@@ -874,7 +874,8 @@
     transition:transform .8s cubic-bezier(.22,.61,.21,1),filter .5s ease;
   }
   /* A film card's cover is its clip instead of a still (Karka's
-     brand film, Al Rehab's screen-scroll film): the clip sits in
+     brand film, Al Rehab's screen-scroll film, SOLVIA's match-cut
+     film): the clip sits in
      the frame exactly like a cover image (in flow, full width,
      its own 16:9 ratio filling the frame edge to edge) and takes
      no clicks, so the media area keeps opening the project page
@@ -1759,8 +1760,8 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="solvia">
         <div class="work-media">
-          <img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="SOLVIA sunscreen summer campaign — product with orange slices and sunglasses" loading="lazy" />
-          <span class="badge">+4 media</span>
+          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/08985c6ea189.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-03.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +5 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -2574,7 +2575,7 @@
   var GALLERIES = {
     karka:        ['assets/90eb1f159f0e.jpeg', 'assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
     healthcare:   ['assets/c209d8ef2d42.jpeg', 'assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
-    solvia:       ['assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
+    solvia:       ['assets/08985c6ea189.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     luppo:        ['assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
     nabd:         ['assets/8142bec783ca.webp', 'assets/fb5280f937f4.webp', 'assets/f438a4cd8e59.webp', 'assets/61e5d711da11.webp', 'assets/16f4ac09a64a.webp', 'assets/1dfa59030708.webp', 'assets/1a3a2e51534f.webp', 'assets/6518cca3d536.webp', 'assets/e209619e8d29.webp', 'assets/c37f603e3f66.webp', 'assets/37a8ed842344.webp', 'assets/78a6e466042e.webp', 'assets/4347e05648fe.webp'],
     guideline:    ['assets/6305e01ba53b.webp', 'assets/fdeb9d692e61.webp', 'assets/ee4c4bdf53d0.webp', 'assets/b38c1d8154bd.webp', 'assets/4c0c5c5af24d.webp', 'assets/7ab761993f88.webp', 'assets/a73da99c926c.webp', 'assets/8ee150fbf33a.webp', 'assets/d00bde42c5f0.webp', 'assets/29d6799e7f54.webp', 'assets/c1f131e04d63.webp', 'assets/857b385e16aa.webp', 'assets/f5d73bf1e32f.webp', 'assets/7b3b94dde51f.webp', 'assets/893a85326348.webp', 'assets/f42fbb0e3d7e.webp', 'assets/95cf40c9ec3b.webp', 'assets/44e1cbf2bad0.webp', 'assets/010b6dfb2cdf.webp', 'assets/3d6549a00b75.webp', 'assets/3e66a76974cc.webp', 'assets/54f6965af768.webp', 'assets/0264b8c3a5a7.webp', 'assets/1a4978fc2b7c.webp', 'assets/515542b4da86.webp', 'assets/95529d870cf0.webp', 'assets/523e08a82e47.webp', 'assets/883f697d0c05.webp', 'assets/c1f6de96a908.webp', 'assets/79cb5dfc2dd8.webp', 'assets/18327504b7d1.webp', 'assets/2538b9c28fd8.webp'],
@@ -2604,7 +2605,7 @@
     // gallery's first item, its poster frame (karka-home-poster.jpg)
     // being the gallery still at that index. On the project page it
     // also plays by itself, muted and looping (GALLERY_AUTOPLAY).
-    karka: ['assets/videos/sketches-03.mp4'],
+    karka: ['assets/videos/sketches-04.mp4'],
     // The Al Rehab Hospital films: two self-hosted clips lead the
     // healthcare gallery — the short screen-scroll film first (its
     // poster frame, rehab-home-poster.jpg, is the gallery still at
@@ -2613,41 +2614,48 @@
     // (its poster frame is the gallery still at index 1); later
     // indices stay unset, so those items keep the plain image
     // behaviour.
-    healthcare: ['assets/videos/sketches-04.mp4', 'assets/videos/sketches-05.mp4'],
+    healthcare: ['assets/videos/sketches-05.mp4', 'assets/videos/sketches-06.mp4'],
+    // The SOLVIA film: the same treatment — a single self-hosted
+    // clip as the solvia gallery's first item, its poster frame
+    // (solvia-home-poster.jpg) being the gallery still at that
+    // index. On the project page it also plays by itself, muted
+    // and looping (GALLERY_AUTOPLAY).
+    solvia: ['assets/videos/sketches-07.mp4'],
     // The Kaizen film: the same treatment — a single self-hosted
     // clip as the kaizen gallery's first item, its poster frame
     // (kaizen-poster.webp) being the gallery still at that index.
-    kaizen: ['assets/videos/sketches-06.mp4'],
+    kaizen: ['assets/videos/sketches-08.mp4'],
     // The Hibrayer 2026 logo-animation film: the same treatment —
     // a single self-hosted clip as the hibrayer gallery's first
     // item, its poster frame (hibrayer2026-poster.webp, the final
     // filled logo) being the gallery still at that index. This
     // project has no external video page, so there is no fallback
     // link entry for it below.
-    hibrayer: ['assets/videos/sketches-07.mp4'],
+    hibrayer: ['assets/videos/sketches-09.mp4'],
     // The Hibrayer 2025 films: the same treatment — self-hosted
     // clips as the hibrayer2025 gallery's first two items: the
     // compilation film first, then the "Tafaseel" calligraphy
     // animation; each clip's poster frame (hibrayer2025-poster.webp
     // / tafaseel-poster.webp) is the gallery still at its index.
-    hibrayer2025: ['assets/videos/sketches-08.mp4', 'assets/videos/sketches-09.mp4'],
+    hibrayer2025: ['assets/videos/sketches-10.mp4', 'assets/videos/sketches-11.mp4'],
     // The Bouklet film: the same treatment — a single self-hosted
     // clip as the bouklet gallery's first item, its poster frame
     // (bouklet-poster.webp) being the gallery still at that index.
-    bouklet: ['assets/videos/sketches-10.mp4'],
+    bouklet: ['assets/videos/sketches-12.mp4'],
     // The De Nata film: the same treatment — a single self-hosted
     // clip as the denata gallery's first item, its poster frame
     // (denata-poster.webp) being the gallery still at that index.
-    denata: ['assets/videos/sketches-11.mp4']
+    denata: ['assets/videos/sketches-13.mp4']
   };
   // Projects whose lead gallery film plays by itself when shown on
   // the dedicated project page — muted and looping, with the stage
   // player's native controls kept available: Karka, whose brand
-  // film opens its gallery there, and Healthcare (Al Rehab), whose
-  // short screen-scroll film now leads its gallery the same way.
+  // film opens its gallery there, Healthcare (Al Rehab), whose
+  // short screen-scroll film now leads its gallery the same way,
+  // and SOLVIA, whose match-cut film leads its gallery too.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -2958,8 +2966,8 @@
       if (all.length < 2) return;
       var media = card.querySelector('.work-media');
       if (!media) return;
-      // A card whose cover is a playing film (Karka, Al Rehab)
-      // keeps the film: no stills cycle over it on hover.
+      // A card whose cover is a playing film (Karka, Al Rehab,
+      // SOLVIA) keeps the film: no stills cycle over it on hover.
       if (media.querySelector('video.card-video')) return;
       var cycle = all.slice(0, 7); // cover + up to six gallery images
       var slideEls = [], dotsEl = null, built = false;
@@ -3050,7 +3058,8 @@
     });
   }
   // Card films: the cards whose cover is a video (Karka's brand
-  // film, Al Rehab's screen-scroll film). Each plays by itself
+  // film, Al Rehab's screen-scroll film, SOLVIA's match-cut film).
+  // Each plays by itself
   // (muted, looping) while its card is on screen and pauses when
   // scrolled out of view, to save battery and data; the play()
   // call here doubles as the fallback for browsers that hold back
@@ -3180,8 +3189,9 @@
     var th = pvThumbsEl.children;
     for (var t = 0; t < th.length; t++) th[t].classList.toggle('active', t === pvIndex);
     // A lead gallery film (Karka's brand film, Al Rehab's
-    // screen-scroll film) plays by itself the moment it is shown
-    // — including when the project page first opens: muted and
+    // screen-scroll film, SOLVIA's match-cut film) plays by itself
+    // the moment it is shown — including when the project page
+    // first opens: muted and
     // looping on the stage player, which keeps its native
     // controls. Any other item (or project) restores the player's
     // plain click-to-play defaults. Reduced-motion visitors get
