@@ -252,6 +252,37 @@
     88%{opacity:1}
     100%{opacity:0;background-position:-15% 0}
   }
+  /* Idle shine — a second shine layer, softer than the tap
+     shine, on an endless loop: a gentle glint sweeps across the
+     calligraphy over the first second of each 5s cycle, then the
+     logo rests calm for the remaining four. Same mask as the tap
+     shine, so the glint only ever travels over the letterforms.
+     The loop is gated three ways: the .entered class is added by
+     the script only once the two-stage entrance has finished,
+     so it never overlaps the drawing; :not(.shining) and
+     :not(:hover) hand the logo over to the spin (and its own
+     shine) while either is active, and the loop resumes when
+     they end; and the reduced-motion block below switches it
+     off entirely. Without JS there is no .entered, so the logo
+     simply rests, exactly as before. */
+  .hero-logo-shine-idle{
+    position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,rgba(63,208,186,.26) 54%,transparent 64%);
+    background-size:260% 100%;background-position:115% 0;background-repeat:no-repeat;
+    -webkit-mask-image:url(assets/fb705f9fc806.webp);mask-image:url(assets/fb705f9fc806.webp);
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    mix-blend-mode:screen;
+  }
+  html.js-reveal .hero-logo.play.entered:not(.shining):not(:hover) .hero-logo-shine-idle{
+    animation:logoShineIdle 5s ease-in-out infinite;
+  }
+  @keyframes logoShineIdle{
+    0%{opacity:0;background-position:115% 0}
+    4%{opacity:1}
+    16%{opacity:1}
+    20%,100%{opacity:0;background-position:-15% 0}
+  }
   /* Click / tap pulse: the same lift-and-glow as a one-shot motion,
      replayed on every click or tap via the .shining class from JS —
      this is also how the motion plays on touch devices, where there
@@ -276,6 +307,7 @@
     .hero-logo.shining .hero-logo-spin{animation:none}
     .hero-logo:hover .hero-logo-shine,
     .hero-logo.shining .hero-logo-shine{animation:none}
+    .hero-logo .hero-logo-shine-idle{animation:none}
   }
   .hero-ar{font-family:"Cairo",sans-serif;color:var(--teal-bright);font-size:clamp(22px,3.4vw,30px);font-weight:600;margin:0 0 10px}
   .hero h1{
@@ -409,19 +441,27 @@
   /* ---------- Highlights fan (below the hero) ----------
      Six project covers on portrait cards that start stacked in a
      tight fan and spread open as the section scrolls through the
-     viewport. The per-card custom properties below describe the
-     FINAL (open) spread in plain CSS, so no-JS visitors and
-     reduced-motion users see the finished fan statically; when JS
-     runs, the fan script takes over the cards' transforms inline,
-     interpolating from the tight stack (rotations -5°..+5°, barely
-     offset) to exactly this spread (rotations -16°..+16°, outer
-     cards sitting a touch lower on a gentle arc), eased toward the
-     scroll-implied progress in a rAF loop like the reveal system —
-     scrolling back up closes it again. The cards pivot from a
-     shared point below their bottom edge (transform-origin
-     50% 120%). These are decorative copies of the covers, so they
-     fill their frames with object-fit: cover; the project cards
-     and galleries keep their no-crop rule untouched. */
+     viewport. Karka is the centre card: it sits in the middle
+     slot upright (0°) and front-most, and the other five fan
+     around it — SOLVIA and Hibrayer 2026 to its left, KAAS,
+     Luppo Dream and Nabd Clinic to its right — with rotations
+     keyed to each card's distance from Karka (equal distances,
+     equal and opposite tilts) and stacking that steps down
+     alternately outward from Karka, so the part of a card a
+     visitor can see is always the topmost part there and a tap
+     on it lands on that card's own link. The per-card custom
+     properties below describe the FINAL (open) spread in plain
+     CSS, so no-JS visitors and reduced-motion users see the
+     finished fan statically; when JS runs, the fan script takes
+     over the cards' transforms inline, interpolating from the
+     tight stack to exactly this spread, eased toward the
+     scroll-implied progress in a rAF loop like the reveal
+     system — scrolling back up closes it again. The cards pivot
+     from a shared point below their bottom edge
+     (transform-origin 50% 120%). These are decorative copies of
+     the covers, so they fill their frames with object-fit:
+     cover; the project cards and galleries keep their no-crop
+     rule untouched. */
   .fan-section{padding:64px 0 84px;background:var(--bg);overflow:hidden}
   .fan-head{text-align:center}
   .fan-head .kicker{margin:0}
@@ -436,6 +476,13 @@
     transform:translate(-50%,0) translateX(var(--tx,0px)) translateY(var(--ty,0px)) rotate(var(--rot,0deg));
     transition:translate .35s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .35s ease;
     -webkit-tap-highlight-color:transparent;
+    /* The whole card is the tap target: manipulation removes the
+       double-tap zoom gesture (and its tap delay / swallowed
+       first taps) on the cards, so a tap opens the project at
+       once. Nothing is layered above the cards — the shade inside
+       each card is pointer-events:none — so the topmost card at
+       any point is the one that receives the tap. */
+    touch-action:manipulation;
   }
   .fan-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   /* Inner wrapper — carries the card's image, shade and label,
@@ -455,12 +502,16 @@
     text-shadow:0 1px 6px rgba(0,0,0,.65);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .fan-card:nth-child(1){--tx:-275px;--ty:28px;--rot:-16deg;z-index:15}
-  .fan-card:nth-child(2){--tx:-165px;--ty:10px;--rot:-9.6deg;z-index:17}
-  .fan-card:nth-child(3){--tx:-55px;--ty:1px;--rot:-3.2deg;z-index:19}
-  .fan-card:nth-child(4){--tx:55px;--ty:1px;--rot:3.2deg;z-index:20}
-  .fan-card:nth-child(5){--tx:165px;--ty:10px;--rot:9.6deg;z-index:18}
-  .fan-card:nth-child(6){--tx:275px;--ty:28px;--rot:16deg;z-index:16}
+  /* Slots left→right: SOLVIA, Hibrayer 2026, Karka (centre,
+     upright, front-most), KAAS, Luppo Dream, Nabd Clinic.
+     Tilts step ~5.3° per card of distance from Karka; z-index
+     steps down alternately outward from Karka (20). */
+  .fan-card:nth-child(1){--tx:-275px;--ty:28px;--rot:-10.7deg;z-index:16}
+  .fan-card:nth-child(2){--tx:-165px;--ty:10px;--rot:-5.3deg;z-index:18}
+  .fan-card:nth-child(3){--tx:-55px;--ty:1px;--rot:0deg;z-index:20}
+  .fan-card:nth-child(4){--tx:55px;--ty:1px;--rot:5.3deg;z-index:19}
+  .fan-card:nth-child(5){--tx:165px;--ty:10px;--rot:10.7deg;z-index:17}
+  .fan-card:nth-child(6){--tx:275px;--ty:28px;--rot:16deg;z-index:15}
   @media (hover:hover) and (pointer:fine){
     .fan-card:hover{
       translate:0 -10px;border-color:rgba(63,208,186,.7);
@@ -1544,6 +1595,7 @@
         <img width="1280" height="720" class="logo-fill" src="assets/fb705f9fc806.webp" alt="Dina Belall Higazy — Arabic calligraphy logo" fetchpriority="high" decoding="async" />
         <img width="1280" height="720" class="logo-outline" src="assets/01e4f7e25e1b.webp" alt="" aria-hidden="true" decoding="async" />
         <span class="hero-logo-shine" aria-hidden="true"></span>
+        <span class="hero-logo-shine-idle" aria-hidden="true"></span>
       </div>
     </div>
     <h1>Dina Belall Higazy</h1>
@@ -1578,9 +1630,9 @@
          full opacity (tappable) at all times. -->
     <div class="fan-stage">
       <div class="fan-track" id="fanTrack">
-        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><span class="fan-card-in"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="lazy" /><span class="fan-card-label">Karka</span></span></a>
         <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><span class="fan-card-in"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="lazy" /><span class="fan-card-label">SOLVIA</span></span></a>
         <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><span class="fan-card-in"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="lazy" /><span class="fan-card-label">Hibrayer 2026</span></span></a>
+        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><span class="fan-card-in"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="lazy" /><span class="fan-card-label">Karka</span></span></a>
         <a class="fan-card" data-fan-project="kaas" data-fan-title="KAAS" href="?section=branding&amp;project=kaas" aria-label="Open KAAS project"><span class="fan-card-in"><img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="" loading="lazy" /><span class="fan-card-label">KAAS</span></span></a>
         <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><span class="fan-card-in"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="lazy" /><span class="fan-card-label">Luppo Dream</span></span></a>
         <a class="fan-card" data-fan-project="nabd" data-fan-title="Nabd Clinic" href="?section=branding&amp;project=nabd" aria-label="Open Nabd Clinic project"><span class="fan-card-in"><img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="" loading="lazy" /><span class="fan-card-label">Nabd Clinic</span></span></a>
@@ -2278,6 +2330,12 @@
         heroLogo.classList.add('play');
       });
     });
+    // The idle shine loop starts only once the entrance has run
+    // its 2.9s course: .entered unlocks it in CSS, and the spin
+    // (hover / .shining) pauses it again while either is active.
+    if (!reduceMotion) {
+      setTimeout(function() { heroLogo.classList.add('entered'); }, 3100);
+    }
   }
   if (heroLogo && heroLogoImg) {
     if (reduceMotion) {
@@ -4060,20 +4118,29 @@
   // ---------- Highlights fan (below the hero) ----------
   // Scroll-linked fan: the six cards pivot from a shared point
   // below their bottom edge (transform-origin 50% 120% in CSS).
+  // Karka (index 2) is the centre card: upright (0°) and
+  // front-most at every spread, with the other five fanned
+  // around it. Rotations key to d, each card's signed distance
+  // from Karka, so equal distances tilt equally and oppositely;
+  // positions key to the slot c (distance from the fan's own
+  // centre), which keeps the whole span centred in the track
+  // and the arc symmetric. Stacking steps down alternately
+  // outward from Karka, so a card's visible area is always its
+  // own topmost area and taps land on the card they show.
   // Progress is a pure function of the section's travel through
   // the viewport — 0 while the section is still below the fold
-  // (cards tightly stacked near the centre, rotations -5°..+5°,
-  // heavily overlapping) rising to 1 as the section moves up
-  // through the viewport (cards fanned to rotations -16°..+16°,
-  // translated outward, outer cards a touch lower on a gentle
-  // arc), with a small left-to-right stagger per card. Scrolling
-  // back up retraces the same path in reverse. Like the reveal
-  // system, the rendered progress is eased toward the
-  // scroll-implied target in a rAF loop that runs only while the
-  // value is still settling, kicked by scroll/resize events. In
-  // RTL the fan mirrors (rotations and offsets flip sign) so the
-  // spread reads the same in Arabic. Reduced-motion visitors get
-  // the finished spread statically, exactly as the CSS alone
+  // (cards tightly stacked near the centre, heavily
+  // overlapping) rising to 1 as the section moves up through
+  // the viewport (cards fanned out, translated outward, outer
+  // cards a touch lower on a gentle arc), with a small
+  // left-to-right stagger per card. Scrolling back up retraces
+  // the same path in reverse. Like the reveal system, the
+  // rendered progress is eased toward the scroll-implied target
+  // in a rAF loop that runs only while the value is still
+  // settling, kicked by scroll/resize events. In RTL the fan
+  // mirrors (rotations and offsets flip sign) so the spread
+  // reads the same in Arabic. Reduced-motion visitors get the
+  // finished spread statically, exactly as the CSS alone
   // (no-JS) already shows it.
   var section = document.getElementById('fanSection');
   if (!section) return;
@@ -4096,16 +4163,21 @@
     var m = metrics();
     var dirSign = document.documentElement.dir === 'rtl' ? -1 : 1;
     cards.forEach(function(card, i) {
-      var c = i - (N - 1) / 2; // -2.5 .. +2.5 across the fan
+      var c = i - (N - 1) / 2; // slot: -2.5 .. +2.5 across the fan
+      var d = i - 2; // distance from Karka (index 2): -2 .. +3
       var stagger = i * 0.035;
       var lp = (p - stagger) / (1 - 0.035 * (N - 1));
       lp = Math.min(1, Math.max(0, lp));
       var e = lp * lp * (3 - 2 * lp); // smoothstep
-      var rot = (c * 2) + ((c * 6.4) - (c * 2)) * e;
+      var rot = (d * 2) + ((d * 5.333) - (d * 2)) * e;
       var x = (c * 10) + ((c * m.unit) - (c * 10)) * e;
       var y = (Math.abs(c) * 1.5) + ((c * c * 4.4 * m.tyScale) - (Math.abs(c) * 1.5)) * e;
       card.style.transform = 'translate(-50%,0) translateX(' + (x * dirSign).toFixed(1) + 'px) translateY(' + y.toFixed(1) + 'px) rotate(' + (rot * dirSign).toFixed(2) + 'deg)';
-      card.style.zIndex = String(20 - Math.round(Math.abs(c) * 2));
+      // Front-most at Karka (20), stepping down alternately
+      // outward: KAAS 19, Hibrayer 18, Luppo 17, SOLVIA 16,
+      // Nabd 15 — matching the static CSS stacking.
+      var zd = d === 0 ? 0 : (d > 0 ? 2 * d - 1 : -2 * d);
+      card.style.zIndex = String(20 - zd);
     });
   }
   if (reduceMotion) { render(1); return; }
