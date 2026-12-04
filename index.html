@@ -406,6 +406,160 @@
     html{scroll-behavior:auto}
   }
 
+  /* ---------- Highlights fan (below the hero) ----------
+     Six project covers on portrait cards that start stacked in a
+     tight fan and spread open as the section scrolls through the
+     viewport. The per-card custom properties below describe the
+     FINAL (open) spread in plain CSS, so no-JS visitors and
+     reduced-motion users see the finished fan statically; when JS
+     runs, the fan script takes over the cards' transforms inline,
+     interpolating from the tight stack (rotations -5°..+5°, barely
+     offset) to exactly this spread (rotations -16°..+16°, outer
+     cards sitting a touch lower on a gentle arc), eased toward the
+     scroll-implied progress in a rAF loop like the reveal system —
+     scrolling back up closes it again. The cards pivot from a
+     shared point below their bottom edge (transform-origin
+     50% 120%). These are decorative copies of the covers, so they
+     fill their frames with object-fit: cover; the project cards
+     and galleries keep their no-crop rule untouched. */
+  .fan-section{padding:64px 0 84px;background:var(--bg);overflow:hidden}
+  .fan-head{text-align:center}
+  .fan-head .kicker{margin:0}
+  .fan-stage{margin-top:30px}
+  .fan-track{position:relative;height:336px;max-width:1020px;margin:0 auto}
+  .fan-card{
+    position:absolute;left:50%;top:6px;width:204px;height:272px;
+    border-radius:16px;overflow:hidden;background:var(--bg-3);
+    border:1px solid var(--card-line);
+    box-shadow:0 18px 42px rgba(0,0,0,.5);
+    transform-origin:50% 120%;
+    transform:translate(-50%,0) translateX(var(--tx,0px)) translateY(var(--ty,0px)) rotate(var(--rot,0deg));
+    transition:translate .35s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .35s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .fan-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .fan-card::before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(2,4,6,0) 55%,rgba(2,4,6,.74) 100%);
+  }
+  .fan-card-label{
+    position:absolute;left:12px;right:12px;bottom:10px;z-index:2;
+    font-weight:800;font-size:14px;color:#fff;line-height:1.25;
+    text-shadow:0 1px 6px rgba(0,0,0,.65);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .fan-card:nth-child(1){--tx:-275px;--ty:28px;--rot:-16deg;z-index:15}
+  .fan-card:nth-child(2){--tx:-165px;--ty:10px;--rot:-9.6deg;z-index:17}
+  .fan-card:nth-child(3){--tx:-55px;--ty:1px;--rot:-3.2deg;z-index:19}
+  .fan-card:nth-child(4){--tx:55px;--ty:1px;--rot:3.2deg;z-index:20}
+  .fan-card:nth-child(5){--tx:165px;--ty:10px;--rot:9.6deg;z-index:18}
+  .fan-card:nth-child(6){--tx:275px;--ty:28px;--rot:16deg;z-index:16}
+  @media (hover:hover) and (pointer:fine){
+    .fan-card:hover{
+      translate:0 -10px;border-color:rgba(63,208,186,.7);
+      box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(63,208,186,.3),0 0 24px rgba(49,184,164,.35);
+    }
+  }
+  .fan-card:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  @media (max-width:900px){
+    .fan-track{height:262px}
+    .fan-card{width:160px;height:213px;border-radius:14px}
+    .fan-card:nth-child(1){--tx:-195px;--ty:20px}
+    .fan-card:nth-child(2){--tx:-117px;--ty:7px}
+    .fan-card:nth-child(3){--tx:-39px;--ty:1px}
+    .fan-card:nth-child(4){--tx:39px;--ty:1px}
+    .fan-card:nth-child(5){--tx:117px;--ty:7px}
+    .fan-card:nth-child(6){--tx:195px;--ty:20px}
+  }
+  @media (max-width:640px){
+    .fan-section{padding:52px 0 64px}
+    .fan-stage{margin-top:22px}
+    .fan-track{height:176px}
+    .fan-card{width:96px;height:128px;border-radius:12px}
+    .fan-card-label{font-size:11.5px;left:8px;right:8px;bottom:7px}
+    .fan-card:nth-child(1){--tx:-125px;--ty:12px}
+    .fan-card:nth-child(2){--tx:-75px;--ty:4px}
+    .fan-card:nth-child(3){--tx:-25px;--ty:1px}
+    .fan-card:nth-child(4){--tx:25px;--ty:1px}
+    .fan-card:nth-child(5){--tx:75px;--ty:4px}
+    .fan-card:nth-child(6){--tx:125px;--ty:12px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fan-card{transition:none}
+  }
+
+  /* ---------- Micro-motion ----------
+     Small, smooth, transform-only touches across the site: a
+     bobbing scroll cue at the hero's bottom, arrow nudges on
+     hover/focus, and a gentle lift on the social icons. Fades stay
+     with the scroll-fade system (opacity); these motions only
+     ever touch transforms — on separate elements or on the
+     independent translate property where the two could meet — so
+     nothing fights or jitters. The services accordion's
+     plus/minus already rotates smoothly (its .svc-ind bars carry
+     a .4s transform transition), so it needs nothing here. The
+     page has no back-to-top control, so none is styled. */
+  /* Hero scroll-down cue — a quiet chevron at the hero's bottom.
+     Its inner icon bobs gently; the button's own opacity is driven
+     by the micro-motion script from the same hero scroll progress
+     as .hero-inner's --hp fade, so it disappears as the hero is
+     scrolled past. */
+  .scroll-cue{
+    position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;
+    width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;color:#fff;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.28);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .scroll-cue svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+  .scroll-cue-icon{display:block;line-height:0;animation:cueBob 1.8s ease-in-out infinite alternate}
+  @keyframes cueBob{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+  .scroll-cue:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  @media (max-height:560px){.scroll-cue{display:none}}
+  /* Project card expand arrows — a small downward nudge on hover /
+     focus, carried on the independent translate property so it
+     composes with the chevron's open/close rotation (whose own
+     .45s transform transition is untouched) instead of replacing
+     it. The higher-specificity transition line only adds
+     `translate` to the chevron's existing transition. */
+  .work-card .work-toggle svg{transition:transform .45s cubic-bezier(.22,.61,.21,1),translate .3s ease}
+  .work-toggle:hover svg,.work-toggle:focus-visible svg{translate:0 2px}
+  /* View All Projects chevron — nudges in its pointing direction
+     (down when collapsed, up when expanded) */
+  .more-wrap .more-btn svg{transition:transform .35s ease,translate .3s ease}
+  .more-btn:hover svg,.more-btn:focus-visible svg{translate:0 2px}
+  .more-btn.expanded:hover svg,.more-btn.expanded:focus-visible svg{translate:0 -2px}
+  /* Diagonal arrows on Preview Project and the hero Explore CTA —
+     slide a touch up-and-out on hover/focus, mirrored in RTL */
+  .preview-btn span,.cta-explore>span{display:inline-block;transition:transform .25s ease}
+  .preview-btn:hover span,.preview-btn:focus-visible span,
+  .cta-explore:hover>span,.cta-explore:focus-visible>span{transform:translate(2px,-2px)}
+  html[dir="rtl"] .preview-btn:hover span,html[dir="rtl"] .preview-btn:focus-visible span,
+  html[dir="rtl"] .cta-explore:hover>span,html[dir="rtl"] .cta-explore:focus-visible>span{transform:translate(-2px,-2px)}
+  /* Project-page back arrows — slide toward their pointing
+     direction (left in LTR; right in RTL, where the glyph itself
+     is already mirrored by its scaleX transform) */
+  .pv-back .pv-arrow{transition:translate .25s ease}
+  .pv-back:hover .pv-arrow,.pv-back:focus-visible .pv-arrow{translate:-3px 0}
+  html[dir="rtl"] .pv-back:hover .pv-arrow,html[dir="rtl"] .pv-back:focus-visible .pv-arrow{translate:3px 0}
+  /* Social icons — a gentle lift and a soft mint glow on hover */
+  .soc{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+  @media (hover:hover) and (pointer:fine){
+    .soc:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 14px rgba(49,184,164,.35)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .scroll-cue-icon{animation:none}
+    .work-card .work-toggle svg,.more-wrap .more-btn svg,
+    .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc{transition:none}
+    .work-toggle:hover svg,.work-toggle:focus-visible svg,
+    .more-btn:hover svg,.more-btn:focus-visible svg,
+    .more-btn.expanded:hover svg,.more-btn.expanded:focus-visible svg,
+    .pv-back:hover .pv-arrow,.pv-back:focus-visible .pv-arrow{translate:none}
+    .preview-btn:hover span,.preview-btn:focus-visible span,
+    .cta-explore:hover>span,.cta-explore:focus-visible>span{transform:none}
+    .soc:hover{transform:none;box-shadow:none}
+  }
+
   /* ---------- Sections ---------- */
   section{padding:92px 0}
   section.alt{background:var(--bg-2)}
@@ -699,7 +853,7 @@
   .work-media:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
   body.pv-mode .hero,body.pv-mode .marquee,body.pv-mode #work,
   body.pv-mode #services,body.pv-mode #about,body.pv-mode #skills,
-  body.pv-mode #contact{display:none}
+  body.pv-mode #contact,body.pv-mode #fanSection{display:none}
   .project-view{padding:104px 0 84px;background:var(--bg-2);min-height:100svh}
   .project-view[hidden]{display:none}
   .pv-back{
@@ -1321,7 +1475,36 @@
       <a class="btn btn-hero-outline cta-work" href="#contact">Let's Work Together</a>
     </div>
   </div>
+  <button type="button" class="scroll-cue" id="scrollCue" aria-label="Scroll down to the highlights">
+    <span class="scroll-cue-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5l7 7 7-7"/></svg></span>
+  </button>
 </div>
+
+<!-- HIGHLIGHTS FAN — six project covers on portrait cards directly
+     below the hero: they start stacked in a tight fan and spread
+     open as the section scrolls through the viewport (driven by the
+     fan script at the end of the page; the CSS alone shows the
+     finished spread, so no-JS and reduced-motion visitors see the
+     open fan statically). Each card is a real link to that
+     project's own page, using the same ?section=&project= routing
+     as the project cards. -->
+<section class="fan-section" id="fanSection" aria-label="Highlights">
+  <div class="wrap">
+    <div class="fan-head reveal">
+      <p class="kicker" id="fanKicker">Highlights</p>
+    </div>
+    <div class="fan-stage reveal">
+      <div class="fan-track" id="fanTrack">
+        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="lazy" /><span class="fan-card-label">Karka</span></a>
+        <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="lazy" /><span class="fan-card-label">SOLVIA</span></a>
+        <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="lazy" /><span class="fan-card-label">Hibrayer 2026</span></a>
+        <a class="fan-card" data-fan-project="kaas" data-fan-title="KAAS" href="?section=branding&amp;project=kaas" aria-label="Open KAAS project"><img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="" loading="lazy" /><span class="fan-card-label">KAAS</span></a>
+        <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="lazy" /><span class="fan-card-label">Luppo Dream</span></a>
+        <a class="fan-card" data-fan-project="nabd" data-fan-title="Nabd Clinic" href="?section=branding&amp;project=nabd" aria-label="Open Nabd Clinic project"><img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="" loading="lazy" /><span class="fan-card-label">Nabd Clinic</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="marqueeTrack">
@@ -3481,6 +3664,7 @@
     heroSub:'أصمّم هويات بصرية مميزة وشعارات عربية وأنظمة تواصل بصري تُضفي الحياة على العلامات التجارية.',
     ctaWork:'لنعمل معًا', ctaExplore:'استكشف أعمالي ', cvDownload:'تحميل السيفي',
     marquee:['الهوية البصرية','الخط العربي','تصميم الشعارات','أدلة الهوية','سوشيال ميديا','العروض التقديمية','الإنفوجرافيك'],
+    fanKicker:'لمحات مختارة', cueLabel:'مرّر للأسفل إلى لمحات مختارة',
     workKicker:'أعمالي', workTitle:'أعمال مختارة',
     workLead:'مختارات من مشاريع الهوية والحملات والخطوط — كل مشروع مبني على استراتيجية، ومُنجز بهوية بصرية متّسقة. مرّر فوق أي مشروع لتصفّح صوره، واضغط على صورته لفتح صفحة المشروع المنفصلة، واضغط السهم لتوسيعه، وزر «معاينة المشروع» يفتح معرض صوره الكامل.',
     filters:{ all:'الكل', branding:'الهوية البصرية', logo:'الشعار والخط', social:'سوشيال ميديا', presentation:'العروض والتخطيط', infographic:'إنفوجرافيك' },
@@ -3528,6 +3712,8 @@
     ctaExplore: ($('.cta-explore') && $('.cta-explore').firstChild) ? $('.cta-explore').firstChild.textContent : '',
     cvDownload: txt($('.cv-download')),
     marquee: $$('#marqueeTrack > span').slice(0, 7).map(function(s){ return s.firstChild ? s.firstChild.textContent : ''; }),
+    fanKicker: txt($('#fanKicker')),
+    cueLabel: ($('#scrollCue') ? $('#scrollCue').getAttribute('aria-label') : ''),
     workKicker: txt($('#work .kicker')), workTitle: txt($('#work .title')), workLead: txt($('#work .lead')),
     filters: {}, preview: '', behance: txt($('a.btn-ghost[href*="behance"]')),
     svcKicker: txt($('#services .kicker')), svcTitle: txt($('#services .title')),
@@ -3631,6 +3817,13 @@
     setFirstText($('.cta-explore'), S.ctaExplore);
     $$('.cv-download').forEach(function(a){ setText(a, S.cvDownload); });
     $$('#marqueeTrack > span').forEach(function(s, i){ setFirstText(s, S.marquee[i % S.marquee.length]); });
+    setText($('#fanKicker'), S.fanKicker);
+    $$('.fan-card').forEach(function(card){
+      var nm = card.getAttribute('data-fan-title') || '';
+      card.setAttribute('aria-label', ar ? ('افتح مشروع ' + nm) : ('Open ' + nm + ' project'));
+    });
+    var cueEl = $('#scrollCue');
+    if (cueEl) cueEl.setAttribute('aria-label', S.cueLabel);
     setText($('#work .kicker'), S.workKicker);
     setText($('#work .title'), S.workTitle);
     setText($('#work .lead'), S.workLead);
@@ -3777,6 +3970,149 @@
   var saved = null;
   try { saved = sessionStorage.getItem('portfolio-lang'); } catch (e) {}
   apply(saved === 'ar' ? 'ar' : 'en');
+})();
+</script>
+<script>
+(function(){
+  // ---------- Highlights fan (below the hero) ----------
+  // Scroll-linked fan: the six cards pivot from a shared point
+  // below their bottom edge (transform-origin 50% 120% in CSS).
+  // Progress is a pure function of the section's travel through
+  // the viewport — 0 while the section is still below the fold
+  // (cards tightly stacked near the centre, rotations -5°..+5°,
+  // heavily overlapping) rising to 1 as the section moves up
+  // through the viewport (cards fanned to rotations -16°..+16°,
+  // translated outward, outer cards a touch lower on a gentle
+  // arc), with a small left-to-right stagger per card. Scrolling
+  // back up retraces the same path in reverse. Like the reveal
+  // system, the rendered progress is eased toward the
+  // scroll-implied target in a rAF loop that runs only while the
+  // value is still settling, kicked by scroll/resize events. In
+  // RTL the fan mirrors (rotations and offsets flip sign) so the
+  // spread reads the same in Arabic. Reduced-motion visitors get
+  // the finished spread statically, exactly as the CSS alone
+  // (no-JS) already shows it.
+  var section = document.getElementById('fanSection');
+  if (!section) return;
+  var track = document.getElementById('fanTrack');
+  var cards = Array.prototype.slice.call(section.querySelectorAll('.fan-card'));
+  if (!track || !cards.length) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var N = cards.length;
+  function metrics() {
+    var tw = track.clientWidth || window.innerWidth || 0;
+    var cw = cards[0].offsetWidth || 204;
+    // Adjacent centres end up (track - card) / 5 apart, which keeps
+    // the spread inside the track at any width and — on phones,
+    // where the cards shrink to 96px — leaves every card's centre
+    // uncovered by its neighbours, so each card stays tappable.
+    var unit = Math.min(118, Math.max(30, (tw - cw) / 5));
+    return { unit: unit, tyScale: Math.max(0.35, unit / 110) };
+  }
+  function render(p) {
+    var m = metrics();
+    var dirSign = document.documentElement.dir === 'rtl' ? -1 : 1;
+    cards.forEach(function(card, i) {
+      var c = i - (N - 1) / 2; // -2.5 .. +2.5 across the fan
+      var stagger = i * 0.035;
+      var lp = (p - stagger) / (1 - 0.035 * (N - 1));
+      lp = Math.min(1, Math.max(0, lp));
+      var e = lp * lp * (3 - 2 * lp); // smoothstep
+      var rot = (c * 2) + ((c * 6.4) - (c * 2)) * e;
+      var x = (c * 10) + ((c * m.unit) - (c * 10)) * e;
+      var y = (Math.abs(c) * 1.5) + ((c * c * 4.4 * m.tyScale) - (Math.abs(c) * 1.5)) * e;
+      card.style.transform = 'translate(-50%,0) translateX(' + (x * dirSign).toFixed(1) + 'px) translateY(' + y.toFixed(1) + 'px) rotate(' + (rot * dirSign).toFixed(2) + 'deg)';
+      card.style.zIndex = String(20 - Math.round(Math.abs(c) * 2));
+    });
+  }
+  if (reduceMotion) { render(1); return; }
+  function targetProgress() {
+    var r = section.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (!vh || r.height <= 0) return 0; // hidden (project view): leave the fan as-is
+    var start = vh * 0.98;
+    var end = vh * 0.18;
+    var p = (start - r.top) / (start - end);
+    return Math.min(1, Math.max(0, p));
+  }
+  var cur = -1;
+  var ticking = false;
+  function frame() {
+    var t = targetProgress();
+    if (cur < 0) cur = t;
+    var diff = t - cur;
+    if (Math.abs(diff) < 0.002) {
+      cur = t;
+      render(cur);
+      ticking = false;
+      return;
+    }
+    cur += diff * 0.28;
+    render(cur);
+    requestAnimationFrame(frame);
+  }
+  function kick() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick, { passive: true });
+  // A language switch flips dir (and with it the fan's mirror);
+  // re-render shortly after so the spread mirrors without waiting
+  // for the next scroll.
+  document.querySelectorAll('.lang-btn').forEach(function(b) {
+    b.addEventListener('click', function() { setTimeout(kick, 60); });
+  });
+  kick();
+})();
+</script>
+<script>
+(function(){
+  // ---------- Hero scroll-down cue ----------
+  // The cue sits at the hero's bottom (its icon's gentle bob is
+  // pure CSS). Clicking it smooth-scrolls to the fan section right
+  // below the hero. Its fade follows the hero's own scroll fade:
+  // the same progress formula the main script uses for
+  // .hero-inner's --hp (progress = scrollY / (heroHeight * 0.9),
+  // opacity = 1 - smoothstep(progress)), written here to the cue's
+  // own opacity so the two never fight — the main script owns
+  // --hp on .hero-inner, this script owns only the cue. Once
+  // nearly invisible it also drops pointer events. Reduced-motion
+  // visitors keep the cue fully visible and static, exactly like
+  // the hero itself, and their click scrolls without smoothing.
+  var cue = document.getElementById('scrollCue');
+  if (!cue) return;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cue.addEventListener('click', function() {
+    var fan = document.getElementById('fanSection');
+    if (fan) fan.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+  if (reduceMotion) return;
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var heroH = hero.offsetHeight || 0;
+    if (heroH <= 0) return; // hero hidden (project view): the cue is inside it and hidden too
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var heroTop = hero.getBoundingClientRect().top + sy;
+    var scrolled = sy - heroTop;
+    var p = scrolled <= 0 ? 0 : Math.min(1, scrolled / (heroH * 0.9));
+    var s = p * p * (3 - 2 * p);
+    var o = 1 - s;
+    cue.style.opacity = o.toFixed(3);
+    cue.style.pointerEvents = o <= 0.02 ? 'none' : '';
+  }
+  function kick() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick, { passive: true });
+  update();
 })();
 </script>
 </body>
