@@ -619,6 +619,33 @@
   .work-toggle:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
   .work-toggle svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.22,.61,.21,1)}
   .work-card.expanded .work-toggle svg{transform:rotate(180deg)}
+  /* Like button — a subtle pill under each card's title (and beside
+     the project page's title): a heart outline plus the project's
+     like count. Tapping it toggles this visitor's like; the liked
+     state fills the heart with the mint accent and gives the pill a
+     mint border. Counts come from the site's likes API and sync
+     between the card and the project page (see the likes script). */
+  .like-btn{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+    background:var(--chip);border:1px solid var(--card-line);color:var(--muted);
+    border-radius:999px;padding:7px 14px;min-height:36px;margin-top:11px;
+    font-family:inherit;font-size:13.5px;font-weight:700;line-height:1;
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .2s ease,color .2s ease,background .2s ease;
+  }
+  .like-btn svg{
+    width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;transition:fill .2s ease,stroke .2s ease;
+  }
+  .like-btn .like-count{font-variant-numeric:tabular-nums;min-width:1ch;text-align:center}
+  .like-btn.liked{border-color:var(--teal);color:var(--teal-bright);background:rgba(49,184,164,.1)}
+  .like-btn.liked svg{fill:var(--teal);stroke:var(--teal)}
+  .like-btn:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+  @keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+  .like-btn.pop{animation:likePop .35s cubic-bezier(.22,.61,.21,1)}
+  @media (prefers-reduced-motion: reduce){.like-btn.pop{animation:none}}
+  .pv-like-row{margin:14px 0 2px}
+  .pv-like-row .like-btn{margin-top:0}
   /* Hover motion — pointer devices only, so touch never gets stuck states */
   @media (hover:hover) and (pointer:fine){
     /* No zoom on hover: scaling the cover (or a cycling slide) past
@@ -1250,6 +1277,9 @@
     <p class="pv-cat" id="pvCat"></p>
     <h1 class="pv-title" id="pvTitle"></h1>
     <div class="work-tags pv-tags" id="pvTags"></div>
+    <div class="pv-like-row">
+      <button class="like-btn" type="button" id="pvLike" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+    </div>
     <div class="pv-desc" id="pvDesc"></div>
     <div class="gallery-stage pv-stage">
       <img width="1200" height="674" decoding="async" id="pvImg" src="assets/f15d4e7862ff.webp" alt="" />
@@ -1331,6 +1361,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Karka</h3>
+          <button class="like-btn" type="button" data-like="karka" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Packaging</span><span>Egyptian Heritage</span></div>
@@ -1348,6 +1379,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Healthcare Branding &amp; Digital Communication</h3>
+          <button class="like-btn" type="button" data-like="healthcare" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Digital Communication</span><span>Healthcare</span></div>
@@ -1365,6 +1397,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>SOLVIA</h3>
+          <button class="like-btn" type="button" data-like="solvia" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Campaign</span><span>Art Direction</span></div>
@@ -1382,6 +1415,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Luppo Dream</h3>
+          <button class="like-btn" type="button" data-like="luppo" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Campaign</span><span>Art Direction</span></div>
@@ -1400,6 +1434,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Nabd Clinic</h3>
+          <button class="like-btn" type="button" data-like="nabd" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Healthcare</span><span>Visual Identity</span></div>
@@ -1417,6 +1452,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Brand Guideline — Enhance</h3>
+          <button class="like-btn" type="button" data-like="guideline" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Guidelines</span><span>Brand Identity</span><span>Print</span></div>
@@ -1433,6 +1469,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Company Profile — Kafaah</h3>
+          <button class="like-btn" type="button" data-like="kafaah" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Company Profile</span><span>Layout</span></div>
@@ -1450,6 +1487,7 @@
         <div class="work-head">
           <p class="work-cat">Infographic</p>
           <h3>Infographic 2</h3>
+          <button class="like-btn" type="button" data-like="infographic2" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Infographic</span><span>Arabic Typography</span><span>Saudi Heritage</span></div>
@@ -1467,6 +1505,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Kaizen</h3>
+          <button class="like-btn" type="button" data-like="kaizen" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Coffee Brand</span><span>Layout</span></div>
@@ -1484,6 +1523,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Bouklet</h3>
+          <button class="like-btn" type="button" data-like="bouklet" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Awareness</span><span>Layout</span></div>
@@ -1501,6 +1541,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Skincare</h3>
+          <button class="like-btn" type="button" data-like="skincare" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Campaign</span><span>Beauty</span></div>
@@ -1518,6 +1559,7 @@
         <div class="work-head">
           <p class="work-cat">Logo &amp; Typography</p>
           <h3>Hibrayer 2026</h3>
+          <button class="like-btn" type="button" data-like="hibrayer" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Arabic Typography</span><span>Lettering</span><span>Composition</span></div>
@@ -1535,6 +1577,7 @@
         <div class="work-head">
           <p class="work-cat">Logo &amp; Typography</p>
           <h3>Hibrayer 2025</h3>
+          <button class="like-btn" type="button" data-like="hibrayer2025" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Arabic Typography</span><span>Calligraphy</span><span>Composition</span></div>
@@ -1552,6 +1595,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>KAAS</h3>
+          <button class="like-btn" type="button" data-like="kaas" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Arabic Logo</span><span>Visual Identity</span></div>
@@ -1569,6 +1613,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>KHUBZA</h3>
+          <button class="like-btn" type="button" data-like="khubza" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Logo Design</span><span>Bakery</span></div>
@@ -1586,6 +1631,7 @@
         <div class="work-head">
           <p class="work-cat">Infographic</p>
           <h3>Infographic Design</h3>
+          <button class="like-btn" type="button" data-like="infographic" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Infographic</span><span>Data Visualization</span><span>Layout</span></div>
@@ -1603,6 +1649,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Wabar</h3>
+          <button class="like-btn" type="button" data-like="wabar" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Home Accessories</span><span>Digital</span></div>
@@ -1620,6 +1667,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>The Saudi Contractors Authority</h3>
+          <button class="like-btn" type="button" data-like="contractors" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Corporate</span><span>Layout</span></div>
@@ -1637,6 +1685,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>De Nata</h3>
+          <button class="like-btn" type="button" data-like="denata" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Presentation</span><span>Food Brand</span></div>
@@ -1654,6 +1703,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Cybrani</h3>
+          <button class="like-btn" type="button" data-like="cybrani" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Service Portfolio</span><span>Technology</span></div>
@@ -2721,6 +2771,13 @@
         s.textContent = sp.textContent;
         pvTags.appendChild(s);
       });
+      // The project page's Like button points at this project, so it
+      // shows (and toggles) the same count/state as the card's button.
+      var pvLikeBtn = document.getElementById('pvLike');
+      if (pvLikeBtn) {
+        pvLikeBtn.setAttribute('data-like', pvSlug);
+        if (window.__renderLikes) window.__renderLikes();
+      }
       var pvDesc = document.getElementById('pvDesc');
       pvDesc.innerHTML = '';
       pvCard.querySelectorAll('.work-expand-pad > p').forEach(function(p) {
@@ -3259,6 +3316,116 @@
 </script>
 <script>
 (function(){
+  // ---------- Project likes ----------
+  // Every project card and the project page carry a Like button
+  // (heart + count). Counts come from the site's own likes API:
+  // GET /api/likes returns {"counts": {slug: n}} for all projects,
+  // and POST /api/likes {"slug", "action": "like"|"unlike"} records
+  // this visitor's toggle (the server counts one like per visitor
+  // per project). The visitor's own liked projects are remembered
+  // in this browser (localStorage "likedProjects") so their hearts
+  // stay filled on return visits. Card and project-page buttons for
+  // the same project always render from this one state, so they stay
+  // in sync. If the API is unreachable (e.g. a static preview with
+  // no backend), the buttons still work locally — counts start at 0
+  // and no error is ever shown to the visitor.
+  var SLUG_OK = /^[a-z0-9][a-z0-9-]{0,39}$/;
+  var counts = {};
+  var touched = {};
+  var liked = [];
+  try { liked = JSON.parse(localStorage.getItem('likedProjects') || '[]'); } catch (e) { liked = []; }
+  if (!Array.isArray(liked)) liked = [];
+  liked = liked.filter(function(s){ return typeof s === 'string' && SLUG_OK.test(s); });
+
+  function isAr() { return document.documentElement.lang === 'ar'; }
+  function isLiked(slug) { return liked.indexOf(slug) !== -1; }
+  function countFor(slug) {
+    var n = counts[slug];
+    return (typeof n === 'number' && isFinite(n) && n > 0) ? Math.floor(n) : 0;
+  }
+  function saveLiked() {
+    try { localStorage.setItem('likedProjects', JSON.stringify(liked)); } catch (e) {}
+  }
+
+  function render() {
+    document.querySelectorAll('.like-btn[data-like]').forEach(function(btn) {
+      var slug = btn.getAttribute('data-like');
+      if (!slug || !SLUG_OK.test(slug)) return;
+      var on = isLiked(slug);
+      btn.classList.toggle('liked', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', isAr() ? 'إعجاب بالمشروع' : 'Like this project');
+      var c = btn.querySelector('.like-count');
+      if (c) c.textContent = String(countFor(slug));
+    });
+  }
+  // The project page points its Like button at the open project and
+  // asks for a re-render through this hook.
+  window.__renderLikes = render;
+
+  function toggle(btn) {
+    var slug = btn.getAttribute('data-like');
+    if (!slug || !SLUG_OK.test(slug)) return;
+    var nowLiked = !isLiked(slug);
+    touched[slug] = true;
+    if (nowLiked) {
+      liked.push(slug);
+      counts[slug] = countFor(slug) + 1;
+    } else {
+      liked = liked.filter(function(s){ return s !== slug; });
+      counts[slug] = Math.max(0, countFor(slug) - 1);
+    }
+    saveLiked();
+    render();
+    // Small pop on the tapped heart (the CSS animation is disabled
+    // under prefers-reduced-motion).
+    btn.classList.remove('pop');
+    void btn.offsetWidth;
+    btn.classList.add('pop');
+    // Record the toggle on the server and reconcile with its count;
+    // a failed post keeps the local optimistic state, silently.
+    try {
+      fetch('/api/likes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: slug, action: nowLiked ? 'like' : 'unlike' })
+      }).then(function(r) {
+        return r && r.ok ? r.json() : null;
+      }).then(function(d) {
+        if (d && typeof d.count === 'number') { counts[slug] = d.count; render(); }
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  document.querySelectorAll('.like-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(ev) {
+      // A like never expands the card or opens the project page.
+      ev.preventDefault();
+      ev.stopPropagation();
+      toggle(btn);
+    });
+  });
+
+  render();
+  try {
+    fetch('/api/likes', { headers: { 'Accept': 'application/json' } })
+      .then(function(r) { return r && r.ok ? r.json() : null; })
+      .then(function(d) {
+        if (d && d.counts && typeof d.counts === 'object') {
+          Object.keys(d.counts).forEach(function(k) {
+            // A project the visitor already toggled during this load
+            // keeps its optimistic count; the rest take the server's.
+            if (!touched[k] && typeof d.counts[k] === 'number') counts[k] = d.counts[k];
+          });
+          render();
+        }
+      })
+      .catch(function() {});
+  } catch (e) {}
+})();
+</script>
+<script>
+(function(){
   // ---------- Full-site language toggle: EN (default) / AR (RTL) ----------
   // English strings are captured from the page itself on first load, so
   // switching back restores the exact original wording. The Arabic copy
@@ -3335,7 +3502,7 @@
     footer:'© 2026 Dina Belall Higazy. جميع الحقوق محفوظة.',
     cursor:'دخول', video:'شاهد فيديو المشروع ↗',
     watchTikTok:'المشاهدة على تيك توك ↗', watchVimeo:'المشاهدة على فيميو ↗', playSketch:'تشغيل فيديو الاسكتش', playVideo:'تشغيل هذا الفيديو', stopVideo:'إيقاف الفيديو', playSketchN:'تشغيل فيديو الاسكتش ', playVideoN:'تشغيل الفيديو ',
-    pvBack:'رجوع للبورتفوليو', pvGallery:'معرض المشروع',
+    pvBack:'رجوع للبورتفوليو', pvGallery:'معرض المشروع', likeProject:'إعجاب بالمشروع',
     openPage:'فتح صفحة مشروع ', openPageSuffix:'',
     burger:'فتح القائمة', showFor:'عرض تفاصيل ', hideFor:'إخفاء تفاصيل ', showImage:'عرض الصورة '
   };
@@ -3371,7 +3538,7 @@
     footer: txt($('footer .foot p')),
     cursor: txt($('#cursorDot span')), video: txt($('#galleryVideoLink')),
     watchTikTok: txt($('#galleryFallbackLink')), watchVimeo: 'Watch on Vimeo ↗', playSketch: 'Play this sketch video', playVideo: 'Play this video', stopVideo: 'Stop the video', playSketchN: 'Play sketch video ', playVideoN: 'Play video ',
-    pvBack: txt($('#pvBackText')), pvGallery: txt($('#pvGalleryTitle')),
+    pvBack: txt($('#pvBackText')), pvGallery: txt($('#pvGalleryTitle')), likeProject: 'Like this project',
     openPage: 'Open the project page for ', openPageSuffix: '',
     burger: 'Open menu', showFor: 'Show details for ', hideFor: 'Hide details for ', showImage: 'Show image '
   };
@@ -3545,6 +3712,8 @@
       var media = card.querySelector('.work-media');
       if (media) media.setAttribute('aria-label', S.openPage + txt(card.querySelector('h3')) + S.openPageSuffix);
     });
+    // Like buttons (cards + project page) follow the language too.
+    $$('.like-btn').forEach(function(b){ b.setAttribute('aria-label', S.likeProject); });
     // Dedicated project page (when this tab is one): its title, tags,
     // description, gallery heading and back links follow the language too.
     if (window.__pvSlug) {
