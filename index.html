@@ -135,12 +135,35 @@
   .hero-logo{
     position:relative;width:min(320px,66vw);margin:-18px auto -10px;line-height:0;
     transition:transform .45s cubic-bezier(.22,.61,.21,1),filter .45s ease;
-    /* Perspective for the 3D coin-flip spin below: the logo layers
-       sit inside .hero-logo-spin, which rotates around its own
-       vertical axis (rotateY) seen through this perspective, so the
-       letterforms genuinely compress at the edges as they turn —
-       like a rotating 3D emblem — instead of a flat 2D flip. */
-    perspective:1000px;
+  }
+  /* Float wrapper — sits between .hero-logo and the spin wrapper.
+     It carries the 1000px perspective for the 3D coin-flip spin
+     (the spin wrapper is its direct child, so the letterforms
+     genuinely compress at the edges as they turn — like a rotating
+     3D emblem — instead of a flat 2D flip), and, once the entrance
+     has finished, the gentle idle "breathing" below: a slow ±4px
+     vertical float plus a soft glow that swells and settles. The
+     float lives on this wrapper precisely so it never fights the
+     spin wrapper's rotateY — the two transforms sit on different
+     elements and simply compose, so the float keeps drifting
+     harmlessly even while the emblem spins. */
+  .hero-logo-float{
+    position:relative;line-height:0;perspective:1000px;
+  }
+  html.js-reveal .hero-logo.play.entered .hero-logo-float{
+    animation:logoFloat 4.5s ease-in-out infinite alternate,logoGlowBreathe 4.5s ease-in-out infinite alternate;
+  }
+  @keyframes logoFloat{
+    from{transform:translateY(-4px)}
+    to{transform:translateY(4px)}
+  }
+  /* Glow breathing — a drop-shadow cast by the wrapper follows the
+     calligraphy's own alpha, so the halo around the letters swells
+     and settles in step with the float. It is a filter (not a
+     transform), so it never competes with the float or the spin. */
+  @keyframes logoGlowBreathe{
+    from{filter:drop-shadow(0 0 5px rgba(255,255,255,.14))}
+    to{filter:drop-shadow(0 0 15px rgba(255,255,255,.42)) drop-shadow(0 0 26px rgba(63,208,186,.14))}
   }
   .hero-logo img{
     width:100%;height:auto;display:block;position:relative;z-index:1;
@@ -254,38 +277,41 @@
     100%{opacity:0;background-position:-15% 0}
   }
   /* Idle shine — a second shine layer on an endless loop: a
-     bright, wide glint sweeps clearly across the calligraphy
-     over the first second of each 4s cycle, then the logo rests
-     calm for the remaining three. (An earlier, fainter version
-     of this glint was too subtle to notice on a phone, so the
-     band is wider and stronger now — still a soft light pass,
-     not a flash.) Same mask as the tap
-     shine, so the glint only ever travels over the letterforms.
-     The loop is gated three ways: the .entered class is added by
-     the script only once the two-stage entrance has finished,
-     so it never overlaps the drawing; :not(.shining) and
-     :not(:hover) hand the logo over to the spin (and its own
-     shine) while either is active, and the loop resumes when
-     they end; and the reduced-motion block below switches it
-     off entirely. Without JS there is no .entered, so the logo
-     simply rests, exactly as before. */
+     mint-teal glint sweeps across the calligraphy over the first
+     ~1.2s of each 4s cycle, then the logo rests calm for the
+     remaining ~2.8s. The band is TINTED and multiplied, not a
+     white screen pass: screen-blending any colour over the
+     logo's near-white letterforms always comes out white, which
+     is why the earlier white/mint glints measured as no change
+     at all on the live page. Multiply instead darkens the red
+     channel where the band passes, so the letters genuinely
+     flash mint as the glint travels — clearly visible on white.
+     Same mask as the tap shine, so the glint only ever travels
+     over the letterforms. The loop is gated three ways: the
+     .entered class is added by the script only once the
+     two-stage entrance has finished, so it never overlaps the
+     drawing; :not(.shining) and :not(:hover) hand the logo over
+     to the spin (and its own shine) while either is active, and
+     the loop resumes when they end; and the reduced-motion
+     block below switches it off entirely. Without JS there is
+     no .entered, so the logo simply rests, exactly as before. */
   .hero-logo-shine-idle{
     position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.85) 50%,rgba(63,208,186,.5) 57%,transparent 72%);
-    background-size:260% 100%;background-position:115% 0;background-repeat:no-repeat;
+    background:linear-gradient(105deg,transparent 26%,rgba(153,246,228,.75) 40%,rgba(45,212,191,.95) 50%,rgba(20,184,166,.9) 56%,rgba(153,246,228,.75) 62%,transparent 76%);
+    background-size:240% 100%;background-position:115% 0;background-repeat:no-repeat;
     -webkit-mask-image:url(assets/fb705f9fc806.webp);mask-image:url(assets/fb705f9fc806.webp);
     -webkit-mask-size:100% 100%;mask-size:100% 100%;
     -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
-    mix-blend-mode:screen;
+    mix-blend-mode:multiply;
   }
   html.js-reveal .hero-logo.play.entered:not(.shining):not(:hover) .hero-logo-shine-idle{
     animation:logoShineIdle 4s ease-in-out infinite;
   }
   @keyframes logoShineIdle{
     0%{opacity:0;background-position:115% 0}
-    5%{opacity:1}
-    20%{opacity:1}
-    25%,100%{opacity:0;background-position:-15% 0}
+    4%{opacity:1}
+    26%{opacity:1}
+    30%,100%{opacity:0;background-position:-15% 0}
   }
   /* Click / tap pulse: the same lift-and-glow as a one-shot motion,
      replayed on every click or tap via the .shining class from JS —
@@ -312,6 +338,7 @@
     .hero-logo:hover .hero-logo-shine,
     .hero-logo.shining .hero-logo-shine{animation:none}
     .hero-logo .hero-logo-shine-idle{animation:none}
+    .hero-logo .hero-logo-float{animation:none}
   }
   .hero-ar{font-family:"Cairo",sans-serif;color:var(--teal-bright);font-size:clamp(22px,3.4vw,30px);font-weight:600;margin:0 0 10px}
   .hero h1{
@@ -1604,11 +1631,13 @@
   <div class="hero-shade"></div>
   <div class="hero-inner">
     <div class="hero-logo">
-      <div class="hero-logo-spin">
-        <img width="1280" height="720" class="logo-fill" src="assets/fb705f9fc806.webp" alt="Dina Belall Higazy — Arabic calligraphy logo" fetchpriority="high" decoding="async" />
-        <img width="1280" height="720" class="logo-outline" src="assets/01e4f7e25e1b.webp" alt="" aria-hidden="true" decoding="async" />
-        <span class="hero-logo-shine" aria-hidden="true"></span>
-        <span class="hero-logo-shine-idle" aria-hidden="true"></span>
+      <div class="hero-logo-float">
+        <div class="hero-logo-spin">
+          <img width="1280" height="720" class="logo-fill" src="assets/fb705f9fc806.webp" alt="Dina Belall Higazy — Arabic calligraphy logo" fetchpriority="high" decoding="async" />
+          <img width="1280" height="720" class="logo-outline" src="assets/01e4f7e25e1b.webp" alt="" aria-hidden="true" decoding="async" />
+          <span class="hero-logo-shine" aria-hidden="true"></span>
+          <span class="hero-logo-shine-idle" aria-hidden="true"></span>
+        </div>
       </div>
     </div>
     <h1>Dina Belall Higazy</h1>
