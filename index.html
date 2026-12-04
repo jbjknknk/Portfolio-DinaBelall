@@ -873,6 +873,14 @@
     position:relative;z-index:2;width:100%;height:auto;display:block;
     transition:transform .8s cubic-bezier(.22,.61,.21,1),filter .5s ease;
   }
+  /* Karka's card cover is its brand film instead of a still: the
+     clip sits in the frame exactly like a cover image (in flow,
+     full width, its own 16:9 ratio filling the frame edge to edge)
+     and takes no clicks, so the media area keeps opening the
+     project page exactly like every other card. */
+  .work-media>video.card-video{
+    position:relative;z-index:2;width:100%;height:auto;display:block;object-fit:cover;pointer-events:none;
+  }
   .work-media::after{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
     background:linear-gradient(180deg,rgba(13,43,39,0) 55%,rgba(9,18,24,.5) 100%);
@@ -1714,8 +1722,8 @@
 
       <article class="work-card reveal featured" data-cat="branding" data-project="karka">
         <div class="work-media">
-          <img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="Karka — Egyptian fried chicken brand identity, navy packaging with traditional Egyptian patterns" loading="lazy" />
-          <span class="badge">+11 media</span>
+          <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="auto" poster="assets/90eb1f159f0e.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-01.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +12 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -2563,7 +2571,7 @@
   // Project galleries — a card's Preview Project button opens its full
   // image gallery (cover first, then every gallery image from the project).
   var GALLERIES = {
-    karka:        ['assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
+    karka:        ['assets/90eb1f159f0e.jpeg', 'assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
     healthcare:   ['assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
     solvia:       ['assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     luppo:        ['assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
@@ -2591,37 +2599,47 @@
   // kept only as the "Watch on TikTok" fallback link under the stage.
   // Projects absent here keep the plain image behaviour everywhere.
   var GALLERY_VIDEOS = {
+    // The Karka brand film: a single self-hosted clip as the karka
+    // gallery's first item, its poster frame (karka-home-poster.jpg)
+    // being the gallery still at that index. On the project page it
+    // also plays by itself, muted and looping (GALLERY_AUTOPLAY).
+    karka: ['assets/videos/sketches-02.mp4'],
     // The Al Rehab Hospital film: a single self-hosted clip as the
     // healthcare gallery's first item (its poster frame is the
     // gallery still at the same index); later indices stay unset,
     // so those items keep the plain image behaviour.
-    healthcare: ['assets/videos/sketches-01.mp4'],
+    healthcare: ['assets/videos/sketches-03.mp4'],
     // The Kaizen film: the same treatment — a single self-hosted
     // clip as the kaizen gallery's first item, its poster frame
     // (kaizen-poster.webp) being the gallery still at that index.
-    kaizen: ['assets/videos/sketches-02.mp4'],
+    kaizen: ['assets/videos/sketches-04.mp4'],
     // The Hibrayer 2026 logo-animation film: the same treatment —
     // a single self-hosted clip as the hibrayer gallery's first
     // item, its poster frame (hibrayer2026-poster.webp, the final
     // filled logo) being the gallery still at that index. This
     // project has no external video page, so there is no fallback
     // link entry for it below.
-    hibrayer: ['assets/videos/sketches-03.mp4'],
+    hibrayer: ['assets/videos/sketches-05.mp4'],
     // The Hibrayer 2025 films: the same treatment — self-hosted
     // clips as the hibrayer2025 gallery's first two items: the
     // compilation film first, then the "Tafaseel" calligraphy
     // animation; each clip's poster frame (hibrayer2025-poster.webp
     // / tafaseel-poster.webp) is the gallery still at its index.
-    hibrayer2025: ['assets/videos/sketches-04.mp4', 'assets/videos/sketches-05.mp4'],
+    hibrayer2025: ['assets/videos/sketches-06.mp4', 'assets/videos/sketches-07.mp4'],
     // The Bouklet film: the same treatment — a single self-hosted
     // clip as the bouklet gallery's first item, its poster frame
     // (bouklet-poster.webp) being the gallery still at that index.
-    bouklet: ['assets/videos/sketches-06.mp4'],
+    bouklet: ['assets/videos/sketches-08.mp4'],
     // The De Nata film: the same treatment — a single self-hosted
     // clip as the denata gallery's first item, its poster frame
     // (denata-poster.webp) being the gallery still at that index.
-    denata: ['assets/videos/sketches-07.mp4']
+    denata: ['assets/videos/sketches-09.mp4']
   };
+  // Projects whose lead gallery film plays by itself when shown on
+  // the dedicated project page — muted and looping, with the stage
+  // player's native controls kept available: currently only Karka,
+  // whose brand film opens its gallery there.
+  var GALLERY_AUTOPLAY = { karka: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage.
@@ -2929,6 +2947,9 @@
       if (all.length < 2) return;
       var media = card.querySelector('.work-media');
       if (!media) return;
+      // A card whose cover is a playing film (Karka) keeps the
+      // film: no stills cycle over it on hover.
+      if (media.querySelector('video.card-video')) return;
       var cycle = all.slice(0, 7); // cover + up to six gallery images
       var slideEls = [], dotsEl = null, built = false;
       var timer = null, idx = 0;
@@ -3016,6 +3037,32 @@
       }
       card.addEventListener('focusin', preload);
     });
+  }
+  // Karka's card film: the only card whose cover is a video. It
+  // plays by itself (muted, looping) while the card is on screen
+  // and pauses when scrolled out of view, to save battery and
+  // data; the play() call here doubles as the fallback for
+  // browsers that hold back the autoplay attribute until the clip
+  // is actually visible. Reduced-motion visitors never get the
+  // motion: the clip stays on its poster frame.
+  var karkaCardVideo = document.querySelector('.work-card[data-project="karka"] video.card-video');
+  if (karkaCardVideo) {
+    if (reduceMotion) {
+      karkaCardVideo.removeAttribute('autoplay');
+      karkaCardVideo.pause();
+    } else if ('IntersectionObserver' in window) {
+      var karkaVideoIO = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+          if (en.isIntersecting) {
+            var kp = karkaCardVideo.play();
+            if (kp && kp.catch) kp.catch(function() { /* the poster stays if a browser still refuses */ });
+          } else {
+            karkaCardVideo.pause();
+          }
+        });
+      }, { threshold: 0.1 });
+      karkaVideoIO.observe(karkaCardVideo);
+    }
   }
   document.getElementById('galleryClose').addEventListener('click', closeGallery);
   if (gPlayBtn) gPlayBtn.addEventListener('click', gPlayCurrent);
@@ -3118,6 +3165,28 @@
     document.getElementById('pvNext').hidden = !multi;
     var th = pvThumbsEl.children;
     for (var t = 0; t < th.length; t++) th[t].classList.toggle('active', t === pvIndex);
+    // Karka's brand film leads its gallery and plays by itself the
+    // moment it is shown — including when the project page first
+    // opens: muted and looping on the stage player, which keeps
+    // its native controls. Any other item (or project) restores
+    // the player's plain click-to-play defaults. Reduced-motion
+    // visitors get the film loaded paused on its poster frame,
+    // controls ready, instead of any automatic motion.
+    var pvAuto = !!(GALLERY_AUTOPLAY[pvCurrent] && pvVids && pvVids[pvIndex]);
+    pvPlayer.muted = pvAuto;
+    pvPlayer.loop = pvAuto;
+    if (pvAuto) {
+      if (reduceMotion) {
+        pvPlayer.poster = pvImgs[pvIndex];
+        pvPlayer.src = pvVids[pvIndex];
+        pvPlayer.hidden = false;
+        pvStage.classList.add('playing');
+        if (pvPlayBtn) pvPlayBtn.hidden = true;
+        if (pvStopBtn) pvStopBtn.hidden = false;
+      } else {
+        pvPlayCurrent();
+      }
+    }
   }
   function showProject(pvSlug, inPage) {
     if (!pvSlug || !GALLERIES[pvSlug] || !pvView) return false;
