@@ -1082,6 +1082,30 @@
   .pv-grid a:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
   .pv-grid .thumb-play i{width:52px;height:52px;font-size:19px;padding-left:3px;background:rgba(49,184,164,.92)}
   @media (max-width:640px){.pv-grid{grid-template-columns:1fr}}
+  /* SOLVIA full display — its gallery is mostly portrait (4:5)
+     artwork, which the shared stage sizing and the grid's fixed
+     3/2 cover tiles cut off at the edges. While SOLVIA's project
+     page is open (the script puts .is-solvia on the project view),
+     every image is shown complete at its natural aspect ratio:
+     the stage frame shrink-wraps the current image instead of
+     stretching full width and clamping its height, the gallery
+     grid tiles take each image's own height instead of the 3/2
+     cover crop (and the hover zoom that would re-crop them is
+     off), and the thumbnail strip uses tall contain-fit chips.
+     The lead film keeps the full-width player stage it has today
+     (.playing below), so its autoplay framing is unchanged. */
+  #projectView.is-solvia .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-solvia .pv-stage.playing{width:100%}
+  #projectView.is-solvia .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-solvia .pv-grid{align-items:start}
+  #projectView.is-solvia .pv-grid button img,
+  #projectView.is-solvia .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-solvia .pv-grid button:hover img,
+  #projectView.is-solvia .pv-grid a:hover img{transform:none}
+  #projectView.is-solvia .gallery-thumbs button,
+  #projectView.is-solvia .gallery-thumbs a{width:54px;height:68px}
+  #projectView.is-solvia .gallery-thumbs button img,
+  #projectView.is-solvia .gallery-thumbs a img{object-fit:contain}
 
   /* Services — numbered accordion list: an editorial stack of six
      rows separated by hairline dividers. Each row's header (a real
@@ -3219,6 +3243,9 @@
     if (pvCard) {
       window.__pvSlug = pvSlug;
       pvCurrent = pvSlug;
+      // SOLVIA's page shows its (mostly portrait) gallery complete
+      // at natural aspect — see the .is-solvia rules by the grid.
+      pvView.classList.toggle('is-solvia', pvSlug === 'solvia');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -3368,7 +3395,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) pvView.hidden = true;
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
