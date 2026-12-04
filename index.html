@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <meta name="description" content="Dina Belall Higazy — Brand Identity & Graphic Designer. Visual identities, Arabic logos, brand guidelines, social media, presentations and infographics." />
 <link rel="preload" as="image" href="assets/fb705f9fc806.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/f15d4e7862ff.webp" fetchpriority="high" />
 <link rel="preload" as="image" href="assets/01e4f7e25e1b.webp" fetchpriority="high" />
 <title>Dina Belall Higazy</title>
 <meta property="og:title" content="Dina Belall Higazy — Brand Identity & Graphic Design">
@@ -252,10 +253,13 @@
     88%{opacity:1}
     100%{opacity:0;background-position:-15% 0}
   }
-  /* Idle shine — a second shine layer, softer than the tap
-     shine, on an endless loop: a gentle glint sweeps across the
-     calligraphy over the first second of each 5s cycle, then the
-     logo rests calm for the remaining four. Same mask as the tap
+  /* Idle shine — a second shine layer on an endless loop: a
+     bright, wide glint sweeps clearly across the calligraphy
+     over the first second of each 4s cycle, then the logo rests
+     calm for the remaining three. (An earlier, fainter version
+     of this glint was too subtle to notice on a phone, so the
+     band is wider and stronger now — still a soft light pass,
+     not a flash.) Same mask as the tap
      shine, so the glint only ever travels over the letterforms.
      The loop is gated three ways: the .entered class is added by
      the script only once the two-stage entrance has finished,
@@ -267,7 +271,7 @@
      simply rests, exactly as before. */
   .hero-logo-shine-idle{
     position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-    background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.45) 50%,rgba(63,208,186,.26) 54%,transparent 64%);
+    background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.85) 50%,rgba(63,208,186,.5) 57%,transparent 72%);
     background-size:260% 100%;background-position:115% 0;background-repeat:no-repeat;
     -webkit-mask-image:url(assets/fb705f9fc806.webp);mask-image:url(assets/fb705f9fc806.webp);
     -webkit-mask-size:100% 100%;mask-size:100% 100%;
@@ -275,13 +279,13 @@
     mix-blend-mode:screen;
   }
   html.js-reveal .hero-logo.play.entered:not(.shining):not(:hover) .hero-logo-shine-idle{
-    animation:logoShineIdle 5s ease-in-out infinite;
+    animation:logoShineIdle 4s ease-in-out infinite;
   }
   @keyframes logoShineIdle{
     0%{opacity:0;background-position:115% 0}
-    4%{opacity:1}
-    16%{opacity:1}
-    20%,100%{opacity:0;background-position:-15% 0}
+    5%{opacity:1}
+    20%{opacity:1}
+    25%,100%{opacity:0;background-position:-15% 0}
   }
   /* Click / tap pulse: the same lift-and-glow as a one-shot motion,
      replayed on every click or tap via the .shining class from JS —
@@ -535,12 +539,21 @@
     .fan-track{height:176px}
     .fan-card{width:96px;height:128px;border-radius:12px}
     .fan-card-label{font-size:11.5px;left:8px;right:8px;bottom:7px}
-    .fan-card:nth-child(1){--tx:-125px;--ty:12px}
-    .fan-card:nth-child(2){--tx:-75px;--ty:4px}
-    .fan-card:nth-child(3){--tx:-25px;--ty:1px}
-    .fan-card:nth-child(4){--tx:25px;--ty:1px}
-    .fan-card:nth-child(5){--tx:75px;--ty:4px}
-    .fan-card:nth-child(6){--tx:125px;--ty:12px}
+    /* Phone spread — wider than the track is deep: adjacent
+       centres sit 58px apart (the fan script uses the same 58px
+       unit on phones), so every card keeps a visible, tappable
+       strip at least ~56px wide at 390px instead of the old
+       ~50px sliver a finger easily missed; the outer cards bleed
+       a few px past the track and the section's overflow:hidden
+       trims them at the screen edge. Tilts ease off ~20% here
+       too, which straightens the cards' edges and buys back a
+       little more of each strip. Karka stays centre and front. */
+    .fan-card:nth-child(1){--tx:-145px;--ty:14px;--rot:-8.5deg}
+    .fan-card:nth-child(2){--tx:-87px;--ty:5px;--rot:-4.3deg}
+    .fan-card:nth-child(3){--tx:-29px;--ty:1px;--rot:0deg}
+    .fan-card:nth-child(4){--tx:29px;--ty:1px;--rot:4.3deg}
+    .fan-card:nth-child(5){--tx:87px;--ty:5px;--rot:8.5deg}
+    .fan-card:nth-child(6){--tx:145px;--ty:14px;--rot:12.8deg}
   }
   @media (prefers-reduced-motion: reduce){
     .fan-card{transition:none}
@@ -1630,12 +1643,12 @@
          full opacity (tappable) at all times. -->
     <div class="fan-stage">
       <div class="fan-track" id="fanTrack">
-        <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><span class="fan-card-in"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="lazy" /><span class="fan-card-label">SOLVIA</span></span></a>
-        <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><span class="fan-card-in"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="lazy" /><span class="fan-card-label">Hibrayer 2026</span></span></a>
-        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><span class="fan-card-in"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="lazy" /><span class="fan-card-label">Karka</span></span></a>
-        <a class="fan-card" data-fan-project="kaas" data-fan-title="KAAS" href="?section=branding&amp;project=kaas" aria-label="Open KAAS project"><span class="fan-card-in"><img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="" loading="lazy" /><span class="fan-card-label">KAAS</span></span></a>
-        <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><span class="fan-card-in"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="lazy" /><span class="fan-card-label">Luppo Dream</span></span></a>
-        <a class="fan-card" data-fan-project="nabd" data-fan-title="Nabd Clinic" href="?section=branding&amp;project=nabd" aria-label="Open Nabd Clinic project"><span class="fan-card-in"><img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="" loading="lazy" /><span class="fan-card-label">Nabd Clinic</span></span></a>
+        <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><span class="fan-card-in"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="eager" /><span class="fan-card-label">SOLVIA</span></span></a>
+        <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><span class="fan-card-in"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="eager" /><span class="fan-card-label">Hibrayer 2026</span></span></a>
+        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><span class="fan-card-in"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="eager" fetchpriority="high" /><span class="fan-card-label">Karka</span></span></a>
+        <a class="fan-card" data-fan-project="kaas" data-fan-title="KAAS" href="?section=branding&amp;project=kaas" aria-label="Open KAAS project"><span class="fan-card-in"><img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="" loading="eager" /><span class="fan-card-label">KAAS</span></span></a>
+        <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><span class="fan-card-in"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="eager" /><span class="fan-card-label">Luppo Dream</span></span></a>
+        <a class="fan-card" data-fan-project="nabd" data-fan-title="Nabd Clinic" href="?section=branding&amp;project=nabd" aria-label="Open Nabd Clinic project"><span class="fan-card-in"><img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="" loading="eager" /><span class="fan-card-label">Nabd Clinic</span></span></a>
       </div>
     </div>
   </div>
@@ -4152,12 +4165,21 @@
   function metrics() {
     var tw = track.clientWidth || window.innerWidth || 0;
     var cw = cards[0].offsetWidth || 204;
+    var vw = window.innerWidth || tw;
     // Adjacent centres end up (track - card) / 5 apart, which keeps
-    // the spread inside the track at any width and — on phones,
-    // where the cards shrink to 96px — leaves every card's centre
-    // uncovered by its neighbours, so each card stays tappable.
+    // the spread inside the track at desktop widths. On phones that
+    // formula squeezed the centres to ~50px apart, leaving each
+    // 96px card a visible sliver too narrow for a real finger —
+    // taps landed on a neighbour or a covered boundary and felt
+    // like nothing opened. So on phone widths the unit is floored
+    // at 58px: every card keeps a ≥56px visible, tappable strip
+    // (the outer cards bleed slightly past the track and the
+    // section clips them at the screen edge), and the tilts ease
+    // off via rotScale so the strips' edges run straighter.
     var unit = Math.min(118, Math.max(30, (tw - cw) / 5));
-    return { unit: unit, tyScale: Math.max(0.35, unit / 110) };
+    var rotScale = 1;
+    if (vw <= 640) { unit = Math.max(unit, 58); rotScale = 0.8; }
+    return { unit: unit, tyScale: Math.max(0.35, unit / 110), rotScale: rotScale };
   }
   function render(p) {
     var m = metrics();
@@ -4169,7 +4191,7 @@
       var lp = (p - stagger) / (1 - 0.035 * (N - 1));
       lp = Math.min(1, Math.max(0, lp));
       var e = lp * lp * (3 - 2 * lp); // smoothstep
-      var rot = (d * 2) + ((d * 5.333) - (d * 2)) * e;
+      var rot = ((d * 2) + ((d * 5.333) - (d * 2)) * e) * m.rotScale;
       var x = (c * 10) + ((c * m.unit) - (c * 10)) * e;
       var y = (Math.abs(c) * 1.5) + ((c * c * 4.4 * m.tyScale) - (Math.abs(c) * 1.5)) * e;
       card.style.transform = 'translate(-50%,0) translateX(' + (x * dirSign).toFixed(1) + 'px) translateY(' + y.toFixed(1) + 'px) rotate(' + (rot * dirSign).toFixed(2) + 'deg)';
@@ -4202,7 +4224,11 @@
       ticking = false;
       return;
     }
-    cur += diff * 0.28;
+    // Snappier settle than the old 0.28: the fan now reaches its
+    // scroll-implied spread in a few frames instead of drifting
+    // for a moment after the scroll stops, so the cards are
+    // standing still under a visitor's finger when she taps.
+    cur += diff * 0.5;
     render(cur);
     requestAnimationFrame(frame);
   }
