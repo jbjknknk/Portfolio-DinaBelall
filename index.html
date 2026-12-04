@@ -438,7 +438,14 @@
     -webkit-tap-highlight-color:transparent;
   }
   .fan-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .fan-card::before{
+  /* Inner wrapper — carries the card's image, shade and label,
+     plus a very subtle idle float (in the micro-motion section
+     below), so the drift animates this wrapper's transform and
+     never touches the outer card transform the scroll-driven
+     fan spread owns. The bottom shade lives on the wrapper so
+     it travels with the image it shades. */
+  .fan-card-in{position:absolute;inset:0;display:block}
+  .fan-card-in::before{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(180deg,rgba(2,4,6,0) 55%,rgba(2,4,6,.74) 100%);
   }
@@ -486,18 +493,31 @@
   }
   @media (prefers-reduced-motion: reduce){
     .fan-card{transition:none}
+    /* the wrapper's idle float is switched off in the
+       micro-motion section's reduced-motion block below */
   }
 
   /* ---------- Micro-motion ----------
-     Small, smooth, transform-only touches across the site: a
-     bobbing scroll cue at the hero's bottom, arrow nudges on
-     hover/focus, and a gentle lift on the social icons. Fades stay
-     with the scroll-fade system (opacity); these motions only
-     ever touch transforms — on separate elements or on the
-     independent translate property where the two could meet — so
-     nothing fights or jitters. The services accordion's
-     plus/minus already rotates smoothly (its .svc-ind bars carry
-     a .4s transform transition), so it needs nothing here. The
+     Small, smooth, transform-only touches across the site, and
+     they are ALWAYS on: gentle idle loops run whether or not the
+     pointer is anywhere near, and hover/focus only swaps in a
+     slightly stronger version of the same loop. The set: a
+     bobbing scroll cue at the hero's bottom; project-card expand
+     chevrons bobbing softly, staggered per card so they never
+     move in sync; the services accordion's plus/minus indicators
+     breathing with a tiny bob, staggered per row; arrows inside
+     buttons (Preview Project, View All Projects, the hero
+     Explore CTA, project-page back links) sliding a few px in
+     their pointing direction on a loop, mirrored in RTL; social
+     icons floating gently, staggered per icon; and the fan
+     cards drifting ±2px on their inner wrapper, staggered, so
+     the drift composes with — and never fights — the
+     scroll-driven spread on the outer card transform. Fades stay
+     with the scroll-fade system (opacity); these loops only ever
+     touch transforms — on separate elements or on the
+     independent translate property where the two could meet —
+     so nothing fights or jitters, and no loop shifts layout.
+     prefers-reduced-motion turns every loop off (static). The
      page has no back-to-top control, so none is styled. */
   /* Hero scroll-down cue — a quiet chevron at the hero's bottom.
      Its inner icon bobs gently; the button's own opacity is driven
@@ -516,48 +536,108 @@
   @keyframes cueBob{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
   .scroll-cue:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
   @media (max-height:560px){.scroll-cue{display:none}}
-  /* Project card expand arrows — a small downward nudge on hover /
-     focus, carried on the independent translate property so it
-     composes with the chevron's open/close rotation (whose own
-     .45s transform transition is untouched) instead of replacing
-     it. The higher-specificity transition line only adds
-     `translate` to the chevron's existing transition. */
-  .work-card .work-toggle svg{transition:transform .45s cubic-bezier(.22,.61,.21,1),translate .3s ease}
-  .work-toggle:hover svg,.work-toggle:focus-visible svg{translate:0 2px}
-  /* View All Projects chevron — nudges in its pointing direction
-     (down when collapsed, up when expanded) */
-  .more-wrap .more-btn svg{transition:transform .35s ease,translate .3s ease}
-  .more-btn:hover svg,.more-btn:focus-visible svg{translate:0 2px}
-  .more-btn.expanded:hover svg,.more-btn.expanded:focus-visible svg{translate:0 -2px}
+  /* Project card expand arrows — a continuous soft bob on the
+     independent translate property, so it composes with the
+     chevron's open/close rotation (whose own .45s transform
+     transition is untouched) instead of replacing it. The bob
+     follows the pointing direction (down when collapsed, up when
+     expanded), each card is staggered by a negative delay so the
+     chevrons never move in sync, and hover/focus swaps in a
+     slightly stronger bob. */
+  .work-card .work-toggle svg{animation:chevBob 2.4s ease-in-out infinite alternate}
+  @keyframes chevBob{from{translate:0 -1px}to{translate:0 2px}}
+  @keyframes chevBobStrong{from{translate:0 -1px}to{translate:0 4px}}
+  @keyframes chevBobUp{from{translate:0 1px}to{translate:0 -2px}}
+  @keyframes chevBobUpStrong{from{translate:0 1px}to{translate:0 -4px}}
+  .work-card.expanded .work-toggle svg{animation-name:chevBobUp}
+  .work-toggle:hover svg,.work-toggle:focus-visible svg{animation-name:chevBobStrong}
+  .work-card.expanded .work-toggle:hover svg,
+  .work-card.expanded .work-toggle:focus-visible svg{animation-name:chevBobUpStrong}
+  .work-card:nth-child(6n+2) .work-toggle svg{animation-delay:-.4s}
+  .work-card:nth-child(6n+3) .work-toggle svg{animation-delay:-.8s}
+  .work-card:nth-child(6n+4) .work-toggle svg{animation-delay:-1.2s}
+  .work-card:nth-child(6n+5) .work-toggle svg{animation-delay:-1.6s}
+  .work-card:nth-child(6n) .work-toggle svg{animation-delay:-2s}
+  /* View All Projects chevron — the same idle bob in its pointing
+     direction (down when collapsed, up when expanded), stronger
+     on hover/focus */
+  .more-wrap .more-btn svg{animation:moreBob 2.2s ease-in-out infinite alternate}
+  @keyframes moreBob{from{translate:0 -1px}to{translate:0 2px}}
+  @keyframes moreBobStrong{from{translate:0 -1px}to{translate:0 4px}}
+  @keyframes moreBobUp{from{translate:0 1px}to{translate:0 -2px}}
+  @keyframes moreBobUpStrong{from{translate:0 1px}to{translate:0 -4px}}
+  .more-btn.expanded svg{animation-name:moreBobUp}
+  .more-btn:hover svg,.more-btn:focus-visible svg{animation-name:moreBobStrong}
+  .more-btn.expanded:hover svg,.more-btn.expanded:focus-visible svg{animation-name:moreBobUpStrong}
   /* Diagonal arrows on Preview Project and the hero Explore CTA —
-     slide a touch up-and-out on hover/focus, mirrored in RTL */
-  .preview-btn span,.cta-explore>span{display:inline-block;transition:transform .25s ease}
+     a continuous gentle slide up-and-out in the pointing
+     direction, stronger on hover/focus, mirrored in RTL */
+  .preview-btn span,.cta-explore>span{display:inline-block;animation:arrowSlide 2s ease-in-out infinite alternate}
+  @keyframes arrowSlide{from{transform:translate(0,0)}to{transform:translate(3px,-3px)}}
+  @keyframes arrowSlideStrong{from{transform:translate(0,0)}to{transform:translate(5px,-5px)}}
+  @keyframes arrowSlideR{from{transform:translate(0,0)}to{transform:translate(-3px,-3px)}}
+  @keyframes arrowSlideRStrong{from{transform:translate(0,0)}to{transform:translate(-5px,-5px)}}
   .preview-btn:hover span,.preview-btn:focus-visible span,
-  .cta-explore:hover>span,.cta-explore:focus-visible>span{transform:translate(2px,-2px)}
+  .cta-explore:hover>span,.cta-explore:focus-visible>span{animation-name:arrowSlideStrong}
+  html[dir="rtl"] .preview-btn span,html[dir="rtl"] .cta-explore>span{animation-name:arrowSlideR}
   html[dir="rtl"] .preview-btn:hover span,html[dir="rtl"] .preview-btn:focus-visible span,
-  html[dir="rtl"] .cta-explore:hover>span,html[dir="rtl"] .cta-explore:focus-visible>span{transform:translate(-2px,-2px)}
-  /* Project-page back arrows — slide toward their pointing
-     direction (left in LTR; right in RTL, where the glyph itself
-     is already mirrored by its scaleX transform) */
-  .pv-back .pv-arrow{transition:translate .25s ease}
-  .pv-back:hover .pv-arrow,.pv-back:focus-visible .pv-arrow{translate:-3px 0}
-  html[dir="rtl"] .pv-back:hover .pv-arrow,html[dir="rtl"] .pv-back:focus-visible .pv-arrow{translate:3px 0}
-  /* Social icons — a gentle lift and a soft mint glow on hover */
-  .soc{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+  html[dir="rtl"] .cta-explore:hover>span,html[dir="rtl"] .cta-explore:focus-visible>span{animation-name:arrowSlideRStrong}
+  /* Project-page back arrows — a continuous gentle slide toward
+     their pointing direction (left in LTR; right in RTL, where
+     the glyph itself is already mirrored by its scaleX
+     transform), stronger on hover/focus */
+  .pv-back .pv-arrow{animation:backSlide 2s ease-in-out infinite alternate}
+  @keyframes backSlide{from{translate:0 0}to{translate:-3px 0}}
+  @keyframes backSlideStrong{from{translate:0 0}to{translate:-5px 0}}
+  @keyframes backSlideR{from{translate:0 0}to{translate:3px 0}}
+  @keyframes backSlideRStrong{from{translate:0 0}to{translate:5px 0}}
+  .pv-back:hover .pv-arrow,.pv-back:focus-visible .pv-arrow{animation-name:backSlideStrong}
+  html[dir="rtl"] .pv-back .pv-arrow{animation-name:backSlideR}
+  html[dir="rtl"] .pv-back:hover .pv-arrow,html[dir="rtl"] .pv-back:focus-visible .pv-arrow{animation-name:backSlideRStrong}
+  /* Social icons — a continuous gentle float, staggered per icon
+     so the row never moves in sync; hover keeps its lift as a
+     stronger float plus the soft mint glow */
+  .soc{transition:background .25s ease,box-shadow .25s ease;animation:socFloat 2.8s ease-in-out infinite alternate}
+  @keyframes socFloat{from{transform:translateY(1.5px)}to{transform:translateY(-1.5px)}}
+  @keyframes socFloatStrong{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  .hero-socials .soc:nth-child(2),.work-socials .soc:nth-child(2){animation-delay:-.55s}
+  .hero-socials .soc:nth-child(3),.work-socials .soc:nth-child(3){animation-delay:-1.1s}
+  .hero-socials .soc:nth-child(4),.work-socials .soc:nth-child(4){animation-delay:-1.65s}
+  .hero-socials .soc:nth-child(5),.work-socials .soc:nth-child(5){animation-delay:-2.2s}
+  .hero-socials .soc:nth-child(6),.work-socials .soc:nth-child(6){animation-delay:-2.75s}
   @media (hover:hover) and (pointer:fine){
-    .soc:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 14px rgba(49,184,164,.35)}
+    .soc:hover{animation-name:socFloatStrong;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 14px rgba(49,184,164,.35)}
   }
+  /* Services accordion plus/minus — a gentle idle bob on the
+     indicator ring itself (its bars keep their own .4s transform
+     transition for the plus-to-minus fold), staggered per row,
+     stronger on hover/focus */
+  .svc-ind{animation:indBob 2.6s ease-in-out infinite alternate}
+  @keyframes indBob{from{transform:translateY(-1px)}to{transform:translateY(1.5px)}}
+  @keyframes indBobStrong{from{transform:translateY(-1.5px)}to{transform:translateY(3px)}}
+  .svc-head:hover .svc-ind,.svc-head:focus-visible .svc-ind{animation-name:indBobStrong}
+  .svc-list .svc:nth-child(6n+2) .svc-ind{animation-delay:-.45s}
+  .svc-list .svc:nth-child(6n+3) .svc-ind{animation-delay:-.9s}
+  .svc-list .svc:nth-child(6n+4) .svc-ind{animation-delay:-1.35s}
+  .svc-list .svc:nth-child(6n+5) .svc-ind{animation-delay:-1.8s}
+  .svc-list .svc:nth-child(6n) .svc-ind{animation-delay:-2.25s}
+  /* Fan cards — a very subtle idle float on the inner wrapper,
+     staggered per card; the outer card's transform stays fully
+     owned by the scroll-driven fan spread */
+  .fan-card-in{animation:fanFloat 3.4s ease-in-out infinite alternate}
+  @keyframes fanFloat{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+  .fan-card:nth-child(2) .fan-card-in{animation-delay:-.6s}
+  .fan-card:nth-child(3) .fan-card-in{animation-delay:-1.2s}
+  .fan-card:nth-child(4) .fan-card-in{animation-delay:-1.8s}
+  .fan-card:nth-child(5) .fan-card-in{animation-delay:-2.4s}
+  .fan-card:nth-child(6) .fan-card-in{animation-delay:-3s}
   @media (prefers-reduced-motion: reduce){
-    .scroll-cue-icon{animation:none}
+    .scroll-cue-icon,.work-card .work-toggle svg,.more-wrap .more-btn svg,
+    .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc,.svc-ind,
+    .fan-card-in{animation:none}
     .work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc{transition:none}
-    .work-toggle:hover svg,.work-toggle:focus-visible svg,
-    .more-btn:hover svg,.more-btn:focus-visible svg,
-    .more-btn.expanded:hover svg,.more-btn.expanded:focus-visible svg,
-    .pv-back:hover .pv-arrow,.pv-back:focus-visible .pv-arrow{translate:none}
-    .preview-btn:hover span,.preview-btn:focus-visible span,
-    .cta-explore:hover>span,.cta-explore:focus-visible>span{transform:none}
-    .soc:hover{transform:none;box-shadow:none}
+    .soc:hover{box-shadow:none}
   }
 
   /* ---------- Sections ---------- */
@@ -1493,14 +1573,17 @@
     <div class="fan-head reveal">
       <p class="kicker" id="fanKicker">Highlights</p>
     </div>
-    <div class="fan-stage reveal">
+    <!-- No .reveal on the stage: the fan's own scroll-driven
+         spread is its entrance, and the card links must stay at
+         full opacity (tappable) at all times. -->
+    <div class="fan-stage">
       <div class="fan-track" id="fanTrack">
-        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="lazy" /><span class="fan-card-label">Karka</span></a>
-        <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="lazy" /><span class="fan-card-label">SOLVIA</span></a>
-        <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="lazy" /><span class="fan-card-label">Hibrayer 2026</span></a>
-        <a class="fan-card" data-fan-project="kaas" data-fan-title="KAAS" href="?section=branding&amp;project=kaas" aria-label="Open KAAS project"><img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="" loading="lazy" /><span class="fan-card-label">KAAS</span></a>
-        <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="lazy" /><span class="fan-card-label">Luppo Dream</span></a>
-        <a class="fan-card" data-fan-project="nabd" data-fan-title="Nabd Clinic" href="?section=branding&amp;project=nabd" aria-label="Open Nabd Clinic project"><img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="" loading="lazy" /><span class="fan-card-label">Nabd Clinic</span></a>
+        <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><span class="fan-card-in"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="lazy" /><span class="fan-card-label">Karka</span></span></a>
+        <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><span class="fan-card-in"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="lazy" /><span class="fan-card-label">SOLVIA</span></span></a>
+        <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><span class="fan-card-in"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="lazy" /><span class="fan-card-label">Hibrayer 2026</span></span></a>
+        <a class="fan-card" data-fan-project="kaas" data-fan-title="KAAS" href="?section=branding&amp;project=kaas" aria-label="Open KAAS project"><span class="fan-card-in"><img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="" loading="lazy" /><span class="fan-card-label">KAAS</span></span></a>
+        <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><span class="fan-card-in"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="lazy" /><span class="fan-card-label">Luppo Dream</span></span></a>
+        <a class="fan-card" data-fan-project="nabd" data-fan-title="Nabd Clinic" href="?section=branding&amp;project=nabd" aria-label="Open Nabd Clinic project"><span class="fan-card-in"><img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="" loading="lazy" /><span class="fan-card-label">Nabd Clinic</span></span></a>
       </div>
     </div>
   </div>
