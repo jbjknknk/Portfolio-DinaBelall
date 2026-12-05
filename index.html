@@ -2412,6 +2412,7 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroLogo = document.querySelector('.hero-logo');
   var heroLogoImg = heroLogo ? heroLogo.querySelector('img') : null;
+  var heroLogoSpin = heroLogo ? heroLogo.querySelector('.hero-logo-spin') : null;
   function playLogo() {
     if (!heroLogo || heroLogo.classList.contains('play')) return;
     // Two frames: let the fully-clipped state paint first so the
@@ -2441,13 +2442,24 @@
     }
   }
   // Tap / click on the logo: replay the 3D spin once (touch has no
-  // hover). Restarting means removing the class, forcing a reflow, and
-  // re-adding it; the class removes itself when the spin ends.
+  // hover). The class toggle alone cannot restart the spin while the
+  // pointer is hovering: the :hover rule and the .shining rule hand
+  // the spin wrapper the very same logoSpin animation, so the
+  // computed animation never changes and the browser simply keeps
+  // the turn already running — only the shine and pulse replayed.
+  // The click therefore also parks the spin wrapper's own animation
+  // at 'none' inline, forces a reflow so that state is committed,
+  // then clears the inline value: the hover (or .shining) rule
+  // re-applies logoSpin afterwards and the turn genuinely restarts
+  // from 0 — on every click, hovering or not. The class removes
+  // itself when the spin ends.
   if (heroLogo && !reduceMotion) {
     heroLogo.addEventListener('click', function() {
       heroLogo.classList.remove('shining');
+      if (heroLogoSpin) heroLogoSpin.style.animation = 'none';
       void heroLogo.offsetWidth;
       heroLogo.classList.add('shining');
+      if (heroLogoSpin) heroLogoSpin.style.animation = '';
     });
     heroLogo.addEventListener('animationend', function(e) {
       if (e.animationName === 'logoSpin' || e.animationName === 'logoShine') heroLogo.classList.remove('shining');
