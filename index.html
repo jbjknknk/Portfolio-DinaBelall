@@ -1119,31 +1119,45 @@
      (.playing below), so its autoplay framing is unchanged.
      Luppo's gallery gets the identical treatment under .is-luppo:
      its campaign posters are portrait artwork too, so they are
-     likewise shown complete at natural aspect, never cropped. */
+     likewise shown complete at natural aspect, never cropped.
+     Canon's gallery gets the same treatment under .is-canon: its
+     four key visuals are portrait (4:5) artwork as well. */
   #projectView.is-solvia .pv-stage,
-  #projectView.is-luppo .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-luppo .pv-stage,
+  #projectView.is-canon .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
   #projectView.is-solvia .pv-stage.playing,
-  #projectView.is-luppo .pv-stage.playing{width:100%}
+  #projectView.is-luppo .pv-stage.playing,
+  #projectView.is-canon .pv-stage.playing{width:100%}
   #projectView.is-solvia .gallery-stage img,
-  #projectView.is-luppo .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-luppo .gallery-stage img,
+  #projectView.is-canon .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
   #projectView.is-solvia .pv-grid,
-  #projectView.is-luppo .pv-grid{align-items:start}
+  #projectView.is-luppo .pv-grid,
+  #projectView.is-canon .pv-grid{align-items:start}
   #projectView.is-solvia .pv-grid button img,
   #projectView.is-solvia .pv-grid a img,
   #projectView.is-luppo .pv-grid button img,
-  #projectView.is-luppo .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-luppo .pv-grid a img,
+  #projectView.is-canon .pv-grid button img,
+  #projectView.is-canon .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
   #projectView.is-solvia .pv-grid button:hover img,
   #projectView.is-solvia .pv-grid a:hover img,
   #projectView.is-luppo .pv-grid button:hover img,
-  #projectView.is-luppo .pv-grid a:hover img{transform:none}
+  #projectView.is-luppo .pv-grid a:hover img,
+  #projectView.is-canon .pv-grid button:hover img,
+  #projectView.is-canon .pv-grid a:hover img{transform:none}
   #projectView.is-solvia .gallery-thumbs button,
   #projectView.is-solvia .gallery-thumbs a,
   #projectView.is-luppo .gallery-thumbs button,
-  #projectView.is-luppo .gallery-thumbs a{width:54px;height:68px}
+  #projectView.is-luppo .gallery-thumbs a,
+  #projectView.is-canon .gallery-thumbs button,
+  #projectView.is-canon .gallery-thumbs a{width:54px;height:68px}
   #projectView.is-solvia .gallery-thumbs button img,
   #projectView.is-solvia .gallery-thumbs a img,
   #projectView.is-luppo .gallery-thumbs button img,
-  #projectView.is-luppo .gallery-thumbs a img{object-fit:contain}
+  #projectView.is-luppo .gallery-thumbs a img,
+  #projectView.is-canon .gallery-thumbs button img,
+  #projectView.is-canon .gallery-thumbs a img{object-fit:contain}
 
   /* Services — numbered accordion list: an editorial stack of six
      rows separated by hairline dividers. Each row's header (a real
@@ -1820,9 +1834,27 @@
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Healthcare Branding & Digital Communication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
 
+      <article class="work-card reveal featured" data-cat="social" data-project="canon">
+        <div class="work-media">
+          <video class="card-video" width="960" height="1186" autoplay muted loop playsinline preload="auto" poster="assets/f02d4eea16c5.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-03.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +4 media</span>
+          <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="work-head">
+          <p class="work-cat">Social Media</p>
+          <h3>Canon — Smart Security Cameras</h3>
+          <button class="like-btn" type="button" data-like="canon" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+        </div>
+        <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
+          <div class="work-tags"><span>Social Media</span><span>Advertising Campaign</span><span>Key Visuals</span></div>
+          <p>A social media advertising campaign for Canon security cameras, built around one promise: limitless vision and constant protection. Four key visuals pair cinematic night scenes with bold Arabic headlines — monitoring your home from your phone, protection in every direction, continuous coverage for homes and businesses, and cameras that move with every detail. A consistent deep-blue night palette with glowing shield graphics ties the whole series together across every placement.</p>
+        </div></div></div>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Canon — Smart Security Cameras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+      </article>
+
       <article class="work-card reveal featured" data-cat="social" data-project="solvia">
         <div class="work-media">
-          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/0f486c07e344.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-03.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/0f486c07e344.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-04.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +5 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -1840,7 +1872,7 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="luppo">
         <div class="work-media">
-          <video class="card-video" width="960" height="1050" autoplay muted loop playsinline preload="auto" poster="assets/b185e25feb58.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-04.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="1050" autoplay muted loop playsinline preload="auto" poster="assets/b185e25feb58.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/sketches-05.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2649,6 +2681,7 @@
   var GALLERIES = {
     karka:        ['assets/90eb1f159f0e.jpeg', 'assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
     healthcare:   ['assets/c209d8ef2d42.jpeg', 'assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
+    canon:        ['assets/f02d4eea16c5.jpeg', 'assets/07ef68c081bf.webp', 'assets/27759a92c774.webp', 'assets/514971158b49.webp', 'assets/6f1be1695bd1.webp'],
     solvia:       ['assets/0f486c07e344.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     luppo:        ['assets/b185e25feb58.jpeg', 'assets/d98e8d037368.webp', 'assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
     nabd:         ['assets/8142bec783ca.webp', 'assets/fb5280f937f4.webp', 'assets/f438a4cd8e59.webp', 'assets/61e5d711da11.webp', 'assets/16f4ac09a64a.webp', 'assets/1dfa59030708.webp', 'assets/1a3a2e51534f.webp', 'assets/6518cca3d536.webp', 'assets/e209619e8d29.webp', 'assets/c37f603e3f66.webp', 'assets/37a8ed842344.webp', 'assets/78a6e466042e.webp', 'assets/4347e05648fe.webp'],
@@ -2679,7 +2712,7 @@
     // gallery's first item, its poster frame (karka-home-poster.jpg)
     // being the gallery still at that index. On the project page it
     // also plays by itself, muted and looping (GALLERY_AUTOPLAY).
-    karka: ['assets/videos/sketches-05.mp4'],
+    karka: ['assets/videos/sketches-06.mp4'],
     // The Al Rehab Hospital films: two self-hosted clips lead the
     // healthcare gallery — the short screen-scroll film first (its
     // poster frame, rehab-home-poster.jpg, is the gallery still at
@@ -2688,44 +2721,50 @@
     // (its poster frame is the gallery still at index 1); later
     // indices stay unset, so those items keep the plain image
     // behaviour.
-    healthcare: ['assets/videos/sketches-06.mp4', 'assets/videos/sketches-07.mp4'],
+    healthcare: ['assets/videos/sketches-07.mp4', 'assets/videos/sketches-08.mp4'],
     // The SOLVIA film: the same treatment — a single self-hosted
     // clip as the solvia gallery's first item, its poster frame
     // (solvia-home-poster.jpg) being the gallery still at that
     // index. On the project page it also plays by itself, muted
     // and looping (GALLERY_AUTOPLAY).
-    solvia: ['assets/videos/sketches-08.mp4'],
+    solvia: ['assets/videos/sketches-09.mp4'],
     // The Luppo film: the same treatment — a single self-hosted
     // clip as the luppo gallery's first item, its poster frame
     // (luppo-home-poster.jpg) being the gallery still at that
     // index. On the project page it also plays by itself, muted
     // and looping (GALLERY_AUTOPLAY).
-    luppo: ['assets/videos/sketches-09.mp4'],
+    luppo: ['assets/videos/sketches-10.mp4'],
+    // The Canon film: the same treatment — a single self-hosted
+    // clip as the canon gallery's first item, its poster frame
+    // (canon-home-poster.jpg) being the gallery still at that
+    // index. On the project page it also plays by itself, muted
+    // and looping (GALLERY_AUTOPLAY).
+    canon: ['assets/videos/sketches-11.mp4'],
     // The Kaizen film: the same treatment — a single self-hosted
     // clip as the kaizen gallery's first item, its poster frame
     // (kaizen-poster.webp) being the gallery still at that index.
-    kaizen: ['assets/videos/sketches-10.mp4'],
+    kaizen: ['assets/videos/sketches-12.mp4'],
     // The Hibrayer 2026 logo-animation film: the same treatment —
     // a single self-hosted clip as the hibrayer gallery's first
     // item, its poster frame (hibrayer2026-poster.webp, the final
     // filled logo) being the gallery still at that index. This
     // project has no external video page, so there is no fallback
     // link entry for it below.
-    hibrayer: ['assets/videos/sketches-11.mp4'],
+    hibrayer: ['assets/videos/sketches-13.mp4'],
     // The Hibrayer 2025 films: the same treatment — self-hosted
     // clips as the hibrayer2025 gallery's first two items: the
     // compilation film first, then the "Tafaseel" calligraphy
     // animation; each clip's poster frame (hibrayer2025-poster.webp
     // / tafaseel-poster.webp) is the gallery still at its index.
-    hibrayer2025: ['assets/videos/sketches-12.mp4', 'assets/videos/sketches-13.mp4'],
+    hibrayer2025: ['assets/videos/sketches-14.mp4', 'assets/videos/sketches-15.mp4'],
     // The Bouklet film: the same treatment — a single self-hosted
     // clip as the bouklet gallery's first item, its poster frame
     // (bouklet-poster.webp) being the gallery still at that index.
-    bouklet: ['assets/videos/sketches-14.mp4'],
+    bouklet: ['assets/videos/sketches-16.mp4'],
     // The De Nata film: the same treatment — a single self-hosted
     // clip as the denata gallery's first item, its poster frame
     // (denata-poster.webp) being the gallery still at that index.
-    denata: ['assets/videos/sketches-15.mp4']
+    denata: ['assets/videos/sketches-17.mp4']
   };
   // Projects whose lead gallery film plays by itself when shown on
   // the dedicated project page — muted and looping, with the stage
@@ -2736,7 +2775,7 @@
   // Luppo, whose full-screen overlap film leads its gallery too.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -3308,6 +3347,7 @@
       // .is-luppo.
       pvView.classList.toggle('is-solvia', pvSlug === 'solvia');
       pvView.classList.toggle('is-luppo', pvSlug === 'luppo');
+      pvView.classList.toggle('is-canon', pvSlug === 'canon');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -3457,7 +3497,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -3994,6 +4034,7 @@
   var PROJECTS_AR = {
     karka: { title:'كركة', tags:['هوية بصرية','تغليف','تراث مصري'], paras:['كركة هي علامة دجاج مقلي مصرية مستوحاة من روح ثقافة الشارع المصري النابضة بالحياة والجماليات المحلية التقليدية. يركّز المشروع على بناء هوية بصرية مميزة تمزج التراث الثقافي بأسلوب عصري ومرح ومتجدد. يجمع التوجّه الإبداعي بين الألوان الجريئة والزخارف المصرية التقليدية وعناصر جرافيكية فريدة لبناء شخصية قوية وسهلة التعرّف عليها للعلامة.'] },
     healthcare: { title:'هوية الرعاية الصحية والتواصل الرقمي', tags:['هوية بصرية','تواصل رقمي','رعاية صحية'], paras:['ركّز المشروع على تطوير الحضور البصري والرقمي للمستشفى من خلال استراتيجية هوية متكاملة تجمع بين هوية بصرية متّسقة ومحتوى تعليمي وترويجي وإنساني. استُخدمت ألوان دافئة وعناصر بصرية متماسكة للتعبير عن القيم الجوهرية للعلامة: الرعاية والثقة والاحترافية، مع إبراز المرافق الطبية المتقدمة والخبرات الطبية وتجارب المرضى الحقيقية.'] },
+    canon: { title:'كانون — كاميرات مراقبة ذكية', tags:['سوشيال ميديا','حملة إعلانية','تصميمات إعلانية'], paras:['حملة إعلانية على السوشيال ميديا لكاميرات مراقبة Canon، مبنية على وعد واحد: رؤية بلا حدود وحماية دائمة. أربع تصميمات رئيسية تجمع مشاهد ليلية سينمائية مع عناوين عربية جريئة — متابعة المنزل من الهاتف، حماية مع كل اتجاه، تغطية مستمرة للمنازل والأعمال، وكاميرات تتحرك مع كل تفصيلة. لوحة ليلية زرقاء موحدة مع رسومات درع مضيئة تربط السلسلة كلها في كل التصميمات.'] },
     solvia: { title:'سولفيا', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['حملة صيفية | المفهوم الإبداعي والإخراج الفني. سولفيا هي حملة واقٍ شمسي مستوحاة من الصيف، تحوّل الحماية اليومية من الشمس إلى تجربة نمط حياة مرغوبة. يدور المفهوم الإبداعي حول حرية الاستمتاع باللحظات المشمسة، جامعًا بين طاقة الصيف ورقيّ الإجازات الساحلية الفاخرة. يتميّز التوجّه البصري بلوحة ألوان نابضة من البرتقالي المشمس والأزرق المحيطي والدرجات المحايدة الدافئة.'] },
     luppo: { title:'لوبو دريم', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['مفهوم حملة من ثلاثة إعلانات لشوكولاتة «دريم بار» من لوبو، مبني على فكرة «الحلم هو أن تأكل». يحوّل كل إعلان هذا الوعد إلى مشهد: القضمة الأولى، وموجة من الشوكولاتة، وسلّم تحت سكبة كراميل، وتربطها جميعًا منظومة بصرية واحدة بالبنفسجي والذهبي.', '<b>الدور:</b> المفهوم · الإخراج الفني · التصميم'] },
     nabd: { title:'عيادة نبض', tags:['هوية بصرية','رعاية صحية','هوية بصرية'], paras:['صمّمت هوية بصرية لـ«نبض» تعكس روح رعاية صحية عصرية بأسلوب نظيف يبني الثقة ويترك انطباعًا قويًا. الهوية متّسقة عبر جميع نقاط التواصل، من المطبوعات إلى التطبيق، لتقدّم تجربة موحّدة تعكس الجودة والاحترافية.'] },
