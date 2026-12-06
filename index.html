@@ -505,7 +505,7 @@
     box-shadow:0 18px 42px rgba(0,0,0,.5);
     transform-origin:50% 120%;
     transform:translate(-50%,0) translateX(var(--tx,0px)) translateY(var(--ty,0px)) rotate(var(--rot,0deg));
-    transition:translate .35s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .35s ease;
+    transition:translate .35s cubic-bezier(.22,.61,.21,1),scale .35s cubic-bezier(.22,.61,.21,1),border-color .3s ease,box-shadow .35s ease;
     -webkit-tap-highlight-color:transparent;
     /* The whole card is the tap target: manipulation removes the
        double-tap zoom gesture (and its tap delay / swallowed
@@ -544,8 +544,27 @@
   .fan-card:nth-child(5){--tx:165px;--ty:10px;--rot:10.7deg;z-index:17}
   .fan-card:nth-child(6){--tx:275px;--ty:28px;--rot:16deg;z-index:15}
   @media (hover:hover) and (pointer:fine){
+    /* Hover raise — while the pointer is over a fan card, that
+       card comes ABOVE all the others so it reads fully on top:
+       it takes the fan's highest stacking (30, clear of the
+       normal 15–20 range) and lifts/grows slightly. The fan
+       script writes each card's resting z-index INLINE on every
+       render, which would beat a plain stylesheet rule, so the
+       raise is declared !important: it wins only while :hover
+       applies, and the moment the pointer leaves, the rule stops
+       matching and the script's inline value puts the card back
+       in its normal place in the stack — no script change and
+       the scroll-driven rise–hold–fall spread is untouched.
+       The lift uses the independent translate/scale properties,
+       which compose with (never replace) the script-owned
+       transform, and both are in the card's transition list, so
+       the card floats up smoothly and settles back the same
+       way; the other cards never move. Fine-pointer only, so
+       touch taps and scrolling are exactly as before, and a
+       click still follows the card's link as usual. */
     .fan-card:hover{
-      translate:0 -10px;border-color:rgba(63,208,186,.7);
+      z-index:30 !important;
+      translate:0 -10px;scale:1.04;border-color:rgba(63,208,186,.7);
       box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(63,208,186,.3),0 0 24px rgba(49,184,164,.35);
     }
   }
@@ -584,6 +603,10 @@
   }
   @media (prefers-reduced-motion: reduce){
     .fan-card{transition:none}
+    /* Reduced motion: no lift or growth on hover — the card
+       still steps above the others instantly (the stacking
+       change is not an animation), it just does not move. */
+    .fan-card:hover{translate:none;scale:none}
     /* the wrapper's idle float is switched off in the
        micro-motion section's reduced-motion block below */
   }
