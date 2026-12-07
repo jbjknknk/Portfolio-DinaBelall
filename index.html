@@ -40,16 +40,19 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;
-    /* Page background: near-black washed with a deep mint-green gradient
-       (Dina's brand mint #31b8a4 darkened toward black). A soft radial
-       glow sits at the top behind the hero and fades down into
-       near-black; a much fainter wash returns near the footer. Section
-       bands below are transparent so this flows with no seams. */
+    /* Page background: a deep mint-green gradient (Dina's brand mint
+       #31b8a4 darkened toward black) that reads unmistakably dark green
+       at the top and settles to near-black at the bottom. A strong
+       radial glow sits at the top behind the hero and spills down into
+       the fan section; a faint wash returns near the footer, and the
+       base gradient keeps a deep-green tint through the middle
+       sections. Section bands below are transparent so this flows
+       with no seams. */
     background-color:#050807;
     background-image:
-      radial-gradient(1250px 1050px at 44% -220px, rgba(13,56,48,.9) 0%, rgba(10,43,38,.5) 45%, rgba(5,8,7,0) 75%),
-      radial-gradient(1300px 760px at 50% calc(100% + 300px), rgba(10,43,38,.55) 0%, rgba(5,8,7,0) 70%),
-      linear-gradient(180deg, #081a15 0, #050807 1300px, #050807 100%);
+      radial-gradient(1600px 1250px at 46% -260px, rgba(23,96,82,.95) 0%, rgba(16,70,60,.65) 45%, rgba(7,26,21,0) 75%),
+      radial-gradient(1500px 820px at 50% calc(100% + 320px), rgba(16,70,60,.5) 0%, rgba(5,8,7,0) 70%),
+      linear-gradient(180deg, #0b332b 0%, #071a15 48%, #050807 100%);
     background-repeat:no-repeat;
     color:var(--text);
     font-family:"Manrope",system-ui,sans-serif;
@@ -102,7 +105,7 @@
   /* ---------- Hero ---------- */
   .hero{
     position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:center;
-    color:#f4efe8;overflow:hidden;background:#010203;
+    color:#f4efe8;overflow:hidden;background:#02100c;
   }
   /* Hero background at a 40% blur: a moderate blur (7px) softens the
      photo well past a light haze without dissolving it; the image is
@@ -117,10 +120,12 @@
      dimmed 30% at Dina's request: each radial stop now lets 30%
      less light through (stops .34 / .48 below pass 0.66 / 0.52 of
      the photo, against 0.94 / 0.74 before), so the glow behind the
-     logo sits softer while the edges stay as they were. */
+     logo sits softer while the edges stay as they were. The shade's
+     blacks are tinted deep green-black (2,16,12) so the top of the
+     page reads dark green on open, matching the page gradient. */
   .hero-shade{position:absolute;inset:0;background:
-    radial-gradient(ellipse 88% 58% at 50% 44%,rgba(1,2,3,.34) 0%,rgba(1,2,3,.48) 52%,rgba(1,2,3,.78) 100%),
-    linear-gradient(180deg,rgba(1,2,3,.86) 0%,rgba(1,2,3,.42) 30%,rgba(1,2,3,.28) 50%,rgba(1,2,3,.62) 74%,#020406 100%)}
+    radial-gradient(ellipse 88% 58% at 50% 44%,rgba(2,16,12,.34) 0%,rgba(2,16,12,.48) 52%,rgba(2,16,12,.78) 100%),
+    linear-gradient(180deg,rgba(2,16,12,.86) 0%,rgba(2,16,12,.42) 30%,rgba(2,16,12,.28) 50%,rgba(2,16,12,.62) 74%,#09231b 100%)}
   .hero-inner{position:relative;z-index:2;text-align:center;padding:126px 22px 88px;max-width:860px;margin:0 auto;width:100%}
   /* Scroll-linked hero fade — the reveal script drives --hp (0–1)
      from scroll progress through the hero itself: progress =
