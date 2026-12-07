@@ -28,8 +28,8 @@
     --text:#f4efe8;
     --muted:#a7b0ba;
     --muted-2:#7f8b97;
-    --teal:#31b8a4;
-    --teal-bright:#3fd0ba;
+    --teal:#1e8a73;
+    --teal-bright:#21967f;
     --teal-dark:#081f1b;
     --header-bg:rgba(2,4,6,.92);
     --chip:#0a1119;
@@ -40,8 +40,9 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;
-    /* Page background: a deep mint-green gradient (Dina's brand mint
-       #31b8a4 darkened toward black) that reads unmistakably dark green
+    /* Page background: a deep mint-green gradient (the site's mint
+       accent darkened toward black — accent and background are now
+       shades of one green family) that reads unmistakably dark green
        at the top and settles to near-black at the bottom. A strong
        radial glow sits at the top behind the hero and spills down into
        the fan section; a faint wash returns near the footer, and the
@@ -106,26 +107,30 @@
   .hero{
     position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:center;
     color:#f4efe8;overflow:hidden;
-    /* The hero's own base colour fades out across the bottom ~38%
+    /* The hero's own base colour fades out across the bottom 45%
        of the hero (the matching masks on .hero-bg and .hero-shade
-       below fade with the exact same profile), so at the hero's
-       bottom edge nothing of the hero is painted at all and the
-       page gradient behind the Highlights fan shows through
-       untouched — the hero's dark tone melts straight into the
-       fan's brighter dark-green tone with no hard line or step
-       where the two sections meet. */
-    background:linear-gradient(180deg,#02100c 0%,#02100c 62%,rgba(2,16,12,0) 100%);
+       below fade with the exact same profile), and the .hero::after
+       blend layer below then takes over: it lays the hero's bottom
+       dark-green tone #09231b over the dissolving photo and shade
+       with growing strength, reaching fully opaque exactly at the
+       hero's bottom edge. The fan section starts with that very
+       same #09231b as its top background and only gradually lets
+       it go, so both sides of the boundary share one tone — the
+       dark green from above simply continues as the site's
+       background colour, with no line, step or texture cut. */
+    background:linear-gradient(180deg,#02100c 0%,#02100c 55%,rgba(2,16,12,0) 100%);
   }
   /* Hero background at a 40% blur: a moderate blur (7px) softens the
      photo well past a light haze without dissolving it; the image is
      scaled up slightly so the blur's transparent edges never show. */
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:blur(7px) brightness(1.22) saturate(1.08);transform:scale(1.06);
-    /* Bottom melt into the page gradient (see .hero above): the
-       photo fades out over the hero's bottom ~38%, in step with
-       the shade and the hero's base colour, so no edge of the
-       photo survives to draw a line above the Highlights. */
-    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+    /* Bottom dissolve (see .hero above): the photo fades out over
+       the hero's bottom 45% — a long, gradual dissolve, in step
+       with the shade and the hero's base colour — so its texture
+       never stops abruptly and no edge of the photo survives to
+       draw a line above the Highlights. */
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
   /* The shade is lightest in the centre of the page, so the hero
      photo shows through behind the words like a soft light glowing
      from the middle; it deepens again toward the top, edges and
@@ -141,15 +146,30 @@
   .hero-shade{position:absolute;inset:0;background:
     radial-gradient(ellipse 88% 58% at 50% 44%,rgba(2,16,12,.34) 0%,rgba(2,16,12,.48) 52%,rgba(2,16,12,.78) 100%),
     linear-gradient(180deg,rgba(2,16,12,.86) 0%,rgba(2,16,12,.42) 30%,rgba(2,16,12,.28) 50%,rgba(2,16,12,.62) 74%,#09231b 100%);
-    /* Bottom melt into the page gradient (see .hero above): the
-       shade's solid #09231b end stop no longer reaches the hero's
-       bottom edge as a hard band — the mask fades the whole shade
-       out over the bottom ~38%, in step with the photo and the
-       hero's base colour, so the last painted hero tone blends
-       continuously into the brighter page gradient behind the
-       Highlights fan instead of stepping down to it. */
-    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+    /* Bottom dissolve (see .hero above): the mask fades the whole
+       shade out over the bottom 45%, in step with the photo and
+       the hero's base colour, while the .hero::after blend layer
+       below covers what remains with the shared #09231b tone at
+       growing strength — the last painted hero tones dissolve
+       continuously into that tone instead of stepping down to a
+       different colour below the boundary. */
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+  /* Boundary blend layer — sits above the photo and shade
+     (z-index 1) and below the hero content (z-index 2) and the
+     scroll cue (z-index 3), so it changes nothing the visitor
+     reads or taps. Across the hero's bottom 45% it lays the
+     hero's bottom dark-green tone #09231b down with growing
+     strength — nothing at 55%, full strength at the bottom
+     edge — so the photo's texture dissolves into flat dark
+     green long before the edge, and the hero's last painted
+     pixel row is exactly #09231b, the same tone the fan
+     section starts with below. One shared tone on both sides
+     of the boundary: no step, no straight texture cut, no line. */
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(9,35,27,0) 0%,rgba(9,35,27,.38) 45%,rgba(9,35,27,.72) 72%,rgba(9,35,27,.92) 88%,#09231b 100%);
+  }
   .hero-inner{position:relative;z-index:2;text-align:center;padding:126px 22px 88px;max-width:860px;margin:0 auto;width:100%}
   /* Scroll-linked hero fade — the reveal script drives --hp (0–1)
      from scroll progress through the hero itself: progress =
@@ -202,7 +222,7 @@
      transform), so it never competes with the float or the spin. */
   @keyframes logoGlowBreathe{
     from{filter:drop-shadow(0 0 5px rgba(255,255,255,.14))}
-    to{filter:drop-shadow(0 0 15px rgba(255,255,255,.42)) drop-shadow(0 0 26px rgba(63,208,186,.14))}
+    to{filter:drop-shadow(0 0 15px rgba(255,255,255,.42)) drop-shadow(0 0 26px rgba(33,150,127,.14))}
   }
   .hero-logo img{
     width:100%;height:auto;display:block;position:relative;z-index:1;
@@ -289,7 +309,7 @@
      now plays the spin alone. */
   .hero-logo-shine{
     position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.75) 50%,rgba(63,208,186,.4) 54%,transparent 66%);
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.75) 50%,rgba(33,150,127,.4) 54%,transparent 66%);
     background-size:260% 100%;background-position:115% 0;background-repeat:no-repeat;
     -webkit-mask-image:url(assets/fb705f9fc806.webp);mask-image:url(assets/fb705f9fc806.webp);
     -webkit-mask-size:100% 100%;mask-size:100% 100%;
@@ -304,7 +324,7 @@
        with a growing soft glow around the calligraphy */
     .hero-logo:hover{
       transform:translateY(-6px) scale(1.02);
-      filter:drop-shadow(0 8px 18px rgba(255,255,255,.2)) drop-shadow(0 0 24px rgba(63,208,186,.18));
+      filter:drop-shadow(0 8px 18px rgba(255,255,255,.2)) drop-shadow(0 0 24px rgba(33,150,127,.18));
     }
     .hero-logo:active{transform:translateY(-2px) scale(.99)}
   }
@@ -336,7 +356,7 @@
      no .entered, so the logo simply rests, exactly as before. */
   .hero-logo-shine-idle{
     position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
-    background:linear-gradient(105deg,transparent 26%,rgba(153,246,228,.75) 40%,rgba(45,212,191,.95) 50%,rgba(20,184,166,.9) 56%,rgba(153,246,228,.75) 62%,transparent 76%);
+    background:linear-gradient(105deg,transparent 26%,rgba(120,205,182,.75) 40%,rgba(33,150,127,.95) 50%,rgba(30,138,115,.9) 56%,rgba(120,205,182,.75) 62%,transparent 76%);
     background-size:240% 100%;background-position:115% 0;background-repeat:no-repeat;
     -webkit-mask-image:url(assets/fb705f9fc806.webp);mask-image:url(assets/fb705f9fc806.webp);
     -webkit-mask-size:100% 100%;mask-size:100% 100%;
@@ -358,9 +378,9 @@
      is no hover. */
   .hero-logo.shining{animation:logoPulse 1s cubic-bezier(.22,.61,.21,1)}
   @keyframes logoPulse{
-    0%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(63,208,186,0))}
-    35%{transform:translateY(-7px) scale(1.025);filter:drop-shadow(0 8px 18px rgba(255,255,255,.21)) drop-shadow(0 0 24px rgba(63,208,186,.21))}
-    100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(63,208,186,0))}
+    0%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(33,150,127,0))}
+    35%{transform:translateY(-7px) scale(1.025);filter:drop-shadow(0 8px 18px rgba(255,255,255,.21)) drop-shadow(0 0 24px rgba(33,150,127,.21))}
+    100%{transform:translateY(0) scale(1);filter:drop-shadow(0 0 0 rgba(255,255,255,0)) drop-shadow(0 0 0 rgba(33,150,127,0))}
   }
   @media (prefers-reduced-motion: reduce){
     html.js-reveal .hero-logo .logo-fill,
@@ -458,9 +478,9 @@
   .btn-hero-outline{
     background:transparent;border:1.5px solid var(--teal);color:#fff;border-radius:12px;
   }
-  .btn-hero-outline:hover{border-color:var(--teal-bright);background:rgba(49,184,164,.12)}
+  .btn-hero-outline:hover{border-color:var(--teal-bright);background:rgba(30,138,115,.12)}
   .btn-hero-solid{
-    background:var(--teal);border-color:var(--teal);color:#07332b;border-radius:12px;
+    background:var(--teal);border-color:var(--teal);color:#fff;border-radius:12px;
   }
   .btn-hero-solid:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
   .btn-teal{background:var(--teal);color:#fff}
@@ -532,7 +552,16 @@
      the covers, so they fill their frames with object-fit:
      cover; the project cards and galleries keep their no-crop
      rule untouched. */
-  .fan-section{padding:64px 0 84px;background:transparent;overflow:hidden}
+  /* The fan section's top background IS the hero's bottom tone:
+     solid #09231b at the boundary (exactly the hero's last
+     painted row, laid down by .hero::after), held briefly, then
+     released only gradually over the next ~380px into the page
+     gradient behind it — the dark green from above continues
+     as the site's background colour through the fan area and
+     the gradient resumes further down, so no line or step can
+     appear where the hero ends. */
+  .fan-section{padding:64px 0 84px;overflow:hidden;
+    background:linear-gradient(180deg,#09231b 0,#09231b 56px,rgba(9,35,27,.62) 190px,rgba(9,35,27,0) 380px)}
   .fan-head{text-align:center}
   .fan-head .kicker{margin:0}
   .fan-stage{margin-top:30px}
@@ -603,8 +632,8 @@
        click still follows the card's link as usual. */
     .fan-card:hover{
       z-index:30 !important;
-      translate:0 -10px;scale:1.04;border-color:rgba(63,208,186,.7);
-      box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(63,208,186,.3),0 0 24px rgba(49,184,164,.35);
+      translate:0 -10px;scale:1.04;border-color:rgba(33,150,127,.7);
+      box-shadow:0 26px 50px rgba(0,0,0,.55),0 0 0 1px rgba(33,150,127,.3),0 0 24px rgba(30,138,115,.35);
     }
   }
   .fan-card:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
@@ -759,7 +788,7 @@
   .hero-socials .soc:nth-child(5),.work-socials .soc:nth-child(5){animation-delay:-2.2s}
   .hero-socials .soc:nth-child(6),.work-socials .soc:nth-child(6){animation-delay:-2.75s}
   @media (hover:hover) and (pointer:fine){
-    .soc:hover{animation-name:socFloatStrong;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 14px rgba(49,184,164,.35)}
+    .soc:hover{animation-name:socFloatStrong;box-shadow:0 8px 18px rgba(0,0,0,.4),0 0 14px rgba(30,138,115,.35)}
   }
   /* Services accordion plus/minus — a gentle idle bob on the
      indicator ring itself (its bars keep their own .4s transform
@@ -797,7 +826,7 @@
   section{padding:92px 0}
   section.alt{background:transparent}
   .kicker{
-    color:var(--teal);font-weight:800;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--teal-bright);font-weight:800;letter-spacing:.3em;text-transform:uppercase;
     font-size:12.5px;margin:0 0 12px;
   }
   h2.title{font-family:"Playfair Display",serif;font-size:clamp(34px,4.6vw,48px);font-weight:700;line-height:1.12;margin:0 0 18px}
@@ -846,7 +875,7 @@
     .about-photo{width:100%;max-width:560px;margin:0 auto;padding:12px}
     .about-stats{grid-template-columns:1fr}
   }
-  #about .kicker,#about .about-name{color:#31b8a4}
+  #about .kicker,#about .about-name{color:var(--teal-bright)}
   .about-name{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(23px,3vw,29px);font-weight:400;margin:0 0 18px}
   .about-grid p{color:var(--muted);margin:0 0 16px}
   .about-grid p strong{color:var(--text)}
@@ -1035,7 +1064,7 @@
     stroke-linecap:round;stroke-linejoin:round;transition:fill .2s ease,stroke .2s ease;
   }
   .like-btn .like-count{font-variant-numeric:tabular-nums;min-width:1ch;text-align:center}
-  .like-btn.liked{border-color:var(--teal);color:var(--teal-bright);background:rgba(49,184,164,.1)}
+  .like-btn.liked{border-color:var(--teal);color:var(--teal-bright);background:rgba(30,138,115,.1)}
   .like-btn.liked svg{fill:var(--teal);stroke:var(--teal)}
   .like-btn:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
   @keyframes likePop{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
@@ -1142,7 +1171,7 @@
   .pv-grid a img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2;transition:transform .6s cubic-bezier(.22,.61,.21,1)}
   .pv-grid a:hover img{transform:scale(1.04)}
   .pv-grid a:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
-  .pv-grid .thumb-play i{width:52px;height:52px;font-size:19px;padding-left:3px;background:rgba(49,184,164,.92)}
+  .pv-grid .thumb-play i{width:52px;height:52px;font-size:19px;padding-left:3px;background:rgba(30,138,115,.92)}
   @media (max-width:640px){.pv-grid{grid-template-columns:1fr}}
   /* SOLVIA full display — its gallery is mostly portrait (4:5)
      artwork, which the shared stage sizing and the grid's fixed
@@ -1230,7 +1259,7 @@
      automatically, so numbers and indicators swap sides. */
   .svc-list{margin-top:38px;border-bottom:1px solid var(--card-line)}
   .svc{border-top:1px solid var(--card-line);transition:background .3s ease}
-  .svc.open{background:rgba(49,184,164,.05);box-shadow:inset 3px 0 0 var(--teal)}
+  .svc.open{background:rgba(30,138,115,.05);box-shadow:inset 3px 0 0 var(--teal)}
   html[dir="rtl"] .svc.open{box-shadow:inset -3px 0 0 var(--teal)}
   .svc-h{margin:0}
   .svc-head{
@@ -1266,13 +1295,13 @@
   }
   .svc-ind::before{width:12px;height:2px;transform:translate(-50%,-50%)}
   .svc-ind::after{width:2px;height:12px;transform:translate(-50%,-50%)}
-  .svc.open .svc-ind{border-color:rgba(63,208,186,.55);background:rgba(49,184,164,.1)}
+  .svc.open .svc-ind{border-color:rgba(33,150,127,.55);background:rgba(30,138,115,.1)}
   .svc.open .svc-ind::after{transform:translate(-50%,-50%) rotate(90deg)}
   @media (hover:hover) and (pointer:fine){
     .svc-head:hover{background:rgba(255,255,255,.03)}
     .svc-head:hover .svc-name{transform:translateX(5px)}
     html[dir="rtl"] .svc-head:hover .svc-name{transform:translateX(-5px)}
-    .svc-head:hover .svc-ind{border-color:rgba(63,208,186,.55)}
+    .svc-head:hover .svc-ind{border-color:rgba(33,150,127,.55)}
   }
   /* Expandable panel — height animates via the grid-rows trick */
   .svc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,.61,.21,1)}
@@ -1324,7 +1353,7 @@
   .tool-card{
     position:relative;overflow:hidden;flex:0 0 auto;
     width:76px;height:76px;display:grid;place-items:center;
-    background:#0c1016;border:1px solid rgba(63,208,186,.22);border-radius:18px;
+    background:#0c1016;border:1px solid rgba(33,150,127,.22);border-radius:18px;
     padding:10px;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
     transition:transform .35s cubic-bezier(.22,.61,.21,1),border-color .3s ease,
@@ -1332,7 +1361,7 @@
   }
   .tool-card::after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 30%,rgba(63,208,186,.10) 50%,transparent 70%);
+    background:linear-gradient(115deg,transparent 30%,rgba(33,150,127,.10) 50%,transparent 70%);
     transform:translateX(-110%);
     transition:transform .6s cubic-bezier(.22,.61,.21,1);
   }
@@ -1356,15 +1385,15 @@
   @media (hover:hover) and (pointer:fine){
     .tool-card:hover{
       transform:translateY(-7px);
-      border-color:rgba(63,208,186,.6);
+      border-color:rgba(33,150,127,.6);
       background:#0d1319;
-      box-shadow:0 16px 30px rgba(0,0,0,.5),0 0 0 1px rgba(63,208,186,.14),0 0 20px var(--glow,rgba(49,184,164,.28));
+      box-shadow:0 16px 30px rgba(0,0,0,.5),0 0 0 1px rgba(33,150,127,.14),0 0 20px var(--glow,rgba(30,138,115,.28));
     }
     .tool-card:hover::after{transform:translateX(110%)}
     .tool-card:hover .tool-icon{
       animation:none;
       transform:scale(1.16) rotate(-7deg) translateY(-2px);
-      filter:drop-shadow(0 0 14px var(--glow,rgba(63,208,186,.45)));
+      filter:drop-shadow(0 0 14px var(--glow,rgba(33,150,127,.45)));
     }
   }
   .tool-card:active{transform:translateY(-2px) scale(.94);transition-duration:.1s}
@@ -1377,8 +1406,8 @@
     100%{transform:scale(1) rotate(360deg)}
   }
   @keyframes toolTap{
-    0%{box-shadow:0 0 0 0 rgba(63,208,186,.45)}
-    100%{box-shadow:0 0 0 14px rgba(63,208,186,0)}
+    0%{box-shadow:0 0 0 0 rgba(33,150,127,.45)}
+    100%{box-shadow:0 0 0 14px rgba(33,150,127,0)}
   }
   .tool-card:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
   @media (prefers-reduced-motion: reduce){
@@ -1498,7 +1527,7 @@
      video thumbnail — opens that video in a new tab */
   .stage-play{
     position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
-    width:68px;height:68px;border-radius:50%;background:rgba(49,184,164,.92);color:#fff;
+    width:68px;height:68px;border-radius:50%;background:rgba(30,138,115,.92);color:#fff;
     display:grid;place-items:center;font-size:24px;line-height:1;text-decoration:none;
     box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .25s ease,background .2s ease;
   }
@@ -1562,8 +1591,8 @@
   .cursor-dot{
     position:fixed;left:0;top:0;z-index:200;pointer-events:none;
     width:16px;height:16px;border-radius:50%;
-    background:rgba(49,184,164,.85);
-    box-shadow:0 0 0 1px rgba(63,208,186,.35);
+    background:rgba(30,138,115,.85);
+    box-shadow:0 0 0 1px rgba(33,150,127,.35);
     display:none;align-items:center;justify-content:center;
     opacity:0;will-change:transform;
     transition:width .32s cubic-bezier(.22,.61,.21,1),height .32s cubic-bezier(.22,.61,.21,1),
@@ -1577,7 +1606,7 @@
   html.custom-cursor .cursor-dot{display:flex}
   html.custom-cursor .cursor-dot.on{opacity:1}
   html.custom-cursor .cursor-dot.enter{
-    width:92px;height:92px;background:rgba(49,184,164,.94);
+    width:92px;height:92px;background:rgba(30,138,115,.94);
   }
   html.custom-cursor .cursor-dot.enter span{opacity:1;transition-delay:.08s}
   /* Over any button the cursor circle turns black, as in Dina's
@@ -1587,13 +1616,13 @@
      moving the mouse off the button restores the mint circle. */
   html.custom-cursor .cursor-dot.btn-hover{
     width:58px;height:58px;background:#000;
-    box-shadow:0 0 0 1.5px rgba(49,184,164,.55),0 6px 18px rgba(0,0,0,.45);
+    box-shadow:0 0 0 1.5px rgba(30,138,115,.55),0 6px 18px rgba(0,0,0,.45);
   }
   /* Button hover — on every button on the site (Explore My Work,
      Let's Work Together, View All Projects, Preview Project, the
      nav Contact pill, filters, social icons and all the rest) the
      button's own background turns black and its label turns mint
-     green (--teal-bright, #3fd0ba). The earlier version changed
+     green (--teal-bright, #21967f). The earlier version changed
      only the label to teal while the turquoise background stayed,
      so the text vanished against it; black behind mint keeps the
      label fully readable. A mint border keeps the black button
