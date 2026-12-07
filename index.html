@@ -30,7 +30,7 @@
     --muted-2:#7f8b97;
     --teal:#1e8a73;
     --teal-bright:#21967f;
-    --teal-dark:#081f1b;
+    --teal-dark:#04110f;
     --header-bg:rgba(2,4,6,.92);
     --chip:#0a1119;
     --input:#05090e;
@@ -51,9 +51,9 @@
        with no seams. */
     background-color:#050807;
     background-image:
-      radial-gradient(1600px 1250px at 46% -260px, rgba(23,96,82,.95) 0%, rgba(16,70,60,.65) 45%, rgba(7,26,21,0) 75%),
-      radial-gradient(1500px 820px at 50% calc(100% + 320px), rgba(16,70,60,.5) 0%, rgba(5,8,7,0) 70%),
-      linear-gradient(180deg, #0b332b 0%, #071a15 48%, #050807 100%);
+      radial-gradient(1600px 1250px at 46% -260px, rgba(13,54,46,.95) 0%, rgba(9,39,34,.65) 45%, rgba(4,15,12,0) 75%),
+      radial-gradient(1500px 820px at 50% calc(100% + 320px), rgba(9,39,34,.5) 0%, rgba(3,4,4,0) 70%),
+      linear-gradient(180deg, #061c16 0%, #040e0b 48%, #050807 100%);
     background-repeat:no-repeat;
     color:var(--text);
     font-family:"Manrope",system-ui,sans-serif;
@@ -111,14 +111,14 @@
        of the hero (the matching masks on .hero-bg and .hero-shade
        below fade with the exact same profile), and the .hero::after
        blend layer below then takes over: it lays the hero's bottom
-       dark-green tone #09231b over the dissolving photo and shade
+       dark-green tone #05130f over the dissolving photo and shade
        with growing strength, reaching fully opaque exactly at the
        hero's bottom edge. The fan section starts with that very
-       same #09231b as its top background and only gradually lets
+       same #05130f as its top background and only gradually lets
        it go, so both sides of the boundary share one tone — the
        dark green from above simply continues as the site's
        background colour, with no line, step or texture cut. */
-    background:linear-gradient(180deg,#02100c 0%,#02100c 55%,rgba(2,16,12,0) 100%);
+    background:linear-gradient(180deg,#010907 0%,#010907 55%,rgba(1,9,7,0) 100%);
   }
   /* Hero background at a 40% blur: a moderate blur (7px) softens the
      photo well past a light haze without dissolving it; the image is
@@ -141,15 +141,15 @@
      less light through (stops .34 / .48 below pass 0.66 / 0.52 of
      the photo, against 0.94 / 0.74 before), so the glow behind the
      logo sits softer while the edges stay as they were. The shade's
-     blacks are tinted deep green-black (2,16,12) so the top of the
+     blacks are tinted deep green-black (1,9,7) so the top of the
      page reads dark green on open, matching the page gradient. */
   .hero-shade{position:absolute;inset:0;background:
-    radial-gradient(ellipse 88% 58% at 50% 44%,rgba(2,16,12,.34) 0%,rgba(2,16,12,.48) 52%,rgba(2,16,12,.78) 100%),
-    linear-gradient(180deg,rgba(2,16,12,.86) 0%,rgba(2,16,12,.42) 30%,rgba(2,16,12,.28) 50%,rgba(2,16,12,.62) 74%,#09231b 100%);
+    radial-gradient(ellipse 88% 58% at 50% 44%,rgba(1,9,7,.34) 0%,rgba(1,9,7,.48) 52%,rgba(1,9,7,.78) 100%),
+    linear-gradient(180deg,rgba(1,9,7,.86) 0%,rgba(1,9,7,.42) 30%,rgba(1,9,7,.28) 50%,rgba(1,9,7,.62) 74%,#05130f 100%);
     /* Bottom dissolve (see .hero above): the mask fades the whole
        shade out over the bottom 45%, in step with the photo and
        the hero's base colour, while the .hero::after blend layer
-       below covers what remains with the shared #09231b tone at
+       below covers what remains with the shared #05130f tone at
        growing strength — the last painted hero tones dissolve
        continuously into that tone instead of stepping down to a
        different colour below the boundary. */
@@ -159,16 +159,16 @@
      (z-index 1) and below the hero content (z-index 2) and the
      scroll cue (z-index 3), so it changes nothing the visitor
      reads or taps. Across the hero's bottom 45% it lays the
-     hero's bottom dark-green tone #09231b down with growing
+     hero's bottom dark-green tone #05130f down with growing
      strength — nothing at 55%, full strength at the bottom
      edge — so the photo's texture dissolves into flat dark
      green long before the edge, and the hero's last painted
-     pixel row is exactly #09231b, the same tone the fan
+     pixel row is exactly #05130f, the same tone the fan
      section starts with below. One shared tone on both sides
      of the boundary: no step, no straight texture cut, no line. */
   .hero::after{
     content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,rgba(9,35,27,0) 0%,rgba(9,35,27,.38) 45%,rgba(9,35,27,.72) 72%,rgba(9,35,27,.92) 88%,#09231b 100%);
+    background:linear-gradient(180deg,rgba(5,19,15,0) 0%,rgba(5,19,15,.38) 45%,rgba(5,19,15,.72) 72%,rgba(5,19,15,.92) 88%,#05130f 100%);
   }
   .hero-inner{position:relative;z-index:2;text-align:center;padding:126px 22px 88px;max-width:860px;margin:0 auto;width:100%}
   /* Scroll-linked hero fade — the reveal script drives --hp (0–1)
@@ -553,7 +553,7 @@
      cover; the project cards and galleries keep their no-crop
      rule untouched. */
   /* The fan section's top background IS the hero's bottom tone:
-     solid #09231b at the boundary (exactly the hero's last
+     solid #05130f at the boundary (exactly the hero's last
      painted row, laid down by .hero::after), held briefly, then
      released only gradually over the next ~380px into the page
      gradient behind it — the dark green from above continues
@@ -561,7 +561,7 @@
      the gradient resumes further down, so no line or step can
      appear where the hero ends. */
   .fan-section{padding:64px 0 84px;overflow:hidden;
-    background:linear-gradient(180deg,#09231b 0,#09231b 56px,rgba(9,35,27,.62) 190px,rgba(9,35,27,0) 380px)}
+    background:linear-gradient(180deg,#05130f 0,#05130f 56px,rgba(5,19,15,.62) 190px,rgba(5,19,15,0) 380px)}
   .fan-head{text-align:center}
   .fan-head .kicker{margin:0}
   .fan-stage{margin-top:30px}
