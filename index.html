@@ -40,7 +40,17 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;
-    background:var(--bg);
+    /* Page background: near-black washed with a deep mint-green gradient
+       (Dina's brand mint #31b8a4 darkened toward black). A soft radial
+       glow sits at the top behind the hero and fades down into
+       near-black; a much fainter wash returns near the footer. Section
+       bands below are transparent so this flows with no seams. */
+    background-color:#050807;
+    background-image:
+      radial-gradient(1250px 1050px at 44% -220px, rgba(13,56,48,.9) 0%, rgba(10,43,38,.5) 45%, rgba(5,8,7,0) 75%),
+      radial-gradient(1300px 760px at 50% calc(100% + 300px), rgba(10,43,38,.55) 0%, rgba(5,8,7,0) 70%),
+      linear-gradient(180deg, #081a15 0, #050807 1300px, #050807 100%);
+    background-repeat:no-repeat;
     color:var(--text);
     font-family:"Manrope",system-ui,sans-serif;
     font-size:16.5px;
@@ -493,7 +503,7 @@
      the covers, so they fill their frames with object-fit:
      cover; the project cards and galleries keep their no-crop
      rule untouched. */
-  .fan-section{padding:64px 0 84px;background:var(--bg);overflow:hidden}
+  .fan-section{padding:64px 0 84px;background:transparent;overflow:hidden}
   .fan-head{text-align:center}
   .fan-head .kicker{margin:0}
   .fan-stage{margin-top:30px}
@@ -756,7 +766,7 @@
 
   /* ---------- Sections ---------- */
   section{padding:92px 0}
-  section.alt{background:var(--bg-2)}
+  section.alt{background:transparent}
   .kicker{
     color:var(--teal);font-weight:800;letter-spacing:.3em;text-transform:uppercase;
     font-size:12.5px;margin:0 0 12px;
@@ -812,7 +822,7 @@
   .about-grid p{color:var(--muted);margin:0 0 16px}
   .about-grid p strong{color:var(--text)}
   /* Stats — moved to the very bottom of the page, compact small type */
-  .stats-bottom{padding:40px 0 44px;background:var(--bg-2);border-top:1px solid var(--card-line)}
+  .stats-bottom{padding:40px 0 44px;background:transparent;border-top:1px solid var(--card-line)}
   .stats-bottom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
   .stat{
     border-left:3px solid var(--teal);padding:2px 0 2px 16px;margin-bottom:0;
@@ -1058,7 +1068,7 @@
   body.pv-mode .hero,body.pv-mode .marquee,body.pv-mode #work,
   body.pv-mode #services,body.pv-mode #about,body.pv-mode #skills,
   body.pv-mode #contact,body.pv-mode #fanSection{display:none}
-  .project-view{padding:104px 0 84px;background:var(--bg-2);min-height:100svh}
+  .project-view{padding:104px 0 84px;background:transparent;min-height:100svh}
   .project-view[hidden]{display:none}
   .pv-back{
     display:inline-flex;align-items:center;gap:9px;min-height:46px;
@@ -1617,7 +1627,7 @@
     html[dir="rtl"] .tool-card:hover h3{transform:translateX(-5px)}
   }
 
-  footer{border-top:1px solid var(--card-line);padding:26px 0 34px;background:var(--bg-2)}
+  footer{border-top:1px solid var(--card-line);padding:26px 0 34px;background:transparent}
   .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
   .foot p{margin:0;color:var(--muted-2);font-size:13.5px}
   .foot a{color:var(--teal);text-decoration:none;font-weight:700}
