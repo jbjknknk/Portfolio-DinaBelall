@@ -1194,43 +1194,64 @@
      THINK's gallery gets the same treatment under .is-think: its
      cover is a landscape collage and its six carousel posts are
      square, so they are likewise shown complete at natural
-     aspect, never cropped. */
+     aspect, never cropped.
+     KAAS gets the same treatment under .is-kaas: its ten images
+     mix square, landscape and portrait aspects, so they are
+     likewise shown complete at natural aspect, never cropped;
+     its stage also drops the shared 280px min-height (the
+     think-profile lift) while a still is showing, since the
+     landscape shots are shorter than that on a phone. Its lead
+     brand film keeps the full-width player stage (.playing
+     below), exactly like Karka's. */
   #projectView.is-solvia .pv-stage,
   #projectView.is-luppo .pv-stage,
-  #projectView.is-canon .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-canon .pv-stage,
+  #projectView.is-kaas .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-kaas .pv-stage:not(.playing){min-height:0}
+  #projectView.is-kaas .pv-stage.playing{width:100%}
   #projectView.is-solvia .pv-stage.playing,
   #projectView.is-luppo .pv-stage.playing,
   #projectView.is-canon .pv-stage.playing{width:100%}
   #projectView.is-solvia .gallery-stage img,
   #projectView.is-luppo .gallery-stage img,
-  #projectView.is-canon .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-canon .gallery-stage img,
+  #projectView.is-kaas .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
   #projectView.is-solvia .pv-grid,
   #projectView.is-luppo .pv-grid,
-  #projectView.is-canon .pv-grid{align-items:start}
+  #projectView.is-canon .pv-grid,
+  #projectView.is-kaas .pv-grid{align-items:start}
   #projectView.is-solvia .pv-grid button img,
   #projectView.is-solvia .pv-grid a img,
   #projectView.is-luppo .pv-grid button img,
   #projectView.is-luppo .pv-grid a img,
   #projectView.is-canon .pv-grid button img,
-  #projectView.is-canon .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-canon .pv-grid a img,
+  #projectView.is-kaas .pv-grid button img,
+  #projectView.is-kaas .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
   #projectView.is-solvia .pv-grid button:hover img,
   #projectView.is-solvia .pv-grid a:hover img,
   #projectView.is-luppo .pv-grid button:hover img,
   #projectView.is-luppo .pv-grid a:hover img,
   #projectView.is-canon .pv-grid button:hover img,
-  #projectView.is-canon .pv-grid a:hover img{transform:none}
+  #projectView.is-canon .pv-grid a:hover img,
+  #projectView.is-kaas .pv-grid button:hover img,
+  #projectView.is-kaas .pv-grid a:hover img{transform:none}
   #projectView.is-solvia .gallery-thumbs button,
   #projectView.is-solvia .gallery-thumbs a,
   #projectView.is-luppo .gallery-thumbs button,
   #projectView.is-luppo .gallery-thumbs a,
   #projectView.is-canon .gallery-thumbs button,
-  #projectView.is-canon .gallery-thumbs a{width:54px;height:68px}
+  #projectView.is-canon .gallery-thumbs a,
+  #projectView.is-kaas .gallery-thumbs button,
+  #projectView.is-kaas .gallery-thumbs a{width:54px;height:68px}
   #projectView.is-solvia .gallery-thumbs button img,
   #projectView.is-solvia .gallery-thumbs a img,
   #projectView.is-luppo .gallery-thumbs button img,
   #projectView.is-luppo .gallery-thumbs a img,
   #projectView.is-canon .gallery-thumbs button img,
-  #projectView.is-canon .gallery-thumbs a img{object-fit:contain}
+  #projectView.is-canon .gallery-thumbs a img,
+  #projectView.is-kaas .gallery-thumbs button img,
+  #projectView.is-kaas .gallery-thumbs a img{object-fit:contain}
   #projectView.is-think .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
   #projectView.is-think .pv-stage.playing{width:100%}
   #projectView.is-think .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
@@ -2200,20 +2221,20 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="kaas">
         <div class="work-media">
-          <img width="1200" height="1185" decoding="async" src="assets/665f54460a4b.webp" alt="KAAS — Arabic calligraphy logo on a cream background" loading="lazy" />
-          <span class="badge">+3 media</span>
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="auto" poster="assets/835a3ba16fe2.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-a04cac0fdb4e.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +10 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
           <p class="work-cat">Branding</p>
-          <h3>KAAS</h3>
+          <h3>KAAS — Coffee Shop Brand Identity</h3>
           <button class="like-btn" type="button" data-like="kaas" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
-          <div class="work-tags"><span>Brand Identity</span><span>Arabic Logo</span><span>Visual Identity</span></div>
-          <p>Visual identity and branding project for KAAS — open the project to explore the complete set of designs.</p>
+          <div class="work-tags"><span>Brand Identity</span><span>Logo Design</span><span>Packaging</span></div>
+          <p>A complete brand identity for KAAS, a specialty coffee shop built around the Arabic word for "cup". The flowing Arabic calligraphy logo pairs with a warm palette of terracotta, teal, and gold, and a repeating diamond pattern inspired by traditional Arabic ornament. The identity extends across signage, packaging, cups, uniforms, and the café interior for a warm, welcoming coffee experience.</p>
         </div></div></div>
-        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for KAAS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for KAAS — Coffee Shop Brand Identity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
 
       <article class="work-card reveal" data-cat="branding" data-project="khubza">
@@ -2843,7 +2864,7 @@
     skincare: ['assets/ba51b3eef10a.webp', 'assets/1d9730e705a9.webp', 'assets/12dc94dcf02b.webp', 'assets/5a8d2ae4606a.webp', 'assets/f4d09157e0cd.webp', 'assets/d64b5d58a47c.webp', 'assets/50bdf9ec6e86.webp'],
     hibrayer: ['assets/fa1b5d3064c0.webp', 'assets/d324a4d84a29.webp', 'assets/0ad80c85ec2d.webp', 'assets/2dde45769c80.webp', 'assets/5446e19412ea.webp', 'assets/e9ab583ba58b.webp', 'assets/387f41299e9b.webp', 'assets/6ab6a8599ca7.webp', 'assets/833ce8da4aa3.webp', 'assets/632b018685eb.webp', 'assets/02d6aa00c213.webp'],
     hibrayer2025: ['assets/fe15275af052.webp', 'assets/31ec12b23e43.webp', 'assets/dd99becac35a.webp', 'assets/41fbd5671d1a.webp', 'assets/487adc0b86e0.webp', 'assets/12188e3544ed.webp', 'assets/b071fb5862f6.webp', 'assets/ac9ac182bdfe.webp', 'assets/a7fa3542b4e5.webp', 'assets/5ef6f3153c91.webp', 'assets/60499bdf2ccd.webp', 'assets/158d26c70161.webp', 'assets/222bccc014ca.webp', 'assets/0e69580fcb5e.webp', 'assets/2b5042a1e336.webp'],
-    kaas:         ['assets/665f54460a4b.webp', 'assets/70bb8c1353a2.webp', 'assets/f23d4cff88a2.webp', 'assets/8f96c6e7c703.webp'],
+    kaas:         ['assets/835a3ba16fe2.jpeg', 'assets/550c013dee81.webp', 'assets/48800aabda88.webp', 'assets/5c64f2a9edf3.webp', 'assets/6e644d016f05.webp', 'assets/0fe685f59e82.webp', 'assets/c67f5c7cb7c3.webp', 'assets/66197b522781.webp', 'assets/26b0310150bc.webp', 'assets/6ecc54fa333b.webp', 'assets/5b09d5b659c4.webp'],
     khubza:       ['assets/b0ea55682972.webp', 'assets/7b04460eb5ca.webp', 'assets/faa39684397a.webp', 'assets/8ae83d9d397d.webp', 'assets/23a1a333995e.webp'],
     infographic:  ['assets/8fa97680357d.webp', 'assets/d7986786613a.webp', 'assets/d4c29f94b79f.webp', 'assets/cd3208d1aa0c.webp', 'assets/fdfd7e9627e6.webp'],
     wabar:        ['assets/c45bef8ab150.webp', 'assets/c762a766f2f1.webp', 'assets/64470ad805f2.webp', 'assets/c5ef9c149fe9.webp'],
@@ -2863,6 +2884,12 @@
     // being the gallery still at that index. On the project page it
     // also plays by itself, muted and looping (GALLERY_AUTOPLAY).
     karka: ['assets/videos/v-5c1bc6fc4447.mp4'],
+    // The KAAS brand film: the same treatment — a single
+    // self-hosted clip as the kaas gallery's first item, its
+    // poster frame (kaas-home-poster.jpg) being the gallery still
+    // at that index. On the project page it also plays by itself,
+    // muted and looping (GALLERY_AUTOPLAY).
+    kaas: ['assets/videos/v-9ba3f81bf200.mp4'],
     // The Al Rehab Hospital films: two self-hosted clips lead the
     // healthcare gallery — the short screen-scroll film first (its
     // poster frame, rehab-home-poster.jpg, is the gallery still at
@@ -2934,7 +2961,7 @@
   // gallery the same way.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, 'think-company-profile': true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, 'think-company-profile': true, kaas: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -3510,6 +3537,7 @@
       pvView.classList.toggle('is-canon', pvSlug === 'canon');
       pvView.classList.toggle('is-think', pvSlug === 'think');
       pvView.classList.toggle('is-think-profile', pvSlug === 'think-company-profile');
+      pvView.classList.toggle('is-kaas', pvSlug === 'kaas');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -3659,7 +3687,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-kaas'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -4210,7 +4238,7 @@
     skincare: { title:'العناية بالبشرة', tags:['سوشيال ميديا','حملة','تجميل'], paras:['صمّمت هذه التصاميم الستة لتقديم روتين متكامل للعناية بالبشرة، من التنظيف والترطيب إلى التغذية العميقة، باستخدام أسلوب بصري ناعم ومتماسك يعكس إحساسًا بالفخامة والراحة. استُخدمت درجات دافئة وإضاءة لطيفة وعناصر انسيابية حول المنتجات لإبراز فوائد كل منتج وخلق تجربة بصرية جذابة ومتناغمة.'] },
     hibrayer: { title:'حبراير ٢٠٢٦', tags:['خط عربي','حروف عربية','تكوين'], paras:['يستكشف المشروع الخط العربي الهجين، جامعًا بين أصالة الحروف العربية ولغة بصرية معاصرة. تُعامَل كل كلمة كتكوين بصري فريد، مصمّم ليعكس معناها من خلال الشكل والبنية والإيقاع. والنتيجة توازن ديناميكي بين التراث والتعبير العصري.'] },
     hibrayer2025: { title:'حبراير ٢٠٢٥', tags:['خط عربي','فن الخط','تكوين'], paras:['أُنجز هذا المشروع خلال شهر فبراير كجزء من ممارستي المستمرة للتصميم. كان الهدف استكشاف السرد البصري والتخطيطات النظيفة والتسلسل البصري القوي. ركّزت على موازنة الخط والألوان والتكوين لخلق تصميم واضح وجذاب.'] },
-    kaas: { title:'كأس', tags:['هوية بصرية','شعار عربي','هوية بصرية'], paras:['مشروع هوية بصرية وبناء علامة لـ«كأس» — افتح المشروع لاستكشاف مجموعة التصاميم الكاملة.'] },
+    kaas: { title:'كأس — هوية بصرية لمقهى قهوة', tags:['هوية بصرية','تصميم شعار','تغليف'], paras:['هوية بصرية متكاملة لمقهى «كأس» المتخصص في القهوة، مبنية حول كلمة «كأس» بالخط العربي الانسيابي. يجمع الشعار بين لوحة ألوان دافئة من الطيني والأخضر المزرق والذهبي، ونقشة معيّنات متكررة مستوحاة من الزخارف العربية، وتمتد الهوية عبر اللافتات والتغليف والأكواب والزي الموحد وديكور المقهى لتجربة قهوة دافئة ومرحّبة.'] },
     khubza: { title:'خبزة', tags:['هوية بصرية','تصميم شعار','مخبز'], paras:['في هذا المشروع، أنشأت الهوية البصرية الكاملة للعلامة، بما في ذلك تصميم الشعار. كما طوّرت لوحة ألوان العلامة لتعكس قيمها وشخصيتها.'] },
     infographic: { title:'تصميم إنفوجرافيك', tags:['إنفوجرافيك','تصوّر بيانات','تخطيط'], paras:['صمّمت إنفوجرافيك يقدّم البيانات المطلوبة بتنسيق بصري واضح وسهل القراءة — يحوّل المعلومات المعقدة إلى قصة بصرية يسهل تتبّعها من نظرة واحدة.'] },
     wabar: { title:'وبر', tags:['هوية بصرية','إكسسوارات منزلية','رقمي'], paras:['«وبر» هي علامة عصرية لإكسسوارات المنزل تركّز على تصميم بسيط وأنيق. تجمع بين درجات محايدة ناعمة وصور نظيفة لخلق تجربة نمط حياة هادئة وراقية.'] },
