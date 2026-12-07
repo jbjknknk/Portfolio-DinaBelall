@@ -975,6 +975,15 @@
   .work-media>video.card-video{
     position:relative;z-index:2;width:100%;height:auto;display:block;object-fit:cover;pointer-events:none;
   }
+  /* The Enhance guideline film is a page-flip through a 16:9
+     deck, so its card frame is locked to the clip's own 16:9
+     aspect and the clip is contain-fit inside it: every page
+     shows complete, edge to edge at the card's full width,
+     with no cover-cropping anywhere (unlike the shared rule
+     above, whose cover fit suits the other brand films). */
+  .work-card[data-project="guideline"] .work-media>video.card-video{
+    object-fit:contain;aspect-ratio:16/9;
+  }
   .work-media::after{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
     background:linear-gradient(180deg,rgba(13,43,39,0) 55%,rgba(9,18,24,.5) 100%);
@@ -1291,6 +1300,31 @@
   #projectView.is-think-profile .gallery-thumbs a{width:96px;height:54px}
   #projectView.is-think-profile .gallery-thumbs button img,
   #projectView.is-think-profile .gallery-thumbs a img{object-fit:contain}
+  /* Enhance Brand Guideline full display — the same treatment
+     as THINK Company Profile above: its 32 slides are landscape
+     (1200×675, 16:9), so while its project page is open (the
+     script puts .is-guideline on the project view) every slide
+     is shown complete at its natural aspect ratio — the stage
+     frame shrink-wraps the current slide, the grid tiles take
+     each slide's own height instead of the 3/2 cover crop, and
+     the thumbnail chips become wide 16:9 contain-fit frames.
+     The lead page-flip film keeps the full-width player stage
+     (.playing below) and the player stays contain-fit, so the
+     1600×900 film displays complete at full page width too. */
+  #projectView.is-guideline .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-guideline .pv-stage:not(.playing){min-height:0}
+  #projectView.is-guideline .pv-stage.playing{width:100%}
+  #projectView.is-guideline .stage-video{object-fit:contain}
+  #projectView.is-guideline .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-guideline .pv-grid{align-items:start}
+  #projectView.is-guideline .pv-grid button img,
+  #projectView.is-guideline .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-guideline .pv-grid button:hover img,
+  #projectView.is-guideline .pv-grid a:hover img{transform:none}
+  #projectView.is-guideline .gallery-thumbs button,
+  #projectView.is-guideline .gallery-thumbs a{width:96px;height:54px}
+  #projectView.is-guideline .gallery-thumbs button img,
+  #projectView.is-guideline .gallery-thumbs a img{object-fit:contain}
 
   /* Services — numbered accordion list: an editorial stack of six
      rows separated by hairline dividers. Each row's header (a real
@@ -2078,8 +2112,8 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="guideline">
         <div class="work-media">
-          <img width="1200" height="675" decoding="async" src="assets/6305e01ba53b.webp" alt="Enhance Financial Advisory — brand identity guideline 2025, dark blue cover" loading="lazy" />
-          <span class="badge">+31 media</span>
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="auto" poster="assets/5b026bf0ad98.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-0fd7e27e6db7.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +32 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -2856,7 +2890,7 @@
     'think-company-profile': ['assets/2644554904e6.jpeg', 'assets/fc0f7db35e49.webp', 'assets/660ac67eaf91.webp', 'assets/a35f1bbf0aeb.webp', 'assets/39ebc0377e32.webp', 'assets/3a47b3539f4d.webp', 'assets/19f31fb13c10.webp', 'assets/c17bd6672d10.webp', 'assets/bf5668ac45a2.webp', 'assets/f6d5903b6236.webp', 'assets/81ca975dd4da.webp', 'assets/5c57b667650c.webp', 'assets/0063fa223e66.webp', 'assets/9c3db8cf2707.webp', 'assets/94c8d2e8d138.webp', 'assets/73fea3b6a92a.webp', 'assets/90bd3c5e0355.webp', 'assets/6495163a5b5c.webp', 'assets/0c486ef75edc.webp', 'assets/25a21e18c8ac.webp', 'assets/95c348c716fa.webp', 'assets/9a8bedb5cbf2.webp', 'assets/21033bde7305.webp', 'assets/2a28b6999a5f.webp', 'assets/0bf86dc7e4bb.webp', 'assets/f3e7ab420cfc.webp', 'assets/7d6848081957.webp'],
     luppo:        ['assets/b185e25feb58.jpeg', 'assets/d98e8d037368.webp', 'assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
     nabd:         ['assets/8142bec783ca.webp', 'assets/fb5280f937f4.webp', 'assets/f438a4cd8e59.webp', 'assets/61e5d711da11.webp', 'assets/16f4ac09a64a.webp', 'assets/1dfa59030708.webp', 'assets/1a3a2e51534f.webp', 'assets/6518cca3d536.webp', 'assets/e209619e8d29.webp', 'assets/c37f603e3f66.webp', 'assets/37a8ed842344.webp', 'assets/78a6e466042e.webp', 'assets/4347e05648fe.webp'],
-    guideline:    ['assets/6305e01ba53b.webp', 'assets/fdeb9d692e61.webp', 'assets/ee4c4bdf53d0.webp', 'assets/b38c1d8154bd.webp', 'assets/4c0c5c5af24d.webp', 'assets/7ab761993f88.webp', 'assets/a73da99c926c.webp', 'assets/8ee150fbf33a.webp', 'assets/d00bde42c5f0.webp', 'assets/29d6799e7f54.webp', 'assets/c1f131e04d63.webp', 'assets/857b385e16aa.webp', 'assets/f5d73bf1e32f.webp', 'assets/7b3b94dde51f.webp', 'assets/893a85326348.webp', 'assets/f42fbb0e3d7e.webp', 'assets/95cf40c9ec3b.webp', 'assets/44e1cbf2bad0.webp', 'assets/010b6dfb2cdf.webp', 'assets/3d6549a00b75.webp', 'assets/3e66a76974cc.webp', 'assets/54f6965af768.webp', 'assets/0264b8c3a5a7.webp', 'assets/1a4978fc2b7c.webp', 'assets/515542b4da86.webp', 'assets/95529d870cf0.webp', 'assets/523e08a82e47.webp', 'assets/883f697d0c05.webp', 'assets/c1f6de96a908.webp', 'assets/79cb5dfc2dd8.webp', 'assets/18327504b7d1.webp', 'assets/2538b9c28fd8.webp'],
+    guideline:    ['assets/1e586733369b.jpeg', 'assets/6305e01ba53b.webp', 'assets/fdeb9d692e61.webp', 'assets/ee4c4bdf53d0.webp', 'assets/b38c1d8154bd.webp', 'assets/4c0c5c5af24d.webp', 'assets/7ab761993f88.webp', 'assets/a73da99c926c.webp', 'assets/8ee150fbf33a.webp', 'assets/d00bde42c5f0.webp', 'assets/29d6799e7f54.webp', 'assets/c1f131e04d63.webp', 'assets/857b385e16aa.webp', 'assets/f5d73bf1e32f.webp', 'assets/7b3b94dde51f.webp', 'assets/893a85326348.webp', 'assets/f42fbb0e3d7e.webp', 'assets/95cf40c9ec3b.webp', 'assets/44e1cbf2bad0.webp', 'assets/010b6dfb2cdf.webp', 'assets/3d6549a00b75.webp', 'assets/3e66a76974cc.webp', 'assets/54f6965af768.webp', 'assets/0264b8c3a5a7.webp', 'assets/1a4978fc2b7c.webp', 'assets/515542b4da86.webp', 'assets/95529d870cf0.webp', 'assets/523e08a82e47.webp', 'assets/883f697d0c05.webp', 'assets/c1f6de96a908.webp', 'assets/79cb5dfc2dd8.webp', 'assets/18327504b7d1.webp', 'assets/2538b9c28fd8.webp'],
     kafaah:       ['assets/9ef83eb23555.webp'],
     infographic2: ['assets/598c82d20a20.webp', 'assets/efafee6e68f8.webp', 'assets/4a740c78e949.webp', 'assets/daa5c809a0a0.webp'],
     kaizen:       ['assets/0d7f19f82d6e.webp', 'assets/a387e43d376c.webp'],
@@ -2924,6 +2958,13 @@
     // gallery still at that index. On the project page it also
     // plays by itself, muted and looping (GALLERY_AUTOPLAY).
     'think-company-profile': ['assets/videos/v-3398400d06a4.mp4'],
+    // The Enhance brand-guideline film: the same treatment — a
+    // single self-hosted page-flip clip as the guideline gallery's
+    // first item, its poster frame (enhance-poster.jpg, the
+    // guideline's cover page) being the gallery still at that
+    // index. On the project page it also plays by itself, muted
+    // and looping (GALLERY_AUTOPLAY).
+    guideline: ['assets/videos/v-ed4dde44e810.mp4'],
     // The Kaizen film: the same treatment — a single self-hosted
     // clip as the kaizen gallery's first item, its poster frame
     // (kaizen-poster.webp) being the gallery still at that index.
@@ -2961,7 +3002,7 @@
   // gallery the same way.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, 'think-company-profile': true, kaas: true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, 'think-company-profile': true, kaas: true, guideline: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -3538,6 +3579,7 @@
       pvView.classList.toggle('is-think', pvSlug === 'think');
       pvView.classList.toggle('is-think-profile', pvSlug === 'think-company-profile');
       pvView.classList.toggle('is-kaas', pvSlug === 'kaas');
+      pvView.classList.toggle('is-guideline', pvSlug === 'guideline');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -3687,7 +3729,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-kaas'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
