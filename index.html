@@ -2823,10 +2823,29 @@
     projectsExpanded = (key !== 'all');
     applyWorkVisibility();
   }
+  // Home ("All") leads with these four projects, in this order. The
+  // THINK company-profile deck is deliberately not one of them: it
+  // still leads the Presentation section, because section views keep
+  // the markup order below, where its card comes first.
+  var HOME_LEAD = ['guideline', 'karka', 'healthcare', 'canon'];
   function applyWorkVisibility() {
     var seen = 0;
     var total = 0;
-    cards.forEach(function(card){
+    var ordered = Array.prototype.slice.call(cards);
+    if (currentFilter === 'all') {
+      ordered.sort(function(a, b){
+        var ai = HOME_LEAD.indexOf(a.getAttribute('data-project'));
+        var bi = HOME_LEAD.indexOf(b.getAttribute('data-project'));
+        if (ai === -1) ai = HOME_LEAD.length + Array.prototype.indexOf.call(cards, a);
+        if (bi === -1) bi = HOME_LEAD.length + Array.prototype.indexOf.call(cards, b);
+        return ai - bi;
+      });
+    }
+    ordered.forEach(function(card, i){
+      // Keep the on-screen order in step with the selection order:
+      // the home lead four come first on "All"; section views keep
+      // the markup order (inline order cleared back to automatic).
+      card.style.order = currentFilter === 'all' ? String(i) : '';
       var match = (currentFilter === 'all' || card.getAttribute('data-cat') === currentFilter);
       card.classList.toggle('hide', !match);
       if (!match) {
