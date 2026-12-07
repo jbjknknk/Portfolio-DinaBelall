@@ -1243,6 +1243,33 @@
   #projectView.is-think .gallery-thumbs a{width:54px;height:68px}
   #projectView.is-think .gallery-thumbs button img,
   #projectView.is-think .gallery-thumbs a img{object-fit:contain}
+  /* THINK Company Profile full display — its 26 slides are
+     landscape (1218×687, 16:9), which the shared stage sizing,
+     the grid's fixed 3/2 cover tiles and the 74×52 cover thumb
+     chips all cut off at the edges. While its project page is
+     open (the script puts .is-think-profile on the project
+     view), every slide is shown complete at its natural aspect
+     ratio: the stage frame shrink-wraps the current slide (its
+     shared 280px min-height is lifted so the frame is exactly
+     the slide, no bars), the grid tiles take each slide's own
+     height instead of the 3/2 cover crop (hover zoom off), and
+     the thumbnail chips become wide 16:9 contain-fit frames.
+     The lead page-flip film keeps the full-width player stage
+     (.playing below); the player itself is contain-fit, so the
+     1600×900 film also displays complete. */
+  #projectView.is-think-profile .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-think-profile .pv-stage:not(.playing){min-height:0}
+  #projectView.is-think-profile .pv-stage.playing{width:100%}
+  #projectView.is-think-profile .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-think-profile .pv-grid{align-items:start}
+  #projectView.is-think-profile .pv-grid button img,
+  #projectView.is-think-profile .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-think-profile .pv-grid button:hover img,
+  #projectView.is-think-profile .pv-grid a:hover img{transform:none}
+  #projectView.is-think-profile .gallery-thumbs button,
+  #projectView.is-think-profile .gallery-thumbs a{width:96px;height:54px}
+  #projectView.is-think-profile .gallery-thumbs button img,
+  #projectView.is-think-profile .gallery-thumbs a img{object-fit:contain}
 
   /* Services — numbered accordion list: an editorial stack of six
      rows separated by hairline dividers. Each row's header (a real
@@ -3482,6 +3509,7 @@
       pvView.classList.toggle('is-luppo', pvSlug === 'luppo');
       pvView.classList.toggle('is-canon', pvSlug === 'canon');
       pvView.classList.toggle('is-think', pvSlug === 'think');
+      pvView.classList.toggle('is-think-profile', pvSlug === 'think-company-profile');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -3631,7 +3659,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
