@@ -1926,7 +1926,7 @@
     <div class="fan-stage">
       <div class="fan-track" id="fanTrack">
         <a class="fan-card" data-fan-project="solvia" data-fan-title="SOLVIA" href="?section=social&amp;project=solvia" aria-label="Open SOLVIA project"><span class="fan-card-in"><img width="1122" height="1402" decoding="async" src="assets/c9595b4396ca.webp" alt="" loading="eager" /><span class="fan-card-label">SOLVIA</span></span></a>
-        <a class="fan-card" data-fan-project="hibrayer" data-fan-title="Hibrayer 2026" href="?section=logo&amp;project=hibrayer" aria-label="Open Hibrayer 2026 project"><span class="fan-card-in"><img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="" loading="eager" /><span class="fan-card-label">Hibrayer 2026</span></span></a>
+        <a class="fan-card" data-fan-project="healthcare" data-fan-title="Healthcare" href="?section=presentation&amp;project=healthcare" aria-label="Open Healthcare project"><span class="fan-card-in"><img width="545" height="727" decoding="async" src="assets/977d574125ad.webp" alt="" loading="eager" /><span class="fan-card-label">Healthcare</span></span></a>
         <a class="fan-card" data-fan-project="karka" data-fan-title="Karka" href="?section=branding&amp;project=karka" aria-label="Open Karka project"><span class="fan-card-in"><img width="1200" height="674" decoding="async" src="assets/f15d4e7862ff.webp" alt="" loading="eager" fetchpriority="high" /><span class="fan-card-label">Karka</span></span></a>
         <a class="fan-card" data-fan-project="canon" data-fan-title="Canon" href="?section=social&amp;project=canon" aria-label="Open Canon project"><span class="fan-card-in"><img width="1122" height="1410" decoding="async" src="assets/1151e1292302.webp" alt="" loading="eager" /><span class="fan-card-label">Canon</span></span></a>
         <a class="fan-card" data-fan-project="luppo" data-fan-title="Luppo Dream" href="?section=social&amp;project=luppo" aria-label="Open Luppo Dream project"><span class="fan-card-in"><img width="1122" height="1228" decoding="async" src="assets/809091aa15c9.webp" alt="" loading="eager" /><span class="fan-card-label">Luppo Dream</span></span></a>
@@ -2824,10 +2824,11 @@
     applyWorkVisibility();
   }
   // Home ("All") leads with these four projects, in this order. The
-  // THINK company-profile deck is deliberately not one of them: it
-  // still leads the Presentation section, because section views keep
-  // the markup order below, where its card comes first.
-  var HOME_LEAD = ['guideline', 'karka', 'healthcare', 'canon'];
+  // THINK company-profile deck and the Enhance brand guideline are
+  // deliberately not among them: they still lead their own sections
+  // (Presentation and Branding), because section views keep the
+  // markup order below, where their cards come first.
+  var HOME_LEAD = ['karka', 'healthcare', 'canon', 'solvia'];
   function applyWorkVisibility() {
     var seen = 0;
     var total = 0;
