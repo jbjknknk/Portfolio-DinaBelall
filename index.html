@@ -105,12 +105,27 @@
   /* ---------- Hero ---------- */
   .hero{
     position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:center;
-    color:#f4efe8;overflow:hidden;background:#02100c;
+    color:#f4efe8;overflow:hidden;
+    /* The hero's own base colour fades out across the bottom ~38%
+       of the hero (the matching masks on .hero-bg and .hero-shade
+       below fade with the exact same profile), so at the hero's
+       bottom edge nothing of the hero is painted at all and the
+       page gradient behind the Highlights fan shows through
+       untouched — the hero's dark tone melts straight into the
+       fan's brighter dark-green tone with no hard line or step
+       where the two sections meet. */
+    background:linear-gradient(180deg,#02100c 0%,#02100c 62%,rgba(2,16,12,0) 100%);
   }
   /* Hero background at a 40% blur: a moderate blur (7px) softens the
      photo well past a light haze without dissolving it; the image is
      scaled up slightly so the blur's transparent edges never show. */
-  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:blur(7px) brightness(1.22) saturate(1.08);transform:scale(1.06)}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;filter:blur(7px) brightness(1.22) saturate(1.08);transform:scale(1.06);
+    /* Bottom melt into the page gradient (see .hero above): the
+       photo fades out over the hero's bottom ~38%, in step with
+       the shade and the hero's base colour, so no edge of the
+       photo survives to draw a line above the Highlights. */
+    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
   /* The shade is lightest in the centre of the page, so the hero
      photo shows through behind the words like a soft light glowing
      from the middle; it deepens again toward the top, edges and
@@ -125,7 +140,16 @@
      page reads dark green on open, matching the page gradient. */
   .hero-shade{position:absolute;inset:0;background:
     radial-gradient(ellipse 88% 58% at 50% 44%,rgba(2,16,12,.34) 0%,rgba(2,16,12,.48) 52%,rgba(2,16,12,.78) 100%),
-    linear-gradient(180deg,rgba(2,16,12,.86) 0%,rgba(2,16,12,.42) 30%,rgba(2,16,12,.28) 50%,rgba(2,16,12,.62) 74%,#09231b 100%)}
+    linear-gradient(180deg,rgba(2,16,12,.86) 0%,rgba(2,16,12,.42) 30%,rgba(2,16,12,.28) 50%,rgba(2,16,12,.62) 74%,#09231b 100%);
+    /* Bottom melt into the page gradient (see .hero above): the
+       shade's solid #09231b end stop no longer reaches the hero's
+       bottom edge as a hard band — the mask fades the whole shade
+       out over the bottom ~38%, in step with the photo and the
+       hero's base colour, so the last painted hero tone blends
+       continuously into the brighter page gradient behind the
+       Highlights fan instead of stepping down to it. */
+    -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
   .hero-inner{position:relative;z-index:2;text-align:center;padding:126px 22px 88px;max-width:860px;margin:0 auto;width:100%}
   /* Scroll-linked hero fade — the reveal script drives --hp (0–1)
      from scroll progress through the hero itself: progress =
