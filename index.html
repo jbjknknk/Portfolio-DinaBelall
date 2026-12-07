@@ -1121,7 +1121,11 @@
      its campaign posters are portrait artwork too, so they are
      likewise shown complete at natural aspect, never cropped.
      Canon's gallery gets the same treatment under .is-canon: its
-     four key visuals are portrait (4:5) artwork as well. */
+     four key visuals are portrait (4:5) artwork as well.
+     THINK's gallery gets the same treatment under .is-think: its
+     cover is a landscape collage and its six carousel posts are
+     square, so they are likewise shown complete at natural
+     aspect, never cropped. */
   #projectView.is-solvia .pv-stage,
   #projectView.is-luppo .pv-stage,
   #projectView.is-canon .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
@@ -1158,6 +1162,18 @@
   #projectView.is-luppo .gallery-thumbs a img,
   #projectView.is-canon .gallery-thumbs button img,
   #projectView.is-canon .gallery-thumbs a img{object-fit:contain}
+  #projectView.is-think .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-think .pv-stage.playing{width:100%}
+  #projectView.is-think .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-think .pv-grid{align-items:start}
+  #projectView.is-think .pv-grid button img,
+  #projectView.is-think .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-think .pv-grid button:hover img,
+  #projectView.is-think .pv-grid a:hover img{transform:none}
+  #projectView.is-think .gallery-thumbs button,
+  #projectView.is-think .gallery-thumbs a{width:54px;height:68px}
+  #projectView.is-think .gallery-thumbs button img,
+  #projectView.is-think .gallery-thumbs a img{object-fit:contain}
 
   /* Services — numbered accordion list: an editorial stack of six
      rows separated by hairline dividers. Each row's header (a real
@@ -1868,6 +1884,24 @@
           <p>Summer Campaign | Creative Concept &amp; Art Direction. SOLVIA is a summer-inspired sunscreen campaign that transforms everyday sun protection into a desirable lifestyle experience. The creative concept revolves around the freedom to embrace sunny moments, combining the energy of summer with the sophistication of a luxury coastal escape. The visual direction features a vibrant palette of sun-kissed orange, ocean blue, and warm neutrals.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for SOLVIA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+      </article>
+
+      <article class="work-card reveal" data-cat="social" data-project="think">
+        <div class="work-media">
+          <img width="772" height="505" decoding="async" src="assets/d53497f57af4.webp" alt="THINK — Business Consultancy carousel series, all six posts in a grid" loading="lazy" />
+          <span class="badge">+6 media</span>
+          <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="work-head">
+          <p class="work-cat">Social Media</p>
+          <h3>THINK — Business Consultancy Carousel</h3>
+          <button class="like-btn" type="button" data-like="think" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+        </div>
+        <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
+          <div class="work-tags"><span>Social Media</span><span>Carousel</span><span>Corporate Content</span></div>
+          <p>A six-post social media carousel series for THINK Business Consultancy, turning consulting insights — strategy, marketing, people, supply chain, and efficiency — into clean, scannable visuals. A consistent navy-and-orange system with bold typography and photo-led layouts keeps every post instantly recognizable as part of one series.</p>
+        </div></div></div>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for THINK — Business Consultancy Carousel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
 
       <article class="work-card reveal featured" data-cat="social" data-project="luppo">
@@ -2683,6 +2717,7 @@
     healthcare:   ['assets/c209d8ef2d42.jpeg', 'assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
     canon:        ['assets/f02d4eea16c5.jpeg', 'assets/07ef68c081bf.webp', 'assets/4d576f1e5203.jpeg', 'assets/c5c93615f875.jpeg', 'assets/6886d3490798.jpeg'],
     solvia:       ['assets/0f486c07e344.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
+    think:        ['assets/d53497f57af4.webp', 'assets/5428265ff072.webp', 'assets/a3be62c216bf.webp', 'assets/2bf3e814a0c7.webp', 'assets/c634e2d80fa6.webp', 'assets/85cd20fd910b.webp', 'assets/b2f4e7f7040f.webp'],
     luppo:        ['assets/b185e25feb58.jpeg', 'assets/d98e8d037368.webp', 'assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
     nabd:         ['assets/8142bec783ca.webp', 'assets/fb5280f937f4.webp', 'assets/f438a4cd8e59.webp', 'assets/61e5d711da11.webp', 'assets/16f4ac09a64a.webp', 'assets/1dfa59030708.webp', 'assets/1a3a2e51534f.webp', 'assets/6518cca3d536.webp', 'assets/e209619e8d29.webp', 'assets/c37f603e3f66.webp', 'assets/37a8ed842344.webp', 'assets/78a6e466042e.webp', 'assets/4347e05648fe.webp'],
     guideline:    ['assets/6305e01ba53b.webp', 'assets/fdeb9d692e61.webp', 'assets/ee4c4bdf53d0.webp', 'assets/b38c1d8154bd.webp', 'assets/4c0c5c5af24d.webp', 'assets/7ab761993f88.webp', 'assets/a73da99c926c.webp', 'assets/8ee150fbf33a.webp', 'assets/d00bde42c5f0.webp', 'assets/29d6799e7f54.webp', 'assets/c1f131e04d63.webp', 'assets/857b385e16aa.webp', 'assets/f5d73bf1e32f.webp', 'assets/7b3b94dde51f.webp', 'assets/893a85326348.webp', 'assets/f42fbb0e3d7e.webp', 'assets/95cf40c9ec3b.webp', 'assets/44e1cbf2bad0.webp', 'assets/010b6dfb2cdf.webp', 'assets/3d6549a00b75.webp', 'assets/3e66a76974cc.webp', 'assets/54f6965af768.webp', 'assets/0264b8c3a5a7.webp', 'assets/1a4978fc2b7c.webp', 'assets/515542b4da86.webp', 'assets/95529d870cf0.webp', 'assets/523e08a82e47.webp', 'assets/883f697d0c05.webp', 'assets/c1f6de96a908.webp', 'assets/79cb5dfc2dd8.webp', 'assets/18327504b7d1.webp', 'assets/2538b9c28fd8.webp'],
@@ -3348,6 +3383,7 @@
       pvView.classList.toggle('is-solvia', pvSlug === 'solvia');
       pvView.classList.toggle('is-luppo', pvSlug === 'luppo');
       pvView.classList.toggle('is-canon', pvSlug === 'canon');
+      pvView.classList.toggle('is-think', pvSlug === 'think');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -3497,7 +3533,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -4036,6 +4072,7 @@
     healthcare: { title:'هوية الرعاية الصحية والتواصل الرقمي', tags:['هوية بصرية','تواصل رقمي','رعاية صحية'], paras:['ركّز المشروع على تطوير الحضور البصري والرقمي للمستشفى من خلال استراتيجية هوية متكاملة تجمع بين هوية بصرية متّسقة ومحتوى تعليمي وترويجي وإنساني. استُخدمت ألوان دافئة وعناصر بصرية متماسكة للتعبير عن القيم الجوهرية للعلامة: الرعاية والثقة والاحترافية، مع إبراز المرافق الطبية المتقدمة والخبرات الطبية وتجارب المرضى الحقيقية.'] },
     canon: { title:'كانون — كاميرات مراقبة ذكية', tags:['سوشيال ميديا','حملة إعلانية','تصميمات إعلانية'], paras:['حملة إعلانية على السوشيال ميديا لكاميرات مراقبة Canon، مبنية على وعد واحد: رؤية بلا حدود وحماية دائمة. أربع تصميمات رئيسية تجمع مشاهد ليلية سينمائية مع عناوين عربية جريئة — متابعة المنزل من الهاتف، حماية مع كل اتجاه، تغطية مستمرة للمنازل والأعمال، وكاميرات تتحرك مع كل تفصيلة. لوحة ليلية زرقاء موحدة مع رسومات درع مضيئة تربط السلسلة كلها في كل التصميمات.'] },
     solvia: { title:'سولفيا', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['حملة صيفية | المفهوم الإبداعي والإخراج الفني. سولفيا هي حملة واقٍ شمسي مستوحاة من الصيف، تحوّل الحماية اليومية من الشمس إلى تجربة نمط حياة مرغوبة. يدور المفهوم الإبداعي حول حرية الاستمتاع باللحظات المشمسة، جامعًا بين طاقة الصيف ورقيّ الإجازات الساحلية الفاخرة. يتميّز التوجّه البصري بلوحة ألوان نابضة من البرتقالي المشمس والأزرق المحيطي والدرجات المحايدة الدافئة.'] },
+    think: { title:'THINK — كاروسيل استشارات أعمال', tags:['سوشيال ميديا','كاروسيل','محتوى شركات'], paras:['سلسلة كاروسيل سوشيال ميديا من ستة تصميمات لشركة THINK للاستشارات، تحوّل أفكارًا في الاستراتيجية والتسويق والأفراد وسلاسل الإمداد والكفاءة إلى تصميمات واضحة وسريعة القراءة. نظام بصري موحّد بالكحلي والبرتقالي مع خطوط جريئة وتكوينات تعتمد على الصور يجعل كل تصميم معروفًا كجزء من سلسلة واحدة.'] },
     luppo: { title:'لوبو دريم', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['مفهوم حملة من ثلاثة إعلانات لشوكولاتة «دريم بار» من لوبو، مبني على فكرة «الحلم هو أن تأكل». يحوّل كل إعلان هذا الوعد إلى مشهد: القضمة الأولى، وموجة من الشوكولاتة، وسلّم تحت سكبة كراميل، وتربطها جميعًا منظومة بصرية واحدة بالبنفسجي والذهبي.', '<b>الدور:</b> المفهوم · الإخراج الفني · التصميم'] },
     nabd: { title:'عيادة نبض', tags:['هوية بصرية','رعاية صحية','هوية بصرية'], paras:['صمّمت هوية بصرية لـ«نبض» تعكس روح رعاية صحية عصرية بأسلوب نظيف يبني الثقة ويترك انطباعًا قويًا. الهوية متّسقة عبر جميع نقاط التواصل، من المطبوعات إلى التطبيق، لتقدّم تجربة موحّدة تعكس الجودة والاحترافية.'] },
     guideline: { title:'دليل الهوية — إنهانس', tags:['أدلة الهوية','هوية بصرية','مطبوعات'], paras:['تتميّز علامة «إنهانس» بالبساطة والاحترافية، باستخدام لوحة ألوان من الأزرق الداكن والأخضر الزاهي لإبراز الثقة والنمو. يتميّز الشعار بتصميم عصري يعكس التميّز، مع خطوط واضحة وسهلة القراءة، مما يقوّي الهوية البصرية عبر جميع المواد الترويجية والتطبيقات. صُمّمت العلامة لتأكيد قيم الابتكار والتطوّر المستمر.'] },
