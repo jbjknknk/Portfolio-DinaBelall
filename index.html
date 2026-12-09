@@ -813,10 +813,93 @@
   .fan-card:nth-child(4) .fan-card-in{animation-delay:-1.8s}
   .fan-card:nth-child(5) .fan-card-in{animation-delay:-2.4s}
   .fan-card:nth-child(6) .fan-card-in{animation-delay:-3s}
+  /* Home idle motion — the home page's existing elements
+     breathing quietly on their own: the hero headline and
+     subtitle float a few px, the hero CTA buttons swell a
+     touch, a mint accent bar breathes under each home section
+     heading, the project cards drift on an inner wrapper, and
+     the About statistics swell gently. Transform/scale/opacity
+     only, all slow and small, always on (never hover-gated),
+     and every loop is switched off in the reduced-motion block
+     below. Nothing here touches an element another system owns:
+     the reveal transform stays on the cards themselves, the
+     fan spread stays on the fan cards, and the hero entrance
+     keeps the headline and subtitle until it has finished. */
+  /* Hero headline + subtitle — a ±3px breathing float on a
+     three-stop loop that starts and ends at rest (translateY
+     0), gated on .text-done, the script's safety state that
+     ends the entrance and rests the copy at full opacity — so
+     the loop takes over seamlessly only once the entrance is
+     done, and no-JS (no .text-done) simply keeps the copy
+     still. The subtitle's 1s positive delay phases it off the
+     headline while still starting from rest, so the two never
+     move in lockstep. */
+  html.js-reveal .hero-inner.text-done .hero-headline{animation:heroBreathe 6s ease-in-out infinite}
+  html.js-reveal .hero-inner.text-done .hero-sub{animation:heroBreathe 6s ease-in-out 1s infinite}
+  @keyframes heroBreathe{
+    0%,100%{transform:translateY(0)}
+    30%{transform:translateY(-3px)}
+    70%{transform:translateY(3px)}
+  }
+  /* Hero CTA buttons — a 1→1.02 scale breathing on the
+     independent scale property, so it composes with (never
+     replaces) the buttons' own :active press transform and
+     hover styles, and never shifts layout; the second button
+     runs half a cycle out of phase. */
+  .hero-actions .btn{animation:btnBreathe 4s ease-in-out infinite alternate}
+  @keyframes btnBreathe{from{scale:1}to{scale:1.02}}
+  .hero-actions .btn:nth-child(2){animation-delay:-2s}
+  /* Section-heading accent bars — a small mint bar under each
+     home heading (the fan's Highlights kicker, Selected work,
+     What I do, and the About name), breathing between scaleX
+     .85 / opacity .7 and full; the heading text itself never
+     moves. Each bar is a ::after block, so it follows the text
+     direction on its own; only its growth origin needs the RTL
+     mirror below. Delays stagger the four bars. */
+  .fan-head::after,#work .title::after,#services .title::after,#about .about-name::after{
+    content:"";display:block;width:54px;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,var(--teal),var(--teal-bright));
+    transform-origin:left center;
+    animation:barBreathe 5s ease-in-out infinite alternate;
+  }
+  @keyframes barBreathe{from{transform:scaleX(.85);opacity:.7}to{transform:scaleX(1);opacity:1}}
+  .fan-head::after{margin:14px auto 0;transform-origin:center}
+  #work .title::after{margin-top:12px;animation-delay:-1.2s}
+  #services .title::after{margin-top:12px;animation-delay:-2.4s}
+  #about .about-name::after{margin-top:12px;animation-delay:-3.6s}
+  html[dir="rtl"] #work .title::after,html[dir="rtl"] #services .title::after,
+  html[dir="rtl"] #about .about-name::after{transform-origin:right center}
+  /* Project cards — a ±4px idle float on the inner wrapper
+     (.work-card-in wraps every card's contents), so the card
+     element itself, which carries the scroll-reveal transform
+     and opacity, is never animated, and hover lift, expand,
+     Like and Preview behave exactly as before. The wrapper
+     mirrors the card's old flex column so the contents lay out
+     identically; the chevron toggle's absolute offsets resolve
+     against the same box (the card has no padding), so it sits
+     exactly where it did. Delays stagger the cards so they
+     never drift in sync. */
+  .work-card-in{display:flex;flex-direction:column;animation:cardFloat 7s ease-in-out infinite alternate}
+  @keyframes cardFloat{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+  .work-card:nth-child(6n+2) .work-card-in{animation-delay:-1.2s}
+  .work-card:nth-child(6n+3) .work-card-in{animation-delay:-2.4s}
+  .work-card:nth-child(6n+4) .work-card-in{animation-delay:-3.6s}
+  .work-card:nth-child(6n+5) .work-card-in{animation-delay:-4.8s}
+  .work-card:nth-child(6n) .work-card-in{animation-delay:-6s}
+  /* About statistics — a gentle 1→1.03 scale breathing growing
+     from each stat's left edge, so its mint rule stays planted;
+     the second stat runs half a cycle out of phase. */
+  .about-stats .stat{transform-origin:left center;animation:statBreathe 5s ease-in-out infinite alternate}
+  @keyframes statBreathe{from{transform:scale(1)}to{transform:scale(1.03)}}
+  .about-stats .stat:nth-child(2){animation-delay:-2.5s}
   @media (prefers-reduced-motion: reduce){
     .scroll-cue-icon,.work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc,.svc-ind,
-    .fan-card-in{animation:none}
+    .fan-card-in,.work-card-in,.hero-actions .btn,.about-stats .stat,
+    html.js-reveal .hero-inner.text-done .hero-headline,
+    html.js-reveal .hero-inner.text-done .hero-sub,
+    .fan-head::after,#work .title::after,#services .title::after,
+    #about .about-name::after{animation:none}
     .work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc{transition:none}
     .soc:hover{box-shadow:none}
@@ -1990,6 +2073,7 @@
     <div class="work-grid" id="workGrid">
 
       <article class="work-card reveal featured" data-cat="branding" data-project="karka">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="auto" poster="assets/90eb1f159f0e.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-5c1bc6fc4447.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +12 media</span>
@@ -2005,9 +2089,11 @@
           <p>Karka is an Egyptian fried chicken brand inspired by the vibrant spirit of Egyptian street culture and traditional local aesthetics. The project focuses on creating a distinctive visual identity that blends cultural heritage with a fresh, modern, and playful approach. The creative direction combines bold colors, traditional Egyptian patterns, and unique graphic elements to build a strong and recognizable brand personality.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Karka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="think-company-profile">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="auto" poster="assets/d7cebbd9c4ea.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-516ae57e149b.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +26 media</span>
@@ -2023,9 +2109,11 @@
           <p>A 26-slide company profile presentation for THINK Business Consultancy (2026–2027), presenting the firm's story, values, services, sectors, and flagship projects with Saudi government and private-sector clients. A clean navy-and-orange system with bold typography and full-bleed Riyadh photography keeps every slide confident, structured, and easy to scan.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for THINK — Company Profile 2026–2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal featured" data-cat="presentation" data-project="healthcare">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="auto" poster="assets/c209d8ef2d42.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-7fd2120ce784.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +19 media</span>
@@ -2041,9 +2129,11 @@
           <p>The project focused on developing the hospital's visual and digital presence through an integrated branding strategy that combines a consistent visual identity with educational, promotional, and human-centered content. Warm colors and cohesive visual elements were utilized to communicate the brand's core values of care, trust, and professionalism, while highlighting advanced medical facilities, medical expertise, and authentic patient experiences.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Healthcare Branding & Digital Communication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal featured" data-cat="social" data-project="samsonite">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-d3f4a0853514.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
@@ -2059,9 +2149,11 @@
           <p>A social media advertising campaign for the Samsonite Proxis Spinner 75, built around one promise: strength you can see. Six key visuals put the suitcase through impossible tests — rock shattering around it under the headline "Tougher Than Tough.", then, under "Built to Bear the Weight.", a concrete bridge resting on its shell, cracked steel gears, a steel mould pressed into its shape, fragile glassware standing untouched beside flying rock, and a block of ice cracking around it. A dark cinematic palette with dramatic spotlights keeps the product heroic and the series instantly recognizable across every placement.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Samsonite — Built to Bear the Weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal featured" data-cat="social" data-project="canon">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="1186" autoplay muted loop playsinline preload="auto" poster="assets/f02d4eea16c5.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-a130b84f975f.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +4 media</span>
@@ -2077,9 +2169,11 @@
           <p>A social media advertising campaign for Canon security cameras, built around one promise: limitless vision and constant protection. Four key visuals pair cinematic night scenes with bold Arabic headlines — monitoring your home from your phone, protection in every direction, continuous coverage for homes and businesses, and cameras that move with every detail. A consistent deep-blue night palette with glowing shield graphics ties the whole series together across every placement.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Canon — Smart Security Cameras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal featured" data-cat="social" data-project="solvia">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/0f486c07e344.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-c7e4de1c6eb0.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +5 media</span>
@@ -2095,9 +2189,11 @@
           <p>Summer Campaign | Creative Concept &amp; Art Direction. SOLVIA is a summer-inspired sunscreen campaign that transforms everyday sun protection into a desirable lifestyle experience. The creative concept revolves around the freedom to embrace sunny moments, combining the energy of summer with the sophistication of a luxury coastal escape. The visual direction features a vibrant palette of sun-kissed orange, ocean blue, and warm neutrals.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for SOLVIA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="social" data-project="think">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="772" height="505" decoding="async" src="assets/d53497f57af4.webp" alt="THINK — Business Consultancy carousel series, all six posts in a grid" loading="lazy" />
           <span class="badge">+6 media</span>
@@ -2113,9 +2209,11 @@
           <p>A six-post social media carousel series for THINK Business Consultancy, turning consulting insights — strategy, marketing, people, supply chain, and efficiency — into clean, scannable visuals. A consistent navy-and-orange system with bold typography and photo-led layouts keeps every post instantly recognizable as part of one series.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for THINK — Business Consultancy Carousel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal featured" data-cat="social" data-project="luppo">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="1050" autoplay muted loop playsinline preload="auto" poster="assets/b185e25feb58.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-47aca5b07a2d.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
@@ -2132,9 +2230,11 @@
           <p class="work-role"><b>Role:</b> Concept · Art direction · Design</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Luppo Dream"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="branding" data-project="nabd">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="Nabd Clinic visual identity — modern healthcare branding" loading="lazy" />
           <span class="badge">+12 media</span>
@@ -2150,9 +2250,11 @@
           <p>I designed a visual identity for "Nabd" that reflects a modern healthcare spirit with a clean style that builds trust and leaves a strong impression. The identity is consistent across all touchpoints, from print to app, delivering a unified experience that reflects quality and professionalism.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Nabd Clinic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="branding" data-project="guideline">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="auto" poster="assets/5b026bf0ad98.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-0fd7e27e6db7.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +32 media</span>
@@ -2168,9 +2270,11 @@
           <p>The “Enhance” brand is characterized by simplicity and professionalism, using a color palette of dark blue and bright green to highlight trust and growth. The logo features a modern design reflecting excellence, with clear and readable fonts, strengthening the visual identity across all promotional materials and applications. The brand is designed to emphasize values of innovation and continuous development.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Brand Guideline — Enhance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="kafaah">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1200" height="675" decoding="async" src="assets/9ef83eb23555.webp" alt="Kafaah Business Consulting company profile presentation" loading="lazy" />
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
@@ -2185,9 +2289,11 @@
           <p>Kafaah Business Consulting provides specialized services in financial compliance and the design and implementation of accounting systems for companies. It focuses on improving financial efficiency and ensuring alignment with standards and regulations to support performance and sustainability.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Company Profile — Kafaah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="infographic" data-project="infographic2">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="507" height="913" decoding="async" src="assets/598c82d20a20.webp" alt="Infographic 2 — Saudi heritage infographic poster with Arabic typography" loading="lazy" />
           <span class="badge">+3 media</span>
@@ -2203,9 +2309,11 @@
           <p>The infographic designs reflect Saudi visual identity through modern Arabic typography, green and gold tones, cinematic imagery, and bold data visualization, combining national heritage with innovation and the ambitions of Saudi Vision 2030.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Infographic 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="kaizen">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1200" height="685" decoding="async" src="assets/a387e43d376c.webp" alt="Kaizen — KAIZEN Coffee brand, barista preparing specialty coffee" loading="lazy" />
           <span class="badge">▶ Video · +1 media</span>
@@ -2221,9 +2329,11 @@
           <p>KAIZEN Coffee is a specialty coffee brand focused on quality and continuous improvement at every stage — from origin to cup. It delivers a refined, warm coffee experience with no compromises, backed by expert craftsmanship and carefully selected beans.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Kaizen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="bouklet">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="493" height="701" decoding="async" src="assets/b420c96e74de.webp" alt="Bouklet — digital security awareness presentation with Arabic headline" loading="lazy" />
           <span class="badge">▶ Video · +4 media</span>
@@ -2239,9 +2349,11 @@
           <p>I designed this presentation to deliver a simple and engaging awareness message about digital security. I used warm colors and a calm composition with a natural human element to show that security is important in our everyday life, even in ordinary moments.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Bouklet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="social" data-project="skincare">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="645" height="537" decoding="async" src="assets/ba51b3eef10a.webp" alt="Skincare — six-piece skincare routine campaign in warm peach tones" loading="lazy" />
           <span class="badge">+8 media</span>
@@ -2257,9 +2369,11 @@
           <p>I designed these six visuals to present a complete skincare routine, from cleansing and hydration to deep nourishment, using a soft and cohesive visual style that reflects a sense of luxury and comfort. Warm tones, gentle lighting, and flowing elements around the products were used to highlight each product’s benefits while creating a visually engaging and harmonious experience.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Skincare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="logo" data-project="hibrayer">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="Hibrayer 2026 — hybrid Arabic typography compositions" loading="lazy" />
           <span class="badge">▶ Video · +18 media</span>
@@ -2275,9 +2389,11 @@
           <p>The project explores Hybrid Arabic Typography, blending the authenticity of Arabic letterforms with a contemporary visual language. Each word is treated as a unique visual composition, designed to reflect its meaning through form, structure, and rhythm. The result creates a dynamic balance between tradition and modern expression.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Hibrayer 2026"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="logo" data-project="hibrayer2025">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="626" height="899" decoding="async" src="assets/dd99becac35a.webp" alt="Hibrayer 2025 — Arabic calligraphy compositions on black" loading="lazy" />
           <span class="badge">▶ Video · +14 media</span>
@@ -2293,9 +2409,11 @@
           <p>This project was created during February as part of my ongoing design practice. The goal was to explore visual storytelling, clean layouts, and strong visual hierarchy. I focused on balancing typography, colors, and composition to create a clear and engaging design.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Hibrayer 2025"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="branding" data-project="kaas">
+        <div class="work-card-in">
         <div class="work-media">
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="auto" poster="assets/835a3ba16fe2.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-a04cac0fdb4e.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +10 media</span>
@@ -2311,9 +2429,11 @@
           <p>A complete brand identity for KAAS, a specialty coffee shop built around the Arabic word for "cup". The flowing Arabic calligraphy logo pairs with a warm palette of terracotta, teal, and gold, and a repeating diamond pattern inspired by traditional Arabic ornament. The identity extends across signage, packaging, cups, uniforms, and the café interior for a warm, welcoming coffee experience.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for KAAS — Coffee Shop Brand Identity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="branding" data-project="khubza">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1200" height="662" decoding="async" src="assets/b0ea55682972.webp" alt="KHUBZA — bakery brand identity, hands holding a rustic loaf with Arabic logo" loading="lazy" />
           <span class="badge">+4 media</span>
@@ -2329,9 +2449,11 @@
           <p>In this project, I created the full brand identity, including the logo design. I also developed the brand’s color palette to reflect its values and personality.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for KHUBZA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="infographic" data-project="infographic">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1082" height="1922" decoding="async" src="assets/8fa97680357d.webp" alt="Infographic design presenting data in a clear visual format" loading="lazy" />
           <span class="badge">+4 media</span>
@@ -2347,9 +2469,11 @@
           <p>I designed an infographic that presents the required data in a clear and readable visual format — turning complex information into a visual story that is easy to follow at a glance.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Infographic Design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="branding" data-project="wabar" data-video="https://vimeo.com/1179030669?share=copy&fl=sv&fe=ci">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="1200" height="821" decoding="async" src="assets/c45bef8ab150.webp" alt="Wabar — home accessories brand, app and website screens in soft sage tones" loading="lazy" />
           <span class="badge">▶ Video · +3 media</span>
@@ -2365,9 +2489,11 @@
           <p>Wabar is a modern home accessories brand focused on minimal, elegant design. It combines soft neutral tones and clean visuals to create a calm, premium lifestyle experience.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Wabar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="contractors">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="960" height="540" decoding="async" src="assets/92298bf565dd.webp" alt="The Saudi Contractors Authority — presentation slide with Riyadh skyline" loading="lazy" />
           <span class="badge">+19 media</span>
@@ -2383,9 +2509,11 @@
           <p>The presentation from the Saudi Contractors Authority outlines how to implement execution contracts in the private sector, focusing on the required procedures and regulations.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for The Saudi Contractors Authority"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="denata">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="960" height="540" decoding="async" src="assets/26b4828086f0.webp" alt="De Nata — dessert brand identity, pastel de nata tarts with Portuguese tiles" loading="lazy" />
           <span class="badge">▶ Video · +13 media</span>
@@ -2401,9 +2529,11 @@
           <p>A visual identity design for De Nata that highlights the artisanal nature of the desserts with a modern, elegant touch. It combines close-up photography, refined colors, and Portuguese-inspired patterns to create a sense of authenticity and premium quality.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for De Nata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
       <article class="work-card reveal" data-cat="presentation" data-project="cybrani">
+        <div class="work-card-in">
         <div class="work-media">
           <img width="960" height="540" decoding="async" src="assets/1d44192145b5.webp" alt="Cybrani — Cyberani by Aramco Digital, profile and service portfolio cover" loading="lazy" />
           <span class="badge">+17 media</span>
@@ -2419,6 +2549,7 @@
           <p>The presentation covers the “Profile &amp; Service Portfolio” of “Cyberani” by Aramco Digital, highlighting the company’s offerings in digital technology and specialized services in the tech industry.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Cybrani"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
       </article>
 
     </div>
