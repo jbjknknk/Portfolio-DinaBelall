@@ -1261,6 +1261,23 @@
   #projectView.is-canon .gallery-thumbs a img,
   #projectView.is-kaas .gallery-thumbs button img,
   #projectView.is-kaas .gallery-thumbs a img{object-fit:contain}
+  /* Samsonite full display — the same no-crop treatment as
+     Canon: its five key visuals are portrait artwork, shown
+     complete at natural aspect in the stage, the grid and the
+     thumbnail strip; the lead film keeps the full-width player
+     stage while playing. */
+  #projectView.is-samsonite .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-samsonite .pv-stage.playing{width:100%}
+  #projectView.is-samsonite .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-samsonite .pv-grid{align-items:start}
+  #projectView.is-samsonite .pv-grid button img,
+  #projectView.is-samsonite .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-samsonite .pv-grid button:hover img,
+  #projectView.is-samsonite .pv-grid a:hover img{transform:none}
+  #projectView.is-samsonite .gallery-thumbs button,
+  #projectView.is-samsonite .gallery-thumbs a{width:54px;height:68px}
+  #projectView.is-samsonite .gallery-thumbs button img,
+  #projectView.is-samsonite .gallery-thumbs a img{object-fit:contain}
   #projectView.is-think .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
   #projectView.is-think .pv-stage.playing{width:100%}
   #projectView.is-think .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
@@ -2017,6 +2034,24 @@
           <p>The project focused on developing the hospital's visual and digital presence through an integrated branding strategy that combines a consistent visual identity with educational, promotional, and human-centered content. Warm colors and cohesive visual elements were utilized to communicate the brand's core values of care, trust, and professionalism, while highlighting advanced medical facilities, medical expertise, and authentic patient experiences.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Healthcare Branding & Digital Communication"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+      </article>
+
+      <article class="work-card reveal featured" data-cat="social" data-project="samsonite">
+        <div class="work-media">
+          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-1b9aedcffaa6.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +5 media</span>
+          <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="work-head">
+          <p class="work-cat">Social Media</p>
+          <h3>Samsonite — Built to Bear the Weight</h3>
+          <button class="like-btn" type="button" data-like="samsonite" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+        </div>
+        <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
+          <div class="work-tags"><span>Social Media</span><span>Advertising Campaign</span><span>Key Visuals</span></div>
+          <p>A social media advertising campaign for the Samsonite Proxis Spinner 75, built around one promise: strength you can see. Five key visuals put the suitcase through impossible tests — shattered rock, cracked steel gears, a concrete bridge resting on its shell — each one proving the same claim, "Built to Bear the Weight." A dark cinematic palette with dramatic spotlights keeps the product heroic and the series instantly recognizable across every placement.</p>
+        </div></div></div>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Samsonite — Built to Bear the Weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
 
       <article class="work-card reveal featured" data-cat="social" data-project="canon">
@@ -2904,6 +2939,7 @@
   var GALLERIES = {
     karka:        ['assets/90eb1f159f0e.jpeg', 'assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
     healthcare:   ['assets/c209d8ef2d42.jpeg', 'assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
+    samsonite:    ['assets/fb8ad64a034c.jpeg', 'assets/04e40c45d2f8.webp', 'assets/2345b14c11ec.jpeg', 'assets/ef9a903080ff.jpeg', 'assets/043a6b89e071.jpeg', 'assets/3651f9e77283.jpeg'],
     canon:        ['assets/f02d4eea16c5.jpeg', 'assets/07ef68c081bf.webp', 'assets/4d576f1e5203.jpeg', 'assets/c5c93615f875.jpeg', 'assets/6886d3490798.jpeg'],
     solvia:       ['assets/0f486c07e344.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     think:        ['assets/d53497f57af4.webp', 'assets/5428265ff072.webp', 'assets/a3be62c216bf.webp', 'assets/2bf3e814a0c7.webp', 'assets/c634e2d80fa6.webp', 'assets/85cd20fd910b.webp', 'assets/b2f4e7f7040f.webp'],
@@ -2965,6 +3001,12 @@
     // index. On the project page it also plays by itself, muted
     // and looping (GALLERY_AUTOPLAY).
     luppo: ['assets/videos/v-47aca5b07a2d.mp4'],
+    // The Samsonite film: the same treatment — a single
+    // self-hosted clip as the samsonite gallery's first item, its
+    // poster frame (samsonite-home-poster.jpg) being the gallery
+    // still at that index. On the project page it also plays by
+    // itself, muted and looping (GALLERY_AUTOPLAY).
+    samsonite: ['assets/videos/v-c2bd581887fe.mp4'],
     // The Canon film: the same treatment — a single self-hosted
     // clip as the canon gallery's first item, its poster frame
     // (canon-home-poster.jpg) being the gallery still at that
@@ -3022,7 +3064,7 @@
   // gallery the same way.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, 'think-company-profile': true, kaas: true, guideline: true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, samsonite: true, 'think-company-profile': true, kaas: true, guideline: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -3596,6 +3638,7 @@
       pvView.classList.toggle('is-solvia', pvSlug === 'solvia');
       pvView.classList.toggle('is-luppo', pvSlug === 'luppo');
       pvView.classList.toggle('is-canon', pvSlug === 'canon');
+      pvView.classList.toggle('is-samsonite', pvSlug === 'samsonite');
       pvView.classList.toggle('is-think', pvSlug === 'think');
       pvView.classList.toggle('is-think-profile', pvSlug === 'think-company-profile');
       pvView.classList.toggle('is-kaas', pvSlug === 'kaas');
@@ -3749,7 +3792,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -4286,6 +4329,7 @@
   var PROJECTS_AR = {
     karka: { title:'كركة', tags:['هوية بصرية','تغليف','تراث مصري'], paras:['كركة هي علامة دجاج مقلي مصرية مستوحاة من روح ثقافة الشارع المصري النابضة بالحياة والجماليات المحلية التقليدية. يركّز المشروع على بناء هوية بصرية مميزة تمزج التراث الثقافي بأسلوب عصري ومرح ومتجدد. يجمع التوجّه الإبداعي بين الألوان الجريئة والزخارف المصرية التقليدية وعناصر جرافيكية فريدة لبناء شخصية قوية وسهلة التعرّف عليها للعلامة.'] },
     healthcare: { title:'هوية الرعاية الصحية والتواصل الرقمي', tags:['هوية بصرية','تواصل رقمي','رعاية صحية'], paras:['ركّز المشروع على تطوير الحضور البصري والرقمي للمستشفى من خلال استراتيجية هوية متكاملة تجمع بين هوية بصرية متّسقة ومحتوى تعليمي وترويجي وإنساني. استُخدمت ألوان دافئة وعناصر بصرية متماسكة للتعبير عن القيم الجوهرية للعلامة: الرعاية والثقة والاحترافية، مع إبراز المرافق الطبية المتقدمة والخبرات الطبية وتجارب المرضى الحقيقية.'] },
+    samsonite: { title:'سامسونايت — صُممت لتحمّل الوزن', tags:['سوشيال ميديا','حملة إعلانية','عناصر بصرية رئيسية'], paras:['حملة إعلانية على السوشيال ميديا لحقيبة سامسونايت Proxis Spinner 75، مبنية على وعد واحد: قوة تراها بعينك. خمسة عناصر بصرية رئيسية تضع الحقيبة أمام اختبارات مستحيلة — صخور محطمة، وتروس فولاذية متشققة، وكوبري خرساني يستند على هيكلها — وكل عنصر يثبت نفس الرسالة: «صُممت لتحمّل الوزن». لوحة ألوان سينمائية داكنة بإضاءات درامية تجعل المنتج بطل المشهد والسلسلة سهلة التمييز في كل ظهور.'] },
     canon: { title:'كانون — كاميرات مراقبة ذكية', tags:['سوشيال ميديا','حملة إعلانية','تصميمات إعلانية'], paras:['حملة إعلانية على السوشيال ميديا لكاميرات مراقبة Canon، مبنية على وعد واحد: رؤية بلا حدود وحماية دائمة. أربع تصميمات رئيسية تجمع مشاهد ليلية سينمائية مع عناوين عربية جريئة — متابعة المنزل من الهاتف، حماية مع كل اتجاه، تغطية مستمرة للمنازل والأعمال، وكاميرات تتحرك مع كل تفصيلة. لوحة ليلية زرقاء موحدة مع رسومات درع مضيئة تربط السلسلة كلها في كل التصميمات.'] },
     solvia: { title:'سولفيا', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['حملة صيفية | المفهوم الإبداعي والإخراج الفني. سولفيا هي حملة واقٍ شمسي مستوحاة من الصيف، تحوّل الحماية اليومية من الشمس إلى تجربة نمط حياة مرغوبة. يدور المفهوم الإبداعي حول حرية الاستمتاع باللحظات المشمسة، جامعًا بين طاقة الصيف ورقيّ الإجازات الساحلية الفاخرة. يتميّز التوجّه البصري بلوحة ألوان نابضة من البرتقالي المشمس والأزرق المحيطي والدرجات المحايدة الدافئة.'] },
     think: { title:'THINK — كاروسيل استشارات أعمال', tags:['سوشيال ميديا','كاروسيل','محتوى شركات'], paras:['سلسلة كاروسيل سوشيال ميديا من ستة تصميمات لشركة THINK للاستشارات، تحوّل أفكارًا في الاستراتيجية والتسويق والأفراد وسلاسل الإمداد والكفاءة إلى تصميمات واضحة وسريعة القراءة. نظام بصري موحّد بالكحلي والبرتقالي مع خطوط جريئة وتكوينات تعتمد على الصور يجعل كل تصميم معروفًا كجزء من سلسلة واحدة.'] },
