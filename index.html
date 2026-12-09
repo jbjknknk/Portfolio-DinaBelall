@@ -937,26 +937,40 @@
   .work-card:nth-child(6n+5) .work-media::before{animation-delay:-4s}
   .work-card:nth-child(6n) .work-media::before{animation-delay:-5s}
   /* About statistics — the same text shine as the hero
-     headline, applied straight to each stat's number: the
-     number's own colour (#f4efe8, the --text tone) is the
-     gradient's base, so at rest it renders exactly as before,
-     and a mint-white band crosses the figures once per cycle,
-     the second stat phased after the first. The numbers are
-     language-neutral ("30+", "AR + EN" in both languages), so
-     no overlay copy is needed here. */
-  .about-stats .stat b{
+     headline, built the same way: the number itself keeps its
+     original colour (var(--text), from the .stat b rule) and
+     stays fully readable at all times, while a shine copy of
+     the figures — a ::after carrying the same text in its
+     data-text attribute — lies exactly over it. The copy's
+     glyphs are filled with a gradient that is fully
+     transparent everywhere except one mint-white highlight
+     band, clipped to the letterforms, so the band reads as a
+     light wash passing over the figures and at rest the copy
+     paints nothing at all. (An earlier version filled the
+     number's own glyphs with the gradient; with the band
+     parked off-canvas, parts of the glyphs fell outside the
+     no-repeat background and vanished between sweeps.) The
+     numbers are language-neutral ("30+", "AR + EN" in both
+     languages) and the language script never rewrites them,
+     so the data-text copies stay in step on their own. The
+     second stat is phased after the first. */
+  .about-stats .stat b{position:relative}
+  .about-stats .stat b::after{
+    content:attr(data-text);
+    position:absolute;inset:0;pointer-events:none;
+    text-shadow:none;
     color:transparent;-webkit-text-fill-color:transparent;
-    background:linear-gradient(100deg,#f4efe8 0%,#f4efe8 38%,#8fe3c8 47%,#ffffff 50%,#8fe3c8 53%,#f4efe8 62%,#f4efe8 100%);
+    background:linear-gradient(100deg,transparent 0%,transparent 38%,rgba(168,242,214,.55) 46%,rgba(255,255,255,.92) 50%,rgba(168,242,214,.55) 54%,transparent 62%,transparent 100%);
     background-size:220% 100%;background-position:130% 0;background-repeat:no-repeat;
     -webkit-background-clip:text;background-clip:text;
     animation:shineSweep 6s ease-in-out .5s infinite;
   }
-  .about-stats .stat:nth-child(2) b{animation-delay:2s}
+  .about-stats .stat:nth-child(2) b::after{animation-delay:2s}
   @media (prefers-reduced-motion: reduce){
     .scroll-cue-icon,.work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc,.svc-ind,
     .fan-card-in,.work-media::before,.hero-actions .btn::after,
-    .about-stats .stat b,
+    .about-stats .stat b::after,
     html.js-reveal .hero-inner.text-done .hero-headline .hl-line::after,
     html.js-reveal .hero-inner.text-done .hero-sub::after,
     .fan-head::after,#work .title::after,#services .title::after,
@@ -2741,12 +2755,12 @@
     </div>
     <div class="about-stats reveal">
       <div class="stat">
-        <b>30+</b>
+        <b data-text="30+">30+</b>
         <span>Projects Completed</span>
         <p>Identities, campaigns, and design systems delivered across branding, social, and print.</p>
       </div>
       <div class="stat">
-        <b>AR + EN</b>
+        <b data-text="AR + EN">AR + EN</b>
         <span>Bilingual Design</span>
         <p>Arabic typography and Latin type, designed to work beautifully together.</p>
       </div>
