@@ -813,42 +813,78 @@
   .fan-card:nth-child(4) .fan-card-in{animation-delay:-1.8s}
   .fan-card:nth-child(5) .fan-card-in{animation-delay:-2.4s}
   .fan-card:nth-child(6) .fan-card-in{animation-delay:-3s}
-  /* Home idle motion — the home page's existing elements
-     breathing quietly on their own: the hero headline and
-     subtitle float a few px, the hero CTA buttons swell a
-     touch, a mint accent bar breathes under each home section
-     heading, the project cards drift on an inner wrapper, and
-     the About statistics swell gently. Transform/scale/opacity
-     only, all slow and small, always on (never hover-gated),
-     and every loop is switched off in the reduced-motion block
-     below. Nothing here touches an element another system owns:
-     the reveal transform stays on the cards themselves, the
-     fan spread stays on the fan cards, and the hero entrance
-     keeps the headline and subtitle until it has finished. */
-  /* Hero headline + subtitle — a ±3px breathing float on a
-     three-stop loop that starts and ends at rest (translateY
-     0), gated on .text-done, the script's safety state that
-     ends the entrance and rests the copy at full opacity — so
-     the loop takes over seamlessly only once the entrance is
-     done, and no-JS (no .text-done) simply keeps the copy
-     still. The subtitle's 1s positive delay phases it off the
-     headline while still starting from rest, so the two never
-     move in lockstep. */
-  html.js-reveal .hero-inner.text-done .hero-headline{animation:heroBreathe 6s ease-in-out infinite}
-  html.js-reveal .hero-inner.text-done .hero-sub{animation:heroBreathe 6s ease-in-out 1s infinite}
-  @keyframes heroBreathe{
-    0%,100%{transform:translateY(0)}
-    30%{transform:translateY(-3px)}
-    70%{transform:translateY(3px)}
+  /* Home idle motion — a soft light-shine that sweeps across
+     the home page's existing elements on a slow loop, plus the
+     breathing mint accent bars under the home headings. The
+     shine is a ~1.2s mint-white band crossing each element
+     inside a 6s cycle, staggered per element so the glints
+     travel around the page instead of firing together; at rest
+     (most of every cycle) every element renders exactly as it
+     always has — nothing moves, scales or shifts layout. Every
+     loop is switched off in the reduced-motion block below.
+     Nothing here touches an element another system owns: the
+     reveal transform stays on the cards themselves, the fan
+     spread stays on the fan cards, and the hero entrance keeps
+     the headline and subtitle until it has finished. */
+  /* Hero headline + subtitle — a shine copy of the text itself,
+     laid exactly over the real text by a ::after carrying the
+     same words in its data-text attribute (the language script
+     keeps data-text in step with the visible copy in both
+     languages). The copy's glyphs are filled with a gradient
+     that is fully transparent everywhere except one light
+     mint-white highlight band; background-clip:text clips that
+     band to the letterforms, so as it passes, the letters flash
+     pale mint over their own colour — a light wash painted on
+     top, never a blend, so nothing can darken the text. At
+     rest the band sits parked past the gradient's end
+     (background-position 130% / -30% show only the fully
+     transparent stops), the overlay paints nothing at all, and
+     the copy reads exactly as before. Gated on .text-done, the
+     script's safety state that ends the hero entrance, so the
+     first sweep only starts once the words have landed; the
+     subtitle's copy sweeps ~1.5s after the headline's. */
+  .hero-headline .hl-line{position:relative}
+  .hero-sub{position:relative}
+  .hero-headline .hl-line::after,.hero-sub::after{
+    content:attr(data-text);
+    position:absolute;inset:0;pointer-events:none;
+    /* text-shadow:none is load-bearing: the copy inherits the
+       hero text-shadow, and a shadow cast by transparent-filled
+       glyphs paints dark straight through them, greying the
+       real text underneath — the copy must cast no shadow. */
+    text-shadow:none;
+    color:transparent;-webkit-text-fill-color:transparent;
+    background:linear-gradient(100deg,transparent 0%,transparent 38%,rgba(168,242,214,.55) 46%,rgba(255,255,255,.92) 50%,rgba(168,242,214,.55) 54%,transparent 62%,transparent 100%);
+    background-size:220% 100%;background-position:130% 0;background-repeat:no-repeat;
+    -webkit-background-clip:text;background-clip:text;
   }
-  /* Hero CTA buttons — a 1→1.02 scale breathing on the
-     independent scale property, so it composes with (never
-     replaces) the buttons' own :active press transform and
-     hover styles, and never shifts layout; the second button
-     runs half a cycle out of phase. */
-  .hero-actions .btn{animation:btnBreathe 4s ease-in-out infinite alternate}
-  @keyframes btnBreathe{from{scale:1}to{scale:1.02}}
-  .hero-actions .btn:nth-child(2){animation-delay:-2s}
+  html.js-reveal .hero-inner.text-done .hero-headline .hl-line::after{
+    animation:shineSweep 6s ease-in-out infinite;
+  }
+  html.js-reveal .hero-inner.text-done .hero-sub::after{
+    animation:shineSweep 6s ease-in-out 1.5s infinite;
+  }
+  @keyframes shineSweep{
+    0%{background-position:130% 0}
+    20%,100%{background-position:-30% 0}
+  }
+  /* Hero CTA buttons — the same light band sweeping across
+     each button's surface: a ::after wash clipped by the
+     button's own rounded box (overflow hidden), pointer-events
+     none so taps land on the button exactly as before; the
+     second button is phased a second after the first. */
+  .hero-actions .btn{position:relative;overflow:hidden}
+  .hero-actions .btn::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.32) 50%,transparent 60%);
+    background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;
+    animation:btnShine 6s ease-in-out infinite;
+  }
+  .hero-actions .btn:nth-child(2)::after{animation-delay:1s}
+  @keyframes btnShine{
+    0%{background-position:120% 0}
+    20%,100%{background-position:-20% 0}
+  }
   /* Section-heading accent bars — a small mint bar under each
      home heading (the fan's Highlights kicker, Selected work,
      What I do, and the About name), breathing between scaleX
@@ -869,35 +905,60 @@
   #about .about-name::after{margin-top:12px;animation-delay:-3.6s}
   html[dir="rtl"] #work .title::after,html[dir="rtl"] #services .title::after,
   html[dir="rtl"] #about .about-name::after{transform-origin:right center}
-  /* Project cards — a ±4px idle float on the inner wrapper
-     (.work-card-in wraps every card's contents), so the card
-     element itself, which carries the scroll-reveal transform
-     and opacity, is never animated, and hover lift, expand,
-     Like and Preview behave exactly as before. The wrapper
-     mirrors the card's old flex column so the contents lay out
-     identically; the chevron toggle's absolute offsets resolve
-     against the same box (the card has no padding), so it sits
-     exactly where it did. Delays stagger the cards so they
-     never drift in sync. */
-  .work-card-in{display:flex;flex-direction:column;animation:cardFloat 7s ease-in-out infinite alternate}
-  @keyframes cardFloat{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
-  .work-card:nth-child(6n+2) .work-card-in{animation-delay:-1.2s}
-  .work-card:nth-child(6n+3) .work-card-in{animation-delay:-2.4s}
-  .work-card:nth-child(6n+4) .work-card-in{animation-delay:-3.6s}
-  .work-card:nth-child(6n+5) .work-card-in{animation-delay:-4.8s}
-  .work-card:nth-child(6n) .work-card-in{animation-delay:-6s}
-  /* About statistics — a gentle 1→1.03 scale breathing growing
-     from each stat's left edge, so its mint rule stays planted;
-     the second stat runs half a cycle out of phase. */
-  .about-stats .stat{transform-origin:left center;animation:statBreathe 5s ease-in-out infinite alternate}
-  @keyframes statBreathe{from{transform:scale(1)}to{transform:scale(1.03)}}
-  .about-stats .stat:nth-child(2){animation-delay:-2.5s}
+  /* Project cards — the inner wrapper (.work-card-in wraps
+     every card's contents) keeps the card's flex column; the
+     card element itself, which carries the scroll-reveal
+     transform and opacity, is never animated, and hover lift,
+     expand, Like and Preview behave exactly as before. */
+  .work-card-in{display:flex;flex-direction:column}
+  /* Card media shine — a diagonal light band sweeping across
+     each card's cover on the same 6s cycle: a ::before wash
+     over .work-media at z-index 3, above the cover image or
+     playing video (z-index 2) and below the badge (4) and the
+     Preview button (5), pointer-events none so the media keeps
+     opening the project exactly as before. The band is a soft
+     white wash at low alpha, so a video cover keeps playing
+     undimmed beneath it. Negative delays phase the cards a
+     second apart around the cycle, so the glints ripple down
+     the grid instead of flashing in unison. */
+  .work-media::before{
+    content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);
+    background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;
+    animation:mediaShine 6s ease-in-out infinite;
+  }
+  @keyframes mediaShine{
+    0%{background-position:120% 0}
+    20%,100%{background-position:-20% 0}
+  }
+  .work-card:nth-child(6n+2) .work-media::before{animation-delay:-1s}
+  .work-card:nth-child(6n+3) .work-media::before{animation-delay:-2s}
+  .work-card:nth-child(6n+4) .work-media::before{animation-delay:-3s}
+  .work-card:nth-child(6n+5) .work-media::before{animation-delay:-4s}
+  .work-card:nth-child(6n) .work-media::before{animation-delay:-5s}
+  /* About statistics — the same text shine as the hero
+     headline, applied straight to each stat's number: the
+     number's own colour (#f4efe8, the --text tone) is the
+     gradient's base, so at rest it renders exactly as before,
+     and a mint-white band crosses the figures once per cycle,
+     the second stat phased after the first. The numbers are
+     language-neutral ("30+", "AR + EN" in both languages), so
+     no overlay copy is needed here. */
+  .about-stats .stat b{
+    color:transparent;-webkit-text-fill-color:transparent;
+    background:linear-gradient(100deg,#f4efe8 0%,#f4efe8 38%,#8fe3c8 47%,#ffffff 50%,#8fe3c8 53%,#f4efe8 62%,#f4efe8 100%);
+    background-size:220% 100%;background-position:130% 0;background-repeat:no-repeat;
+    -webkit-background-clip:text;background-clip:text;
+    animation:shineSweep 6s ease-in-out .5s infinite;
+  }
+  .about-stats .stat:nth-child(2) b{animation-delay:2s}
   @media (prefers-reduced-motion: reduce){
     .scroll-cue-icon,.work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc,.svc-ind,
-    .fan-card-in,.work-card-in,.hero-actions .btn,.about-stats .stat,
-    html.js-reveal .hero-inner.text-done .hero-headline,
-    html.js-reveal .hero-inner.text-done .hero-sub,
+    .fan-card-in,.work-media::before,.hero-actions .btn::after,
+    .about-stats .stat b,
+    html.js-reveal .hero-inner.text-done .hero-headline .hl-line::after,
+    html.js-reveal .hero-inner.text-done .hero-sub::after,
     .fan-head::after,#work .title::after,#services .title::after,
     #about .about-name::after{animation:none}
     .work-card .work-toggle svg,.more-wrap .more-btn svg,
@@ -2002,8 +2063,8 @@
     </div>
     <h1>Dina Belall Higazy</h1>
     <p class="hero-role">Brand Identity &amp; Graphic Design</p>
-    <h2 class="hero-headline"><span class="hl-line">Creating Visual Identities</span><span class="hl-line">With Meaning &amp; Character.</span></h2>
-    <p class="hero-sub">I create distinctive brand identities, Arabic logos, and visual communication systems that bring brands to life.</p>
+    <h2 class="hero-headline"><span class="hl-line" data-text="Creating Visual Identities">Creating Visual Identities</span><span class="hl-line" data-text="With Meaning &amp; Character.">With Meaning &amp; Character.</span></h2>
+    <p class="hero-sub" data-text="I create distinctive brand identities, Arabic logos, and visual communication systems that bring brands to life.">I create distinctive brand identities, Arabic logos, and visual communication systems that bring brands to life.</p>
     <div class="hero-actions">
       <a class="btn btn-hero-solid cta-explore" href="#work">Explore My Work <span aria-hidden="true">↗</span></a>
       <a class="btn btn-hero-outline cta-work" href="#contact">Let's Work Together</a>
@@ -4654,8 +4715,10 @@
     $$('nav.main a').forEach(function(a, i){ if (S.nav[i] != null) a.textContent = S.nav[i]; });
     $$('#mobileMenu a').forEach(function(a, i){ var src = ar ? STR_AR.nav : EN.mobNav; if (src[i] != null) a.textContent = src[i]; });
     setText($('.hero-role'), S.heroRole);
-    $$('.hero-headline .hl-line').forEach(function(s, i){ if (S.heroHeadline[i] != null) s.textContent = S.heroHeadline[i]; });
-    setText($('.hero-sub'), S.heroSub);
+    $$('.hero-headline .hl-line').forEach(function(s, i){ if (S.heroHeadline[i] != null){ s.textContent = S.heroHeadline[i]; s.setAttribute('data-text', S.heroHeadline[i]); } });
+    var heroSubEl = $('.hero-sub');
+    setText(heroSubEl, S.heroSub);
+    if (heroSubEl && S.heroSub != null) heroSubEl.setAttribute('data-text', S.heroSub);
     setText($('.cta-work'), S.ctaWork);
     setFirstText($('.cta-explore'), S.ctaExplore);
     $$('.cv-download').forEach(function(a){ setText(a, S.cvDownload); });
