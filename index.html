@@ -1262,13 +1262,20 @@
   #projectView.is-kaas .gallery-thumbs button img,
   #projectView.is-kaas .gallery-thumbs a img{object-fit:contain}
   /* Samsonite full display — the same no-crop treatment as
-     Canon: its five key visuals are portrait artwork, shown
-     complete at natural aspect in the stage, the grid and the
-     thumbnail strip; the lead film keeps the full-width player
-     stage while playing. */
+     THINK Company Profile: its five key visuals are portrait
+     artwork, shown complete at natural aspect in the stage, the
+     grid and the thumbnail strip — the stage frame shrink-wraps
+     the current poster (its shared 280px min-height is lifted
+     while a still is showing, so the frame is exactly the
+     poster, no crop and no bars), and the lead film keeps the
+     full-width player stage while playing, with the player
+     itself contain-fit so its poster frame also displays
+     complete. */
   #projectView.is-samsonite .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-samsonite .pv-stage:not(.playing){min-height:0}
   #projectView.is-samsonite .pv-stage.playing{width:100%}
-  #projectView.is-samsonite .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-samsonite .stage-video{object-fit:contain}
+  #projectView.is-samsonite .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh;object-fit:contain}
   #projectView.is-samsonite .pv-grid{align-items:start}
   #projectView.is-samsonite .pv-grid button img,
   #projectView.is-samsonite .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
@@ -1967,7 +1974,7 @@
       <h2 class="title">Selected work</h2>
       <p class="lead">A selection of brand identity, logo, and design projects.</p>
     </div>
-    <div class="filters reveal" role="group" aria-label="Filter projects">
+    <div class="filters" role="group" aria-label="Filter projects">
       <button class="filter active" data-filter="all">All</button>
       <button class="filter" data-filter="branding">Branding</button>
       <button class="filter" data-filter="logo">Logo &amp; Typography</button>
@@ -2038,8 +2045,8 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="samsonite">
         <div class="work-media">
-          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-1b9aedcffaa6.mp4" type="video/mp4" /></video>
-          <span class="badge">▶ Video · +5 media</span>
+          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="auto" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-d3f4a0853514.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
         <div class="work-head">
@@ -2049,7 +2056,7 @@
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Advertising Campaign</span><span>Key Visuals</span></div>
-          <p>A social media advertising campaign for the Samsonite Proxis Spinner 75, built around one promise: strength you can see. Five key visuals put the suitcase through impossible tests — shattered rock, cracked steel gears, a concrete bridge resting on its shell — each one proving the same claim, "Built to Bear the Weight." A dark cinematic palette with dramatic spotlights keeps the product heroic and the series instantly recognizable across every placement.</p>
+          <p>A social media advertising campaign for the Samsonite Proxis Spinner 75, built around one promise: strength you can see. Six key visuals put the suitcase through impossible tests — rock shattering around it under the headline "Tougher Than Tough.", then, under "Built to Bear the Weight.", a concrete bridge resting on its shell, cracked steel gears, a steel mould pressed into its shape, fragile glassware standing untouched beside flying rock, and a block of ice cracking around it. A dark cinematic palette with dramatic spotlights keeps the product heroic and the series instantly recognizable across every placement.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Samsonite — Built to Bear the Weight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
       </article>
@@ -2939,7 +2946,7 @@
   var GALLERIES = {
     karka:        ['assets/90eb1f159f0e.jpeg', 'assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp'],
     healthcare:   ['assets/c209d8ef2d42.jpeg', 'assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
-    samsonite:    ['assets/fb8ad64a034c.jpeg', 'assets/04e40c45d2f8.webp', 'assets/2345b14c11ec.jpeg', 'assets/ef9a903080ff.jpeg', 'assets/043a6b89e071.jpeg', 'assets/3651f9e77283.jpeg'],
+    samsonite:    ['assets/fb8ad64a034c.jpeg', 'assets/04e40c45d2f8.webp', 'assets/2345b14c11ec.jpeg', 'assets/ef9a903080ff.jpeg', 'assets/043a6b89e071.jpeg', 'assets/3651f9e77283.jpeg', 'assets/c3ff320a0f11.jpeg'],
     canon:        ['assets/f02d4eea16c5.jpeg', 'assets/07ef68c081bf.webp', 'assets/4d576f1e5203.jpeg', 'assets/c5c93615f875.jpeg', 'assets/6886d3490798.jpeg'],
     solvia:       ['assets/0f486c07e344.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     think:        ['assets/d53497f57af4.webp', 'assets/5428265ff072.webp', 'assets/a3be62c216bf.webp', 'assets/2bf3e814a0c7.webp', 'assets/c634e2d80fa6.webp', 'assets/85cd20fd910b.webp', 'assets/b2f4e7f7040f.webp'],
@@ -3006,7 +3013,7 @@
     // poster frame (samsonite-home-poster.jpg) being the gallery
     // still at that index. On the project page it also plays by
     // itself, muted and looping (GALLERY_AUTOPLAY).
-    samsonite: ['assets/videos/v-c2bd581887fe.mp4'],
+    samsonite: ['assets/videos/v-2056b2617940.mp4'],
     // The Canon film: the same treatment — a single self-hosted
     // clip as the canon gallery's first item, its poster frame
     // (canon-home-poster.jpg) being the gallery still at that
@@ -4329,7 +4336,7 @@
   var PROJECTS_AR = {
     karka: { title:'كركة', tags:['هوية بصرية','تغليف','تراث مصري'], paras:['كركة هي علامة دجاج مقلي مصرية مستوحاة من روح ثقافة الشارع المصري النابضة بالحياة والجماليات المحلية التقليدية. يركّز المشروع على بناء هوية بصرية مميزة تمزج التراث الثقافي بأسلوب عصري ومرح ومتجدد. يجمع التوجّه الإبداعي بين الألوان الجريئة والزخارف المصرية التقليدية وعناصر جرافيكية فريدة لبناء شخصية قوية وسهلة التعرّف عليها للعلامة.'] },
     healthcare: { title:'هوية الرعاية الصحية والتواصل الرقمي', tags:['هوية بصرية','تواصل رقمي','رعاية صحية'], paras:['ركّز المشروع على تطوير الحضور البصري والرقمي للمستشفى من خلال استراتيجية هوية متكاملة تجمع بين هوية بصرية متّسقة ومحتوى تعليمي وترويجي وإنساني. استُخدمت ألوان دافئة وعناصر بصرية متماسكة للتعبير عن القيم الجوهرية للعلامة: الرعاية والثقة والاحترافية، مع إبراز المرافق الطبية المتقدمة والخبرات الطبية وتجارب المرضى الحقيقية.'] },
-    samsonite: { title:'سامسونايت — صُممت لتحمّل الوزن', tags:['سوشيال ميديا','حملة إعلانية','عناصر بصرية رئيسية'], paras:['حملة إعلانية على السوشيال ميديا لحقيبة سامسونايت Proxis Spinner 75، مبنية على وعد واحد: قوة تراها بعينك. خمسة عناصر بصرية رئيسية تضع الحقيبة أمام اختبارات مستحيلة — صخور محطمة، وتروس فولاذية متشققة، وكوبري خرساني يستند على هيكلها — وكل عنصر يثبت نفس الرسالة: «صُممت لتحمّل الوزن». لوحة ألوان سينمائية داكنة بإضاءات درامية تجعل المنتج بطل المشهد والسلسلة سهلة التمييز في كل ظهور.'] },
+    samsonite: { title:'سامسونايت — صُممت لتحمّل الوزن', tags:['سوشيال ميديا','حملة إعلانية','عناصر بصرية رئيسية'], paras:['حملة إعلانية على السوشيال ميديا لحقيبة سامسونايت Proxis Spinner 75، مبنية على وعد واحد: قوة تراها بعينك. ستة عناصر بصرية رئيسية تضع الحقيبة أمام اختبارات مستحيلة — صخور تتحطم حولها تحت عنوان «أقوى من القوة»، ثم تحت عنوان «صُممت لتحمّل الوزن»: كوبري خرساني يستند على هيكلها، وتروس فولاذية متشققة، وقالب فولاذي مضغوط على شكل هيكلها، وقطع زجاجية هشة سليمة بجوار صخور متطايرة، وكتلة تلج تتشقق حولها. لوحة ألوان سينمائية داكنة بإضاءات درامية تجعل المنتج بطل المشهد والسلسلة سهلة التمييز في كل ظهور.'] },
     canon: { title:'كانون — كاميرات مراقبة ذكية', tags:['سوشيال ميديا','حملة إعلانية','تصميمات إعلانية'], paras:['حملة إعلانية على السوشيال ميديا لكاميرات مراقبة Canon، مبنية على وعد واحد: رؤية بلا حدود وحماية دائمة. أربع تصميمات رئيسية تجمع مشاهد ليلية سينمائية مع عناوين عربية جريئة — متابعة المنزل من الهاتف، حماية مع كل اتجاه، تغطية مستمرة للمنازل والأعمال، وكاميرات تتحرك مع كل تفصيلة. لوحة ليلية زرقاء موحدة مع رسومات درع مضيئة تربط السلسلة كلها في كل التصميمات.'] },
     solvia: { title:'سولفيا', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['حملة صيفية | المفهوم الإبداعي والإخراج الفني. سولفيا هي حملة واقٍ شمسي مستوحاة من الصيف، تحوّل الحماية اليومية من الشمس إلى تجربة نمط حياة مرغوبة. يدور المفهوم الإبداعي حول حرية الاستمتاع باللحظات المشمسة، جامعًا بين طاقة الصيف ورقيّ الإجازات الساحلية الفاخرة. يتميّز التوجّه البصري بلوحة ألوان نابضة من البرتقالي المشمس والأزرق المحيطي والدرجات المحايدة الدافئة.'] },
     think: { title:'THINK — كاروسيل استشارات أعمال', tags:['سوشيال ميديا','كاروسيل','محتوى شركات'], paras:['سلسلة كاروسيل سوشيال ميديا من ستة تصميمات لشركة THINK للاستشارات، تحوّل أفكارًا في الاستراتيجية والتسويق والأفراد وسلاسل الإمداد والكفاءة إلى تصميمات واضحة وسريعة القراءة. نظام بصري موحّد بالكحلي والبرتقالي مع خطوط جريئة وتكوينات تعتمد على الصور يجعل كل تصميم معروفًا كجزء من سلسلة واحدة.'] },
