@@ -816,8 +816,8 @@
   /* Home idle motion — a soft light-shine that sweeps across
      the home page's existing elements on a slow loop, plus the
      breathing mint accent bars under the home headings. The
-     shine is a ~1.2s mint-white band crossing each element
-     inside a 6s cycle, staggered per element so the glints
+     shine is a ~1.4s mint-white band crossing each element
+     inside a 4.5s cycle, staggered per element so the glints
      travel around the page instead of firing together; at rest
      (most of every cycle) every element renders exactly as it
      always has — nothing moves, scales or shifts layout. Every
@@ -854,19 +854,19 @@
        real text underneath — the copy must cast no shadow. */
     text-shadow:none;
     color:transparent;-webkit-text-fill-color:transparent;
-    background:linear-gradient(100deg,transparent 0%,transparent 38%,rgba(168,242,214,.55) 46%,rgba(255,255,255,.92) 50%,rgba(168,242,214,.55) 54%,transparent 62%,transparent 100%);
+    background:linear-gradient(100deg,transparent 0%,transparent 30%,rgba(168,242,214,.85) 41%,rgba(255,255,255,1) 50%,rgba(168,242,214,.85) 59%,transparent 70%,transparent 100%);
     background-size:220% 100%;background-position:130% 0;background-repeat:no-repeat;
     -webkit-background-clip:text;background-clip:text;
   }
   html.js-reveal .hero-inner.text-done .hero-headline .hl-line::after{
-    animation:shineSweep 6s ease-in-out infinite;
+    animation:shineSweep 4.5s ease-in-out infinite;
   }
   html.js-reveal .hero-inner.text-done .hero-sub::after{
-    animation:shineSweep 6s ease-in-out 1.5s infinite;
+    animation:shineSweep 4.5s ease-in-out 1.5s infinite;
   }
   @keyframes shineSweep{
     0%{background-position:130% 0}
-    20%,100%{background-position:-30% 0}
+    31%,100%{background-position:-30% 0}
   }
   /* Hero CTA buttons — the same light band sweeping across
      each button's surface: a ::after wash clipped by the
@@ -876,14 +876,14 @@
   .hero-actions .btn{position:relative;overflow:hidden}
   .hero-actions .btn::after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.32) 50%,transparent 60%);
+    background:linear-gradient(115deg,transparent 30%,rgba(168,242,214,.5) 41%,rgba(255,255,255,.68) 50%,rgba(168,242,214,.5) 59%,transparent 70%);
     background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;
-    animation:btnShine 6s ease-in-out infinite;
+    animation:btnShine 4.5s ease-in-out infinite;
   }
   .hero-actions .btn:nth-child(2)::after{animation-delay:1s}
   @keyframes btnShine{
     0%{background-position:120% 0}
-    20%,100%{background-position:-20% 0}
+    31%,100%{background-position:-20% 0}
   }
   /* Section-heading accent bars — a small mint bar under each
      home heading (the fan's Highlights kicker, Selected work,
@@ -912,30 +912,31 @@
      expand, Like and Preview behave exactly as before. */
   .work-card-in{display:flex;flex-direction:column}
   /* Card media shine — a diagonal light band sweeping across
-     each card's cover on the same 6s cycle: a ::before wash
+     each card's cover on the same 4.5s cycle: a ::before wash
      over .work-media at z-index 3, above the cover image or
      playing video (z-index 2) and below the badge (4) and the
      Preview button (5), pointer-events none so the media keeps
-     opening the project exactly as before. The band is a soft
-     white wash at low alpha, so a video cover keeps playing
-     undimmed beneath it. Negative delays phase the cards a
-     second apart around the cycle, so the glints ripple down
-     the grid instead of flashing in unison. */
+     opening the project exactly as before. The band is a wide
+     mint-white wash with a near-white core, strong enough to
+     read clearly even over a playing video cover while the
+     video keeps playing undimmed beneath it. Negative delays
+     phase the cards apart around the cycle, so the glints
+     ripple down the grid instead of flashing in unison. */
   .work-media::before{
     content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%);
+    background:linear-gradient(115deg,transparent 28%,rgba(168,242,214,.38) 40%,rgba(255,255,255,.6) 50%,rgba(168,242,214,.38) 60%,transparent 72%);
     background-size:250% 100%;background-position:120% 0;background-repeat:no-repeat;
-    animation:mediaShine 6s ease-in-out infinite;
+    animation:mediaShine 4.5s ease-in-out infinite;
   }
   @keyframes mediaShine{
     0%{background-position:120% 0}
-    20%,100%{background-position:-20% 0}
+    31%,100%{background-position:-20% 0}
   }
-  .work-card:nth-child(6n+2) .work-media::before{animation-delay:-1s}
-  .work-card:nth-child(6n+3) .work-media::before{animation-delay:-2s}
-  .work-card:nth-child(6n+4) .work-media::before{animation-delay:-3s}
-  .work-card:nth-child(6n+5) .work-media::before{animation-delay:-4s}
-  .work-card:nth-child(6n) .work-media::before{animation-delay:-5s}
+  .work-card:nth-child(6n+2) .work-media::before{animation-delay:-.75s}
+  .work-card:nth-child(6n+3) .work-media::before{animation-delay:-1.5s}
+  .work-card:nth-child(6n+4) .work-media::before{animation-delay:-2.25s}
+  .work-card:nth-child(6n+5) .work-media::before{animation-delay:-3s}
+  .work-card:nth-child(6n) .work-media::before{animation-delay:-3.75s}
   /* About statistics — the same text shine as the hero
      headline, built the same way: the number itself keeps its
      original colour (var(--text), from the .stat b rule) and
@@ -960,12 +961,12 @@
     position:absolute;inset:0;pointer-events:none;
     text-shadow:none;
     color:transparent;-webkit-text-fill-color:transparent;
-    background:linear-gradient(100deg,transparent 0%,transparent 38%,rgba(168,242,214,.55) 46%,rgba(255,255,255,.92) 50%,rgba(168,242,214,.55) 54%,transparent 62%,transparent 100%);
+    background:linear-gradient(100deg,transparent 0%,transparent 30%,rgba(168,242,214,.85) 41%,rgba(255,255,255,1) 50%,rgba(168,242,214,.85) 59%,transparent 70%,transparent 100%);
     background-size:220% 100%;background-position:130% 0;background-repeat:no-repeat;
     -webkit-background-clip:text;background-clip:text;
-    animation:shineSweep 6s ease-in-out .5s infinite;
+    animation:shineSweep 4.5s ease-in-out .5s infinite;
   }
-  .about-stats .stat:nth-child(2) b::after{animation-delay:2s}
+  .about-stats .stat:nth-child(2) b::after{animation-delay:1.75s}
   @media (prefers-reduced-motion: reduce){
     .scroll-cue-icon,.work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc,.svc-ind,
