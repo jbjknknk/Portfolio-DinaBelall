@@ -1107,15 +1107,13 @@
      exactly like every other card. */
   .work-media>video.card-video{
     position:relative;z-index:2;width:100%;height:auto;display:block;object-fit:cover;pointer-events:none;
-    opacity:0;transition:opacity .3s ease;
   }
-  .work-media>video.card-video.is-playing{opacity:1}
-  /* The film's poster still, laid under the clip: it paints the
-     moment the card renders, so the frame always shows the cover
-     — never a black box — while the clip loads, and the clip
-     fades in over it (the .is-playing rule above) only once it
-     can actually show frames. Same box and cover fit as the
-     clip itself, so the hand-off is invisible. */
+  /* The film's poster still, laid under the clip as a plain
+     safeguard: the clip itself carries the same still in its
+     poster attribute, so the frame shows the cover from the
+     first paint — never a black box — and the clip simply
+     starts playing over it the moment it is ready. Same box
+     and cover fit as the clip itself. */
   .work-media>img.card-poster{
     position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none;
   }
@@ -2161,7 +2159,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/90eb1f159f0e.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/90eb1f159f0e.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-f6c44dc7c4cc.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/90eb1f159f0e.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-f6c44dc7c4cc.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +12 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2182,7 +2180,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/3e5de75785bb.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/3e5de75785bb.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-f4391ad6c472.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/3e5de75785bb.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-f4391ad6c472.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +52 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2203,7 +2201,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/d7cebbd9c4ea.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/d7cebbd9c4ea.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-1a3563cd075b.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/d7cebbd9c4ea.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-1a3563cd075b.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +26 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2224,7 +2222,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/c209d8ef2d42.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/c209d8ef2d42.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-4559afc6aa8e.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/c209d8ef2d42.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-4559afc6aa8e.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +19 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2245,7 +2243,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/fb8ad64a034c.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="metadata" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-fe89ce72b499.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="metadata" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-fe89ce72b499.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2266,7 +2264,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/f02d4eea16c5.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="1186" autoplay muted loop playsinline preload="metadata" poster="assets/f02d4eea16c5.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-0a1f60f6fff1.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="1186" autoplay muted loop playsinline preload="metadata" poster="assets/f02d4eea16c5.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-0a1f60f6fff1.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +4 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2287,7 +2285,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/0f486c07e344.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="metadata" poster="assets/0f486c07e344.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-b2802170b492.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="metadata" poster="assets/0f486c07e344.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-b2802170b492.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +5 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2328,7 +2326,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/b185e25feb58.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="1050" autoplay muted loop playsinline preload="metadata" poster="assets/b185e25feb58.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-89b1ab256da4.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="1050" autoplay muted loop playsinline preload="metadata" poster="assets/b185e25feb58.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-89b1ab256da4.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2370,7 +2368,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/5b026bf0ad98.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/5b026bf0ad98.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-b40ae6c678b4.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/5b026bf0ad98.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-b40ae6c678b4.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +32 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -2530,7 +2528,7 @@
         <div class="work-card-in">
         <div class="work-media">
           <img class="card-poster" src="assets/835a3ba16fe2.jpeg" alt="" aria-hidden="true" />
-          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/835a3ba16fe2.jpeg" aria-hidden="true" tabindex="-1"><source data-src="assets/videos/v-c2a9672e9e93.mp4" type="video/mp4" /></video>
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/835a3ba16fe2.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-c2a9672e9e93.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +10 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
         </div>
@@ -3730,65 +3728,22 @@
   // Card films: the cards whose cover is a video (Karka's brand
   // film, Al Rehab's screen-scroll film, SOLVIA's match-cut film,
   // Luppo's full-screen overlap film, THINK Company Profile's
-  // page-flip film, and the rest).
-  // No clip downloads a byte until its card is near the viewport:
-  // the <source> carries its address in data-src, and the observer
-  // below (rootMargin 200px) wires it up and starts playback as
-  // the card approaches, then pauses the clip once it is far off
-  // screen, to save battery and data. Cards already in view at
-  // load intersect immediately, so their films start at once.
-  // Until a clip can show frames it stays transparent over its
-  // poster still (.card-poster under it, plus the poster
-  // attribute), so the cover is visible from the first paint and
-  // never a black box; 'canplay'/'playing' add .is-playing and
-  // the clip fades in over the still.
-  // Reduced-motion visitors never get the motion: no clip is
-  // wired up at all and the cards rest on their poster stills.
+  // page-flip film, and the rest). Each clip carries its source
+  // and autoplay attribute directly in the markup, so it loads
+  // and starts playing on its own as soon as the browser can —
+  // no observer, no deferred wiring, no fade gate. The poster
+  // attribute (backed by the .card-poster still under the clip
+  // and the frame's deep-green background) covers the frame
+  // until the first frames arrive, so a cover is never a black
+  // box. No shine band ever crosses a card cover.
+  // Reduced-motion visitors never get the motion: autoplay is
+  // removed and the cards rest on their poster stills.
   var cardVideos = document.querySelectorAll('video.card-video');
-  if (cardVideos.length) {
+  if (cardVideos.length && reduceMotion) {
     cardVideos.forEach(function(cv) {
-      var showClip = function() { cv.classList.add('is-playing'); };
-      cv.addEventListener('canplay', showClip);
-      cv.addEventListener('playing', showClip);
+      cv.removeAttribute('autoplay');
+      cv.pause();
     });
-    if (reduceMotion) {
-      cardVideos.forEach(function(cv) {
-        cv.removeAttribute('autoplay');
-        cv.pause();
-      });
-    } else if ('IntersectionObserver' in window) {
-      var wireCardVideo = function(cv) {
-        if (cv.getAttribute('data-wired')) return;
-        cv.setAttribute('data-wired', '1');
-        var srcEl = cv.querySelector('source[data-src]');
-        if (srcEl) {
-          srcEl.setAttribute('src', srcEl.getAttribute('data-src'));
-          cv.load();
-        }
-      };
-      var cardVideoIO = new IntersectionObserver(function(entries) {
-        entries.forEach(function(en) {
-          if (en.isIntersecting) {
-            wireCardVideo(en.target);
-            var cp = en.target.play();
-            if (cp && cp.catch) cp.catch(function() { /* the poster still stays if a browser still refuses */ });
-          } else {
-            en.target.pause();
-          }
-        });
-      }, { rootMargin: '200px 0px', threshold: 0 });
-      cardVideos.forEach(function(cv) { cardVideoIO.observe(cv); });
-    } else {
-      // No IntersectionObserver: wire every clip up and let the
-      // autoplay attribute start them, as the page always did.
-      cardVideos.forEach(function(cv) {
-        var srcEl = cv.querySelector('source[data-src]');
-        if (srcEl) {
-          srcEl.setAttribute('src', srcEl.getAttribute('data-src'));
-          cv.load();
-        }
-      });
-    }
   }
   document.getElementById('galleryClose').addEventListener('click', closeGallery);
   if (gPlayBtn) gPlayBtn.addEventListener('click', gPlayCurrent);
