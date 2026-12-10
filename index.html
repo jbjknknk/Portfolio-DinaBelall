@@ -1483,6 +1483,30 @@
   #projectView.is-think-profile .gallery-thumbs a{width:96px;height:54px}
   #projectView.is-think-profile .gallery-thumbs button img,
   #projectView.is-think-profile .gallery-thumbs a img{object-fit:contain}
+  /* Al-Khalil Company Profile full display — the same treatment
+     as THINK Company Profile above: its 52 slides are landscape
+     (1600×900, 16:9), so while its project page is open (the
+     script puts .is-alk-company-profile on the project view) every
+     slide is shown complete at its natural aspect ratio: the
+     stage frame shrink-wraps the current slide, the grid tiles
+     take each slide's own height instead of the 3/2 cover crop,
+     and the thumbnail chips become wide 16:9 contain-fit frames.
+     The lead page-flip film keeps the full-width player stage
+     (.playing below); the player itself is contain-fit, so the
+     1600×900 film also displays complete. */
+  #projectView.is-alk-company-profile .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-alk-company-profile .pv-stage:not(.playing){min-height:0}
+  #projectView.is-alk-company-profile .pv-stage.playing{width:100%}
+  #projectView.is-alk-company-profile .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
+  #projectView.is-alk-company-profile .pv-grid{align-items:start}
+  #projectView.is-alk-company-profile .pv-grid button img,
+  #projectView.is-alk-company-profile .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-alk-company-profile .pv-grid button:hover img,
+  #projectView.is-alk-company-profile .pv-grid a:hover img{transform:none}
+  #projectView.is-alk-company-profile .gallery-thumbs button,
+  #projectView.is-alk-company-profile .gallery-thumbs a{width:96px;height:54px}
+  #projectView.is-alk-company-profile .gallery-thumbs button img,
+  #projectView.is-alk-company-profile .gallery-thumbs a img{object-fit:contain}
   /* Enhance Brand Guideline full display — the same treatment
      as THINK Company Profile above: its 32 slides are landscape
      (1200×675, 16:9), so while its project page is open (the
@@ -2185,6 +2209,26 @@
           <p>A 26-slide company profile presentation for THINK Business Consultancy (2026–2027), presenting the firm's story, values, services, sectors, and flagship projects with Saudi government and private-sector clients. A clean navy-and-orange system with bold typography and full-bleed Riyadh photography keeps every slide confident, structured, and easy to scan.</p>
         </div></div></div>
         <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for THINK — Company Profile 2026–2027"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
+      </article>
+
+      <article class="work-card reveal" data-cat="presentation" data-project="alk-company-profile">
+        <div class="work-card-in">
+        <div class="work-media">
+          <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="auto" poster="assets/3e5de75785bb.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-7d7dd0619cac.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +52 media</span>
+          <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="work-head">
+          <p class="work-cat">Presentation &amp; Layout</p>
+          <h3>Al-Khalil Contracting — Company Portfolio</h3>
+          <button class="like-btn" type="button" data-like="alk-company-profile" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+        </div>
+        <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
+          <div class="work-tags"><span>Company Profile</span><span>Presentation</span><span>Construction</span></div>
+          <p>A 52-page company portfolio for Al-Khalil Contracting Co. (ALK), an Egyptian construction company delivering excellence since 2016. The deck presents the company's overview, mission and core values, and scope of services, then walks through its project portfolio — Bank of Alexandria branch fit-outs, sports courts and athletics tracks, landscape and wooden works, steel structures including the Giza Zoo development, road paving, and swimming pools — closing with its client wall. A deep-teal and bronze system carries the ALK mark through every page.</p>
+        </div></div></div>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Al-Khalil Contracting — Company Portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
         </div>
       </article>
 
@@ -3073,10 +3117,10 @@
     applyWorkVisibility();
   }
   // Home ("All") leads with these four projects, in this order. The
-  // THINK company-profile deck and the Enhance brand guideline are
-  // deliberately not among them: they still lead their own sections
-  // (Presentation and Branding), because section views keep the
-  // markup order below, where their cards come first.
+  // Al-Khalil and THINK company-profile decks and the Enhance brand
+  // guideline are deliberately not among them: they still lead
+  // their own sections (Presentation and Branding), because section
+  // views keep the markup order below, where their cards come first.
   var HOME_LEAD = ['karka', 'healthcare', 'canon', 'solvia'];
   function applyWorkVisibility() {
     var seen = 0;
@@ -3157,6 +3201,7 @@
     canon:        ['assets/f02d4eea16c5.jpeg', 'assets/07ef68c081bf.webp', 'assets/4d576f1e5203.jpeg', 'assets/c5c93615f875.jpeg', 'assets/6886d3490798.jpeg'],
     solvia:       ['assets/0f486c07e344.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
     think:        ['assets/d53497f57af4.webp', 'assets/5428265ff072.webp', 'assets/a3be62c216bf.webp', 'assets/2bf3e814a0c7.webp', 'assets/c634e2d80fa6.webp', 'assets/85cd20fd910b.webp', 'assets/b2f4e7f7040f.webp'],
+    'alk-company-profile': ['assets/953b6e6e3321.jpeg', 'assets/3bde199948d7.jpeg', 'assets/337694ea65bb.jpeg', 'assets/3530f18fbe67.jpeg', 'assets/031971e97b99.jpeg', 'assets/aa660fcc0838.jpeg', 'assets/9a103f4dc63a.jpeg', 'assets/d124b7696853.jpeg', 'assets/b5b715ba2f83.jpeg', 'assets/b0a25a82e3a5.jpeg', 'assets/d1c45bad55cf.jpeg', 'assets/0f55913644a8.jpeg', 'assets/2bc58daaa621.jpeg', 'assets/a59d994c48e7.jpeg', 'assets/af8b7f03a82c.jpeg', 'assets/f4477becd820.jpeg', 'assets/309d97a65e51.jpeg', 'assets/779cbb5701fa.jpeg', 'assets/ab597fb7036c.jpeg', 'assets/9a485dc0e990.jpeg', 'assets/1d5442842c7a.jpeg', 'assets/ce63c2a68fb1.jpeg', 'assets/31b29de222ed.jpeg', 'assets/d356a2b36d6e.jpeg', 'assets/a20214d701fa.jpeg', 'assets/f1f3ca9441bb.jpeg', 'assets/14c0676d806f.jpeg', 'assets/d6bbafe03abf.jpeg', 'assets/4a1b9c8fa8ed.jpeg', 'assets/41f9b85af7bc.jpeg', 'assets/33247943c2b8.jpeg', 'assets/134f22f2a2b2.jpeg', 'assets/3915363a41a3.jpeg', 'assets/639e7d7e2971.jpeg', 'assets/ea6c238d86c7.jpeg', 'assets/cf19d5eb8e14.jpeg', 'assets/1e0536d44147.jpeg', 'assets/e88a6ef75a4d.jpeg', 'assets/9de99b9fcd3b.jpeg', 'assets/89d411669c18.jpeg', 'assets/d52904cb0d51.jpeg', 'assets/e50e00942ab0.jpeg', 'assets/cb0412e1bf51.jpeg', 'assets/519c713bc220.jpeg', 'assets/e0f4afe9489c.jpeg', 'assets/cb2451bc7011.jpeg', 'assets/2381d927d27d.jpeg', 'assets/ce956fbb20cd.jpeg', 'assets/cbab19f8d108.jpeg', 'assets/981fcfa3c336.jpeg', 'assets/c008e4a8dd08.jpeg', 'assets/6ba449e79eb1.jpeg', 'assets/e53c256cbad7.jpeg'],
     'think-company-profile': ['assets/2644554904e6.jpeg', 'assets/fc0f7db35e49.webp', 'assets/660ac67eaf91.webp', 'assets/a35f1bbf0aeb.webp', 'assets/39ebc0377e32.webp', 'assets/3a47b3539f4d.webp', 'assets/19f31fb13c10.webp', 'assets/c17bd6672d10.webp', 'assets/bf5668ac45a2.webp', 'assets/f6d5903b6236.webp', 'assets/81ca975dd4da.webp', 'assets/5c57b667650c.webp', 'assets/0063fa223e66.webp', 'assets/9c3db8cf2707.webp', 'assets/94c8d2e8d138.webp', 'assets/73fea3b6a92a.webp', 'assets/90bd3c5e0355.webp', 'assets/6495163a5b5c.webp', 'assets/0c486ef75edc.webp', 'assets/25a21e18c8ac.webp', 'assets/95c348c716fa.webp', 'assets/9a8bedb5cbf2.webp', 'assets/21033bde7305.webp', 'assets/2a28b6999a5f.webp', 'assets/0bf86dc7e4bb.webp', 'assets/f3e7ab420cfc.webp', 'assets/7d6848081957.webp'],
     luppo:        ['assets/b185e25feb58.jpeg', 'assets/d98e8d037368.webp', 'assets/809091aa15c9.webp', 'assets/04eb8daea869.webp', 'assets/7570fff9b339.webp', 'assets/8cd39c28315a.webp', 'assets/289c5093a950.webp'],
     nabd:         ['assets/8142bec783ca.webp', 'assets/fb5280f937f4.webp', 'assets/f438a4cd8e59.webp', 'assets/61e5d711da11.webp', 'assets/16f4ac09a64a.webp', 'assets/1dfa59030708.webp', 'assets/1a3a2e51534f.webp', 'assets/6518cca3d536.webp', 'assets/e209619e8d29.webp', 'assets/c37f603e3f66.webp', 'assets/37a8ed842344.webp', 'assets/78a6e466042e.webp', 'assets/4347e05648fe.webp'],
@@ -3234,6 +3279,13 @@
     // gallery still at that index. On the project page it also
     // plays by itself, muted and looping (GALLERY_AUTOPLAY).
     'think-company-profile': ['assets/videos/v-3398400d06a4.mp4'],
+    // The Al-Khalil Company Portfolio film: the same treatment —
+    // a single self-hosted page-flip clip as the alk-company-profile
+    // gallery's first item, its poster frame
+    // (alk-profile-poster.jpg, the deck's cover slide) being the
+    // gallery still at that index. On the project page it also
+    // plays by itself, muted and looping (GALLERY_AUTOPLAY).
+    'alk-company-profile': ['assets/videos/v-d38811e63f54.mp4'],
     // The Enhance brand-guideline film: the same treatment — a
     // single self-hosted page-flip clip as the guideline gallery's
     // first item, its poster frame (enhance-poster.jpg, the
@@ -3278,7 +3330,7 @@
   // gallery the same way.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, samsonite: true, 'think-company-profile': true, kaas: true, guideline: true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, samsonite: true, 'think-company-profile': true, 'alk-company-profile': true, kaas: true, guideline: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -3855,6 +3907,7 @@
       pvView.classList.toggle('is-samsonite', pvSlug === 'samsonite');
       pvView.classList.toggle('is-think', pvSlug === 'think');
       pvView.classList.toggle('is-think-profile', pvSlug === 'think-company-profile');
+      pvView.classList.toggle('is-alk-company-profile', pvSlug === 'alk-company-profile');
       pvView.classList.toggle('is-kaas', pvSlug === 'kaas');
       pvView.classList.toggle('is-guideline', pvSlug === 'guideline');
       pvInPage = !!inPage;
@@ -4006,7 +4059,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-alk-company-profile'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -4547,6 +4600,7 @@
     canon: { title:'كانون — كاميرات مراقبة ذكية', tags:['سوشيال ميديا','حملة إعلانية','تصميمات إعلانية'], paras:['حملة إعلانية على السوشيال ميديا لكاميرات مراقبة Canon، مبنية على وعد واحد: رؤية بلا حدود وحماية دائمة. أربع تصميمات رئيسية تجمع مشاهد ليلية سينمائية مع عناوين عربية جريئة — متابعة المنزل من الهاتف، حماية مع كل اتجاه، تغطية مستمرة للمنازل والأعمال، وكاميرات تتحرك مع كل تفصيلة. لوحة ليلية زرقاء موحدة مع رسومات درع مضيئة تربط السلسلة كلها في كل التصميمات.'] },
     solvia: { title:'سولفيا', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['حملة صيفية | المفهوم الإبداعي والإخراج الفني. سولفيا هي حملة واقٍ شمسي مستوحاة من الصيف، تحوّل الحماية اليومية من الشمس إلى تجربة نمط حياة مرغوبة. يدور المفهوم الإبداعي حول حرية الاستمتاع باللحظات المشمسة، جامعًا بين طاقة الصيف ورقيّ الإجازات الساحلية الفاخرة. يتميّز التوجّه البصري بلوحة ألوان نابضة من البرتقالي المشمس والأزرق المحيطي والدرجات المحايدة الدافئة.'] },
     think: { title:'THINK — كاروسيل استشارات أعمال', tags:['سوشيال ميديا','كاروسيل','محتوى شركات'], paras:['سلسلة كاروسيل سوشيال ميديا من ستة تصميمات لشركة THINK للاستشارات، تحوّل أفكارًا في الاستراتيجية والتسويق والأفراد وسلاسل الإمداد والكفاءة إلى تصميمات واضحة وسريعة القراءة. نظام بصري موحّد بالكحلي والبرتقالي مع خطوط جريئة وتكوينات تعتمد على الصور يجعل كل تصميم معروفًا كجزء من سلسلة واحدة.'] },
+    'alk-company-profile': { title:'الخليل للمقاولات — بروفايل الشركة', tags:['Company Profile','Presentation','Construction'], paras:['بروفايل شركة من 52 صفحة لشركة الخليل للمقاولات (ALK)، شركة مقاولات مصرية تعمل منذ 2016. يعرض الملف نبذة عن الشركة ورسالتها وقيمها ونطاق خدماتها، ثم يستعرض مشاريعها — تجهيزات فروع بنك الإسكندرية، والملاعب الرياضية ومضامير ألعاب القوى، وأعمال اللاندسكيب والأخشاب، والهياكل المعدنية ومنها مشروع تطوير حديقة حيوان الجيزة، ورصف الطرق، وحمامات السباحة — ويختتم بجدار العملاء. نظام لوني من الأخضر الداكن والبرونزي يحمل شعار ALK عبر كل الصفحات.'] },
     'think-company-profile': { title:'THINK — الملف التعريفي للشركة 2026–2027', tags:['بريزنتيشن','ملف تعريفي','محتوى شركات'], paras:['عرض تقديمي للملف التعريفي لشركة THINK للاستشارات (2026–2027) من 26 شريحة، يقدّم قصة الشركة وقيمها وخدماتها وقطاعاتها وأبرز مشاريعها مع عملاء من الجهات الحكومية والقطاع الخاص في السعودية. نظام بصري نظيف بالكحلي والبرتقالي مع خطوط جريئة وصور كاملة من الرياض يجعل كل شريحة واثقة ومنظمة وسهلة القراءة.'] },
     luppo: { title:'لوبو دريم', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['مفهوم حملة من ثلاثة إعلانات لشوكولاتة «دريم بار» من لوبو، مبني على فكرة «الحلم هو أن تأكل». يحوّل كل إعلان هذا الوعد إلى مشهد: القضمة الأولى، وموجة من الشوكولاتة، وسلّم تحت سكبة كراميل، وتربطها جميعًا منظومة بصرية واحدة بالبنفسجي والذهبي.', '<b>الدور:</b> المفهوم · الإخراج الفني · التصميم'] },
     nabd: { title:'عيادة نبض', tags:['هوية بصرية','رعاية صحية','هوية بصرية'], paras:['صمّمت هوية بصرية لـ«نبض» تعكس روح رعاية صحية عصرية بأسلوب نظيف يبني الثقة ويترك انطباعًا قويًا. الهوية متّسقة عبر جميع نقاط التواصل، من المطبوعات إلى التطبيق، لتقدّم تجربة موحّدة تعكس الجودة والاحترافية.'] },
