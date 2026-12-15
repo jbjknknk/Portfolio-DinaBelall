@@ -2186,15 +2186,19 @@
      counter as a mint pill in a stage corner, and the thumbnails
      are numbered rounded squares — a vertical rail beside the
      stage on desktop, a strip under it on phone. Media still
-     shows complete and never cropped; no shine crosses it. */
-  .project-view{padding:92px 0 64px}
-  .pv-wrap{max-width:1020px}
+     shows complete and never cropped; no shine crosses it. The
+     sheet is media-first: it runs nearly edge to edge, the
+     heading and meta stay compact, and the thumbnail rail is
+     slim, so the design itself takes the largest possible share
+     of the sheet on phone and laptop alike. */
+  .project-view{padding:78px 0 44px}
+  .pv-wrap{width:min(1480px,100%);max-width:none;padding:0 clamp(10px,1.5vw,24px)}
   .pv-sheet{
     position:relative;overflow:hidden;
     background:linear-gradient(165deg,rgba(13,54,46,.94) 0%,#04120e 52%,#030a08 100%);
-    border:1px solid rgba(33,150,127,.42);border-radius:34px 14px 34px 14px;
+    border:1px solid rgba(33,150,127,.42);border-radius:30px 12px 30px 12px;
     box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
-    padding:clamp(20px,4vw,40px);
+    padding:18px clamp(12px,1.8vw,26px) 24px;
     animation:pvSheetIn .45s cubic-bezier(.22,.61,.21,1);
   }
   .pv-sheet::before{
@@ -2204,11 +2208,11 @@
   html[dir="rtl"] .pv-sheet::before{background:linear-gradient(-90deg,var(--teal-bright),rgba(33,150,127,.25) 55%,transparent)}
   @keyframes pvSheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){.pv-sheet{animation:none}}
-  .pv-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .pv-eyebrow{display:flex;align-items:center;gap:11px;min-width:0;margin:0}
-  .pv-eyebrow-rule{width:36px;height:3px;flex:none;border-radius:2px;background:var(--teal-bright)}
-  .pv-cat{margin:0;color:#57c7ab;font-size:12.5px;line-height:1.45}
-  .pv-top-actions{display:flex;align-items:center;gap:10px;flex:none}
+  .pv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .pv-eyebrow{display:flex;align-items:center;gap:9px;min-width:0;margin:0}
+  .pv-eyebrow-rule{width:30px;height:3px;flex:none;border-radius:2px;background:var(--teal-bright)}
+  .pv-cat{margin:0;color:#57c7ab;font-size:12px;line-height:1.4}
+  .pv-top-actions{display:flex;align-items:center;gap:8px;flex:none}
   .pv-top-actions .like-btn{
     margin-top:0;color:#fff;background:rgba(4,18,14,.72);
     border-color:rgba(255,255,255,.24);
@@ -2216,7 +2220,7 @@
   .pv-top-actions .like-btn.liked{background:rgba(30,138,115,.92);border-color:var(--teal-bright);color:#fff}
   .pv-top-actions .like-btn.liked svg{fill:#fff;stroke:#fff}
   .pv-close{
-    width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+    width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;
     background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.24);color:#fff;
     text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease;
   }
@@ -2225,36 +2229,36 @@
   .pv-close:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
   /* Title block with her calligraphy signature beside it */
   .pv-head{
-    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px;margin-top:26px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;margin-top:14px;
   }
-  .pv-title{font-size:clamp(32px,5.6vw,50px);margin:0}
-  .pv-tagline{margin:9px 0 0;color:#b9c6c0;font-size:17px;font-weight:600;line-height:1.5}
+  .pv-title{font-size:clamp(30px,3.6vw,44px);line-height:1.12;margin:0}
+  .pv-tagline{margin:5px 0 0;color:#b9c6c0;font-size:15.5px;font-weight:600;line-height:1.45}
   .pv-signature{
-    width:clamp(150px,22vw,215px);height:auto;display:block;opacity:.96;
+    width:clamp(118px,14vw,176px);height:auto;display:block;opacity:.96;
     filter:drop-shadow(0 4px 14px rgba(33,150,127,.35));
   }
   /* Meta as a wrapping row of mint chips */
-  .pv-meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+  .pv-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
   .pv-meta-row{
-    display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
+    display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;
     background:rgba(30,138,115,.13);border:1px solid rgba(33,150,127,.42);
   }
   .pv-meta-row dt{
-    color:#57c7ab;font-size:11px;font-weight:800;letter-spacing:.12em;
+    color:#57c7ab;font-size:10.5px;font-weight:800;letter-spacing:.11em;
     text-transform:uppercase;line-height:1.3;white-space:nowrap;
   }
-  html[dir="rtl"] .pv-meta-row dt{letter-spacing:0;font-size:12.5px}
-  .pv-meta-row dd{margin:0;color:var(--text);font-size:14.5px;font-weight:700;line-height:1.4;min-width:0}
-  .pv-meta-field{flex:1 1 280px;border-radius:22px}
-  .pv-meta-row .pv-tags{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+  html[dir="rtl"] .pv-meta-row dt{letter-spacing:0;font-size:12px}
+  .pv-meta-row dd{margin:0;color:var(--text);font-size:13.5px;font-weight:700;line-height:1.35;min-width:0}
+  .pv-meta-field{flex:1 1 260px;border-radius:18px}
+  .pv-meta-row .pv-tags{margin:0;display:flex;flex-wrap:wrap;gap:5px}
   .pv-meta-row .pv-tags span{
     background:rgba(255,255,255,.07);border-color:rgba(33,150,127,.35);color:#d9f2ea;
-    font-size:12px;padding:4px 10px;min-height:25px;
+    font-size:11.5px;padding:3px 8px;min-height:23px;
   }
   /* Stage + thumbnail rail */
-  .pv-media{display:block;margin-top:24px}
+  .pv-media{display:block;margin-top:16px}
   .pv-stage-frame{
-    position:relative;padding:10px;border-radius:26px;
+    position:relative;padding:6px;border-radius:24px;
     border:1px solid rgba(33,150,127,.45);
     background:linear-gradient(180deg,rgba(30,138,115,.14),rgba(4,18,14,.35));
   }
@@ -2264,17 +2268,17 @@
   .pv-stage-frame::before{
     top:-2px;inset-inline-start:-2px;
     border-top:3px solid var(--teal-bright);border-inline-start:3px solid var(--teal-bright);
-    border-start-start-radius:26px;
+    border-start-start-radius:24px;
   }
   .pv-stage-frame::after{
     bottom:-2px;inset-inline-end:-2px;
     border-bottom:3px solid var(--teal-bright);border-inline-end:3px solid var(--teal-bright);
-    border-end-end-radius:26px;
+    border-end-end-radius:24px;
   }
   #projectView[class] .pv-stage{
     width:100%;min-height:0;margin:0 auto;isolation:isolate;
     background:linear-gradient(180deg,#0a2e24 0%,#04120e 78%);
-    border:1px solid rgba(87,199,171,.55);border-radius:18px;
+    border:1px solid rgba(87,199,171,.55);border-radius:17px;
     box-shadow:inset 0 0 0 1px rgba(4,18,14,.65);
   }
   #projectView .pv-stage::before{
@@ -2284,7 +2288,7 @@
   }
   #projectView .pv-stage>img#pvImg{
     position:relative;z-index:1;width:auto;height:auto;max-width:100%;
-    max-height:min(72svh,760px);object-fit:contain;
+    max-height:min(86svh,940px);object-fit:contain;
   }
   #projectView .pv-stage>img#pvImg.pv-fade{animation:pvFade .45s ease}
   @keyframes pvFade{from{opacity:.25}to{opacity:1}}
@@ -2294,13 +2298,13 @@
      landscape decks and portrait campaign films alike show complete
      with no letterbox stage around them. */
   #projectView[class] .pv-stage.playing{
-    width:min(100%,calc(72svh * var(--pv-arn,1.7778)));
+    width:min(100%,calc(86svh * var(--pv-arn,1.7778)));
     height:auto;min-height:0;aspect-ratio:var(--pv-ar,16 / 9);
   }
   #projectView .pv-stage.playing>img{display:none}
   /* Segmented progress overlaid on the stage: one segment per item */
   .pv-progress{
-    position:absolute;top:12px;inset-inline:14px;z-index:6;
+    position:absolute;top:10px;inset-inline:12px;z-index:6;
     display:flex;gap:4px;pointer-events:none;
   }
   .pv-progress[hidden]{display:none}
@@ -2312,7 +2316,7 @@
   .pv-progress.is-video .pv-seg i{background:rgba(87,199,171,.75)}
   /* Mint disc controls overlaid on the stage */
   .pv-ctl{
-    position:absolute;z-index:6;width:46px;height:46px;min-height:46px;flex:none;
+    position:absolute;z-index:6;width:44px;height:44px;min-height:44px;flex:none;
     border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;
     font-family:inherit;color:#fff;
     background:rgba(30,138,115,.86);border:1px solid rgba(255,255,255,.45);
@@ -2326,29 +2330,29 @@
   .pv-ctl:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .pv-ctl svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   html[dir="rtl"] .pv-ctl svg{transform:scaleX(-1)}
-  #pvPrev{inset-inline-start:12px;top:50%;transform:translateY(-50%)}
-  #pvNext{inset-inline-end:12px;top:50%;transform:translateY(-50%)}
+  #pvPrev{inset-inline-start:10px;top:50%;transform:translateY(-50%)}
+  #pvNext{inset-inline-end:10px;top:50%;transform:translateY(-50%)}
   #pvPrev:hover,#pvNext:hover{transform:translateY(-50%) scale(1.07)}
-  .pv-auto{inset-inline-start:12px;top:28px;width:40px;height:40px;min-height:40px}
+  .pv-auto{inset-inline-start:10px;top:24px;width:38px;height:38px;min-height:38px}
   .pv-auto svg{width:17px;height:17px;fill:currentColor;stroke:none}
   html[dir="rtl"] .pv-auto svg{transform:none}
   .pv-auto .icon-play{display:none}
   .pv-auto.is-paused .icon-play{display:block}
   .pv-auto.is-paused .icon-pause{display:none}
   .pv-counter{
-    position:absolute;z-index:6;top:28px;right:12px;
-    min-width:64px;text-align:center;padding:8px 13px;border-radius:999px;
+    position:absolute;z-index:6;top:24px;right:10px;
+    min-width:60px;text-align:center;padding:7px 11px;border-radius:999px;
     background:rgba(30,138,115,.9);border:1px solid rgba(255,255,255,.45);color:#fff;
     box-shadow:0 8px 22px rgba(0,0,0,.42);
     font-size:13.5px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;
     unicode-bidi:isolate;pointer-events:none;
   }
-  html[dir="rtl"] .pv-counter{right:auto;left:12px}
+  html[dir="rtl"] .pv-counter{right:auto;left:10px}
   .pv-counter[hidden]{display:none}
   /* Her logo as a small watermark in the stage corner (still only) */
   #projectView .pv-stage>img.pv-watermark{
-    position:absolute;z-index:4;bottom:12px;inset-inline-start:14px;
-    width:78px;height:auto;max-height:none;opacity:.82;pointer-events:none;
+    position:absolute;z-index:4;bottom:10px;inset-inline-start:12px;
+    width:68px;height:auto;max-height:none;opacity:.82;pointer-events:none;
     filter:drop-shadow(0 2px 8px rgba(0,0,0,.65));
   }
   #projectView .pv-stage.playing .pv-watermark{display:none}
@@ -2356,86 +2360,109 @@
      disc, the counter pill, the side arrows and the player's own
      native control bar along the bottom. */
   #projectView .stage-stop{
-    top:28px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);
+    top:24px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);
     width:38px;height:38px;min-height:38px;font-size:15px;
   }
   html[dir="rtl"] #projectView .stage-stop{left:50%;right:auto}
   /* Numbered rounded-square thumbnails */
   #projectView .pv-thumbs{
-    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:12px;margin-top:18px;
-    padding:8px 4px 14px;position:relative;scroll-snap-type:x proximity;
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:9px;margin-top:10px;
+    padding:6px 3px 10px;position:relative;scroll-snap-type:x proximity;
     -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--teal) transparent;
   }
   #projectView .pv-thumbs::-webkit-scrollbar{height:5px;width:5px}
   #projectView .pv-thumbs::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
   #projectView .pv-thumbs::-webkit-scrollbar-track{background:transparent}
   #projectView[class] .pv-thumbs button{
-    width:68px;height:68px;flex:none;border-radius:18px;scroll-snap-align:center;
+    width:58px;height:58px;flex:none;border-radius:15px;scroll-snap-align:center;
     background:#04120e;border:2px solid rgba(255,255,255,.12);opacity:.55;
     transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease;
   }
   #projectView .pv-thumbs button img{object-fit:contain}
   #projectView .pv-thumbs button.active{
-    border-color:var(--teal-bright);opacity:1;transform:translateY(-4px);
+    border-color:var(--teal-bright);opacity:1;transform:translateY(-3px);
     box-shadow:0 0 0 2px #04120e,0 0 0 4px var(--teal-bright),0 10px 22px rgba(0,0,0,.45);
   }
   #projectView .pv-thumbs button:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
   .pv-thumb-num{
-    position:absolute;bottom:5px;inset-inline-end:5px;z-index:2;pointer-events:none;
-    min-width:20px;padding:2px 5px;border-radius:99px;text-align:center;
+    position:absolute;bottom:4px;inset-inline-end:4px;z-index:2;pointer-events:none;
+    min-width:18px;padding:1px 5px;border-radius:99px;text-align:center;
     background:rgba(4,18,14,.78);color:#a9e6d4;
-    font-size:10px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;
+    font-size:9.5px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;
   }
   #projectView .pv-thumbs button.active .pv-thumb-num{background:var(--teal);color:#fff}
-  .pv-desc{max-width:none;margin-top:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
-  .pv-desc p{color:#c3cec9;font-size:16px;line-height:1.75;margin:0 0 12px}
+  .pv-desc{max-width:980px;margin-top:4px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
+  .pv-desc p{color:#c3cec9;font-size:15.5px;line-height:1.7;margin:0 0 10px}
   .pv-desc p:last-child{margin-bottom:0}
-  .pv-back-bottom{margin:30px 0 0}
+  .pv-back-bottom{margin:22px 0 0}
   /* Desktop: thumbnails become a vertical rail beside the stage */
   @media (min-width:861px){
     .pv-media{position:relative}
-    .pv-stage-frame{margin-inline-end:122px}
+    .pv-stage-frame{margin-inline-end:82px}
     .pv-media:has(.pv-thumbs[style*="none"]) .pv-stage-frame{margin-inline-end:0}
     #projectView .pv-thumbs{
-      position:absolute;top:0;bottom:0;inset-inline-end:0;width:104px;
+      position:absolute;top:0;bottom:0;inset-inline-end:0;width:76px;
       flex-direction:column;overflow-x:hidden;overflow-y:auto;margin-top:0;
-      padding:8px 10px;scroll-snap-type:y proximity;min-height:0;
+      padding:6px 8px;scroll-snap-type:y proximity;min-height:0;
     }
-    #projectView[class] .pv-thumbs button{width:82px;height:82px}
+    #projectView[class] .pv-thumbs button{width:60px;height:60px}
     #projectView .pv-thumbs button.active{transform:scale(1.04)}
   }
+  /* Tablet / small laptop: the thumbnail strip sits under the
+     stage, so the media band breaks out to the sheet's edges. */
+  @media (max-width:860px){
+    .pv-media{margin-inline:calc(-1 * clamp(12px,1.8vw,26px))}
+    .pv-stage-frame{padding:4px}
+    #projectView .pv-thumbs{padding-inline:12px}
+  }
   @media (max-width:640px){
-    .project-view{padding:84px 0 48px}
-    .pv-wrap{padding:0 12px}
-    .pv-sheet{border-radius:26px 12px 26px 12px;padding:20px 16px 24px}
-    .pv-eyebrow{gap:8px}
-    .pv-eyebrow-rule{width:24px}
-    .pv-cat{font-size:11px;letter-spacing:.1em}
+    .project-view{padding:72px 0 36px}
+    .pv-wrap{padding:0 6px}
+    .pv-sheet{border-radius:24px 10px 24px 10px;padding:14px 10px 18px}
+    .pv-eyebrow{gap:7px}
+    .pv-eyebrow-rule{width:22px}
+    .pv-cat{font-size:10.5px;letter-spacing:.1em}
     html[dir="rtl"] .pv-cat{letter-spacing:0}
-    .pv-top-actions{gap:8px}
-    .pv-top-actions .like-btn{padding:6px 10px;min-height:36px;font-size:12.5px}
-    .pv-close{width:40px;height:40px}
-    .pv-head{display:block;margin-top:18px}
-    .pv-signature{width:122px;margin:0 0 8px auto}
-    html[dir="rtl"] .pv-signature{margin:0 auto 8px 0}
-    .pv-tagline{font-size:15.5px}
-    .pv-meta{gap:8px;margin-top:18px}
-    .pv-meta-row{padding:8px 12px;gap:7px}
-    .pv-meta-row dd{font-size:13.5px}
-    .pv-meta-field{flex-basis:100%}
-    .pv-media{margin-top:20px}
-    .pv-stage-frame{padding:7px;border-radius:22px}
-    #projectView .pv-stage>img#pvImg{max-height:min(64svh,640px)}
-    #projectView[class] .pv-stage.playing{width:min(100%,calc(64svh * var(--pv-arn,1.7778)))}
-    .pv-ctl{width:40px;height:40px;min-height:40px;background:rgba(30,138,115,.8)}
-    #pvPrev{inset-inline-start:9px}
-    #pvNext{inset-inline-end:9px}
-    .pv-auto{width:36px;height:36px;min-height:36px;inset-inline-start:9px;top:26px}
-    .pv-counter{top:26px;right:9px;min-width:56px;padding:7px 11px;font-size:12.5px}
-    html[dir="rtl"] .pv-counter{right:auto;left:9px}
-    #projectView .pv-stage>img.pv-watermark{width:60px;bottom:10px;inset-inline-start:11px}
-    #projectView[class] .pv-thumbs button{width:62px;height:62px;border-radius:16px}
-    .pv-desc p{font-size:15px}
+    .pv-top-actions{gap:7px}
+    .pv-top-actions .like-btn{padding:5px 9px;min-height:34px;font-size:12px}
+    .pv-close{width:38px;height:38px}
+    .pv-head{grid-template-columns:minmax(0,1fr) 82px;gap:10px;margin-top:12px}
+    .pv-title{font-size:29px}
+    .pv-signature{width:82px;margin:0}
+    .pv-tagline{font-size:13.5px;margin-top:4px;line-height:1.4}
+    .pv-meta{gap:6px;margin-top:12px}
+    .pv-meta-row{padding:6px 9px;gap:6px}
+    .pv-meta-row dt{font-size:9.5px;letter-spacing:.08em}
+    html[dir="rtl"] .pv-meta-row dt{letter-spacing:0;font-size:11px}
+    .pv-meta-row dd{font-size:12.5px}
+    .pv-meta-field{flex-basis:100%;border-radius:16px}
+    .pv-meta-row .pv-tags span{font-size:10.5px;padding:2px 7px;min-height:21px}
+    .pv-media{margin-top:14px;margin-inline:-10px}
+    .pv-stage-frame{padding:4px;border-radius:20px}
+    .pv-stage-frame::before,.pv-stage-frame::after{width:28px;height:28px}
+    .pv-stage-frame::before{border-start-start-radius:20px}
+    .pv-stage-frame::after{border-end-end-radius:20px}
+    #projectView[class] .pv-stage{border-radius:15px}
+    #projectView .pv-stage>img#pvImg{max-height:min(78svh,760px)}
+    #projectView[class] .pv-stage.playing{width:min(100%,calc(78svh * var(--pv-arn,1.7778)))}
+    .pv-progress{top:9px;inset-inline:10px}
+    .pv-ctl{width:38px;height:38px;min-height:38px;background:rgba(30,138,115,.82)}
+    #pvPrev{inset-inline-start:8px}
+    #pvNext{inset-inline-end:8px}
+    .pv-auto{width:34px;height:34px;min-height:34px;inset-inline-start:8px;top:24px}
+    .pv-counter{top:24px;right:8px;min-width:52px;padding:6px 9px;font-size:12px}
+    html[dir="rtl"] .pv-counter{right:auto;left:8px}
+    #projectView .stage-stop{top:24px;width:34px;height:34px;min-height:34px;font-size:14px}
+    #projectView .pv-stage>img.pv-watermark{width:54px;bottom:8px;inset-inline-start:9px}
+    #projectView .pv-thumbs{gap:8px;margin-top:8px;padding:6px 10px 10px}
+    #projectView[class] .pv-thumbs button{width:52px;height:52px;border-radius:14px}
+    .pv-desc{padding-top:14px}
+    .pv-desc p{font-size:14.5px}
+  }
+  @media (max-width:380px){
+    .pv-head{grid-template-columns:minmax(0,1fr) 72px}
+    .pv-title{font-size:27px}
+    .pv-signature{width:72px}
   }
 </style>
 <meta property="og:image" content="https://portfolio.dinabelall.workers.dev/og-image.png">
