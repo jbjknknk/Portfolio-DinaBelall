@@ -2173,6 +2173,181 @@
     .hover-dots{top:50px;left:12px}
     html[dir="rtl"] .hover-dots{left:auto;right:12px}
   }
+
+  /* ---------- Project interior: sheet + slideshow stage ----------
+     The inside of a project, in the display system Dina chose from
+     her reference, carried in her own identity: a rounded sheet on
+     the dark-green gradient with mint accents, her Arabic logo and
+     the section label in the header opposite the Like pill and a
+     circular close button, title + tagline, meta rows (section,
+     media count, field, design), then ONE large stage showing a
+     single gallery item complete and never cropped — the still is
+     contain-fit at its natural aspect over a blurred backdrop of
+     itself, a film's frame takes the film's own aspect — with a
+     mint progress bar under it, prev / pause / counter / next
+     controls, and a horizontally scrolling thumbnail strip whose
+     active thumb carries a mint outline. The description sits
+     below the strip. Flex rows and the chevron flip mirror the
+     whole sheet in RTL; no shine ever crosses the stage. */
+  .project-view{padding:92px 0 64px}
+  .pv-wrap{max-width:980px}
+  .pv-sheet{
+    background:linear-gradient(165deg,rgba(13,54,46,.94) 0%,#04120e 52%,#030a08 100%);
+    border:1px solid rgba(33,150,127,.38);border-radius:28px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
+    padding:clamp(20px,4vw,40px);
+    animation:pvSheetIn .45s cubic-bezier(.22,.61,.21,1);
+  }
+  @keyframes pvSheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.pv-sheet{animation:none}}
+  .pv-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .pv-brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .pv-logo{
+    width:46px;height:46px;flex:none;border-radius:13px;overflow:hidden;
+    background:var(--teal);border:1px solid rgba(33,150,127,.5);
+  }
+  .pv-logo img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .pv-cat{margin:0;color:#57c7ab;font-size:12.5px;line-height:1.45}
+  .pv-top-actions{display:flex;align-items:center;gap:10px;flex:none}
+  .pv-top-actions .like-btn{
+    margin-top:0;color:#fff;background:rgba(4,18,14,.72);
+    border-color:rgba(255,255,255,.24);
+  }
+  .pv-top-actions .like-btn.liked{background:rgba(30,138,115,.92);border-color:var(--teal-bright);color:#fff}
+  .pv-top-actions .like-btn.liked svg{fill:#fff;stroke:#fff}
+  .pv-close{
+    width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.24);color:#fff;
+    text-decoration:none;transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .pv-close svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+  .pv-close:hover{background:var(--teal);border-color:var(--teal-bright);color:#fff}
+  .pv-close:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  .pv-title{font-size:clamp(32px,5.6vw,50px);margin-top:24px}
+  .pv-tagline{margin:9px 0 0;color:#b9c6c0;font-size:17px;font-weight:600;line-height:1.5}
+  .pv-rule{
+    height:1px;margin:22px 0 4px;
+    background:linear-gradient(90deg,var(--teal-bright),rgba(33,150,127,.12) 72%,transparent);
+  }
+  html[dir="rtl"] .pv-rule{background:linear-gradient(-90deg,var(--teal-bright),rgba(33,150,127,.12) 72%,transparent)}
+  .pv-meta{margin:0 0 6px}
+  .pv-meta-row{
+    display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;
+    padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .pv-meta-row dt{color:#57c7ab;font-size:14px;font-weight:800;line-height:1.45}
+  .pv-meta-row dd{margin:0;color:var(--text);font-size:15.5px;font-weight:600;line-height:1.55;min-width:0}
+  .pv-meta-row .pv-tags{margin:0}
+  .pv-meta-row .pv-tags span{
+    background:rgba(30,138,115,.14);border-color:rgba(33,150,127,.4);color:#d9f2ea;
+  }
+  /* Stage — full sheet width, the item complete at natural aspect */
+  #projectView[class] .pv-stage{
+    width:100%;min-height:0;margin:22px auto 0;isolation:isolate;
+    background:linear-gradient(180deg,#0a2e24 0%,#04120e 78%);
+    border:1px solid rgba(33,150,127,.34);border-radius:20px;
+  }
+  #projectView .pv-stage::before{
+    content:"";position:absolute;inset:-26px;z-index:0;pointer-events:none;
+    background-image:var(--pv-cover,none);background-size:cover;background-position:center;
+    filter:blur(24px) brightness(.46) saturate(1.15);transform:scale(1.04);
+  }
+  #projectView .pv-stage>img#pvImg{
+    position:relative;z-index:1;width:auto;height:auto;max-width:100%;
+    max-height:min(72svh,760px);object-fit:contain;
+  }
+  #projectView .pv-stage>img#pvImg.pv-fade{animation:pvFade .45s ease}
+  @keyframes pvFade{from{opacity:.25}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){#projectView .pv-stage>img#pvImg.pv-fade{animation:none}}
+  /* A playing film's frame takes the film's own aspect (the script
+     stamps --pv-ar / --pv-arn from the clip's real dimensions), so
+     landscape decks and portrait campaign films alike show complete
+     with no letterbox stage around them. */
+  #projectView[class] .pv-stage.playing{
+    width:min(100%,calc(72svh * var(--pv-arn,1.7778)));
+    height:auto;min-height:0;aspect-ratio:var(--pv-ar,16 / 9);
+  }
+  #projectView .pv-stage.playing>img{display:none}
+  .pv-progress{
+    height:3px;border-radius:2px;margin-top:14px;overflow:hidden;
+    background:rgba(255,255,255,.13);
+  }
+  .pv-progress[hidden]{display:none}
+  .pv-progress i{display:block;height:100%;width:0;border-radius:2px;background:var(--teal-bright)}
+  .pv-progress.is-video i{background:rgba(87,199,171,.55)}
+  .pv-controls{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+  }
+  .pv-controls[hidden]{display:none}
+  .pv-controls-mid{display:flex;align-items:center;gap:12px}
+  .pv-ctl{
+    width:46px;height:46px;min-height:46px;flex:none;border-radius:50%;cursor:pointer;
+    display:grid;place-items:center;padding:0;font-family:inherit;color:#fff;
+    background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.24);
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pv-ctl:hover{background:var(--teal);border-color:var(--teal-bright)}
+  .pv-ctl:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  .pv-ctl svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  html[dir="rtl"] .pv-ctl svg{transform:scaleX(-1)}
+  .pv-auto svg{fill:currentColor;stroke:none}
+  html[dir="rtl"] .pv-auto svg{transform:none}
+  .pv-auto .icon-play{display:none}
+  .pv-auto.is-paused .icon-play{display:block}
+  .pv-auto.is-paused .icon-pause{display:none}
+  .pv-counter{
+    min-width:78px;text-align:center;padding:10px 16px;border-radius:999px;
+    background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.18);color:#fff;
+    font-size:14.5px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;
+    unicode-bidi:isolate;
+  }
+  /* Thumbnail strip — one scrolling row, thumbs complete/no-crop */
+  #projectView .pv-thumbs{
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:10px;margin-top:16px;
+    padding:4px 2px 12px;position:relative;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--teal) transparent;
+  }
+  #projectView .pv-thumbs::-webkit-scrollbar{height:5px}
+  #projectView .pv-thumbs::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
+  #projectView .pv-thumbs::-webkit-scrollbar-track{background:transparent}
+  #projectView .pv-thumbs button{
+    border-radius:11px;scroll-snap-align:center;background:#04120e;
+    border:2px solid rgba(255,255,255,.1);opacity:.55;
+    transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  #projectView .pv-thumbs button img{object-fit:contain}
+  #projectView .pv-thumbs button.active{
+    border-color:var(--teal-bright);opacity:1;
+    box-shadow:0 0 0 2px rgba(33,150,127,.35),0 8px 20px rgba(0,0,0,.4);
+  }
+  #projectView .pv-thumbs button:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+  .pv-desc{max-width:none;margin-top:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
+  .pv-desc p{color:#c3cec9;font-size:16px;line-height:1.75;margin:0 0 12px}
+  .pv-desc p:last-child{margin-bottom:0}
+  .pv-back-bottom{margin:30px 0 0}
+  @media (max-width:640px){
+    .project-view{padding:84px 0 48px}
+    .pv-wrap{padding:0 12px}
+    .pv-sheet{border-radius:24px;padding:20px 16px 24px}
+    .pv-logo{width:40px;height:40px;border-radius:11px}
+    .pv-brand{gap:9px}
+    .pv-cat{font-size:11px;letter-spacing:.1em}
+    html[dir="rtl"] .pv-cat{letter-spacing:0}
+    .pv-top-actions{gap:8px}
+    .pv-top-actions .like-btn{padding:6px 10px;min-height:36px;font-size:12.5px}
+    .pv-close{width:40px;height:40px}
+    .pv-title{margin-top:18px}
+    .pv-tagline{font-size:15.5px}
+    .pv-meta-row{grid-template-columns:104px 1fr;gap:12px;padding:11px 0}
+    .pv-meta-row dt{font-size:13px}
+    .pv-meta-row dd{font-size:14.5px}
+    #projectView .pv-stage>img#pvImg{max-height:min(64svh,640px)}
+    #projectView[class] .pv-stage.playing{width:min(100%,calc(64svh * var(--pv-arn,1.7778)))}
+    .pv-ctl{width:44px;height:44px;min-height:44px}
+    .pv-counter{min-width:70px;padding:9px 13px;font-size:13.5px}
+    .pv-desc p{font-size:15px}
+  }
 </style>
 <meta property="og:image" content="https://portfolio.dinabelall.workers.dev/og-image.png">
 <meta property="og:url" content="https://portfolio.dinabelall.workers.dev/">
@@ -2229,34 +2404,61 @@
 
 <!-- DEDICATED PROJECT PAGE — hidden on the portfolio itself; shown when
      a cover image is clicked or the page is opened with ?project=<slug>.
-     Populated by the script from the project's card data and its full
-     gallery. -->
+     The project interior is a rounded sheet in the site's dark-green /
+     mint identity: logo + section label and Like / close in the header,
+     title and tagline, a meta block (section, media count, field,
+     design), then one large stage showing a single gallery item at a
+     time — images auto-advance with a mint progress bar, a video item
+     pauses the slideshow — with prev / pause / counter / next controls
+     and a scrolling thumbnail strip under it. The description sits
+     below the strip. Populated by the script from the project's card
+     data and its full gallery; routing and Back behaviour are the
+     project page's own, exactly as before. -->
 <div class="project-view" id="projectView" hidden>
-  <div class="wrap">
-    <a class="pv-back pv-back-link" id="pvBack" href="#"><i class="pv-arrow" aria-hidden="true">←</i><span id="pvBackText">Back to Portfolio</span></a>
-    <p class="pv-cat" id="pvCat"></p>
-    <h1 class="pv-title" id="pvTitle"></h1>
-    <div class="work-tags pv-tags" id="pvTags"></div>
-    <div class="pv-like-row">
-      <button class="like-btn" type="button" id="pvLike" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+  <div class="wrap pv-wrap">
+    <div class="pv-sheet">
+      <div class="pv-top">
+        <div class="pv-brand">
+          <span class="pv-logo" aria-hidden="true"><img src="assets/b8d40bd8be7e.webp" alt="" decoding="async" /></span>
+          <p class="pv-cat" id="pvCat"></p>
+        </div>
+        <div class="pv-top-actions">
+          <button class="like-btn" type="button" id="pvLike" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <a class="pv-close pv-back-link" id="pvBack" href="#" aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+        </div>
+      </div>
+      <h1 class="pv-title" id="pvTitle"></h1>
+      <p class="pv-tagline" id="pvTagline"></p>
+      <div class="pv-rule" aria-hidden="true"></div>
+      <dl class="pv-meta">
+        <div class="pv-meta-row"><dt id="pvMetaSectionLabel">Section</dt><dd id="pvMetaSection"></dd></div>
+        <div class="pv-meta-row"><dt id="pvMetaCountLabel">Media count</dt><dd id="pvMetaCount"></dd></div>
+        <div class="pv-meta-row"><dt id="pvMetaFieldLabel">Field</dt><dd><div class="work-tags pv-tags" id="pvTags"></div></dd></div>
+        <div class="pv-meta-row"><dt id="pvMetaDesignLabel">Design</dt><dd>Dina Belall Higazy</dd></div>
+      </dl>
+      <div class="gallery-stage pv-stage">
+        <img width="1200" height="674" decoding="async" id="pvImg" src="assets/f15d4e7862ff.webp" alt="" />
+        <video class="stage-video" id="pvPlayer" controls playsinline preload="none" hidden></video>
+        <button class="stage-play" id="pvPlay" type="button" hidden aria-label="Play this video"><span aria-hidden="true">▶</span></button>
+        <button class="stage-stop" id="pvStop" type="button" hidden aria-label="Stop the video">✕</button>
+      </div>
+      <div class="pv-progress" id="pvProgress" aria-hidden="true"><i id="pvProgressBar"></i></div>
+      <div class="pv-controls" id="pvControls">
+        <button class="pv-ctl" id="pvPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+        <div class="pv-controls-mid">
+          <button class="pv-ctl pv-auto" id="pvAutoToggle" type="button" aria-pressed="true" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1.2"/><rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1.2"/><path class="icon-play" d="M8 5.2v13.6L19 12z"/></svg></button>
+          <span class="pv-counter" id="pvCounter" dir="ltr">1 / 1</span>
+        </div>
+        <button class="pv-ctl" id="pvNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      </div>
+      <p class="stage-fallback" id="pvFallback" hidden><a id="pvFallbackLink" href="#" target="_blank" rel="noopener">Watch on TikTok ↗</a></p>
+      <div class="gallery-thumbs pv-thumbs" id="pvThumbs"></div>
+      <div class="pv-desc" id="pvDesc"></div>
+      <div class="gallery-video" id="pvVideo" hidden>
+        <a class="btn btn-teal" id="pvVideoLink" href="#" target="_blank" rel="noopener">Watch the project video ↗</a>
+      </div>
+      <a class="pv-back pv-back-bottom pv-back-link" href="#"><i class="pv-arrow" aria-hidden="true">←</i><span class="pv-back-text-2">Back to Portfolio</span></a>
     </div>
-    <div class="pv-desc" id="pvDesc"></div>
-    <div class="gallery-stage pv-stage">
-      <img width="1200" height="674" decoding="async" id="pvImg" src="assets/f15d4e7862ff.webp" alt="" />
-      <video class="stage-video" id="pvPlayer" controls playsinline preload="none" hidden></video>
-      <button class="stage-play" id="pvPlay" type="button" hidden aria-label="Play this sketch video"><span aria-hidden="true">▶</span></button>
-      <button class="stage-stop" id="pvStop" type="button" hidden aria-label="Stop the video">✕</button>
-      <button class="gallery-nav prev" id="pvPrev" type="button" aria-label="Previous image">‹</button>
-      <button class="gallery-nav next" id="pvNext" type="button" aria-label="Next image">›</button>
-    </div>
-    <p class="stage-fallback" id="pvFallback" hidden><a id="pvFallbackLink" href="#" target="_blank" rel="noopener">Watch on TikTok ↗</a></p>
-    <div class="gallery-thumbs" id="pvThumbs"></div>
-    <h2 class="pv-gallery-title" id="pvGalleryTitle">Project Gallery</h2>
-    <div class="pv-grid" id="pvGrid"></div>
-    <div class="gallery-video" id="pvVideo" hidden>
-      <a class="btn btn-teal" id="pvVideoLink" href="#" target="_blank" rel="noopener">Watch the project video ↗</a>
-    </div>
-    <a class="pv-back pv-back-bottom pv-back-link" href="#"><i class="pv-arrow" aria-hidden="true">←</i><span class="pv-back-text-2">Back to Portfolio</span></a>
   </div>
 </div>
 
@@ -4032,9 +4234,11 @@
   }, { passive: true });
   // ---------- Dedicated project page (?project=<slug>) ----------
   // The project's standalone page: the portfolio sections are hidden
-  // (body.pv-mode CSS) and only the project view shows — big title,
-  // tags, description, a stage viewer and the project's full image
-  // gallery, with back links that return to the portfolio.
+  // (body.pv-mode CSS) and only the project view shows — the sheet
+  // interior: header with logo, section, Like and close, title and
+  // tagline, meta rows, one auto-advancing stage with progress,
+  // controls and a thumbnail strip, and the description below, with
+  // close / back links that return to the portfolio.
   // It is reached two ways, both rendering through showProject():
   //  1. A cover-image click opens it IN THIS SAME TAB
   //     (openProjectInPage): the view is filled and shown in place and
@@ -4061,6 +4265,93 @@
   var pvStopBtn = document.getElementById('pvStop');
   var pvFallback = document.getElementById('pvFallback');
   var pvFallbackLink = document.getElementById('pvFallbackLink');
+  var pvCounterEl = document.getElementById('pvCounter');
+  var pvControlsEl = document.getElementById('pvControls');
+  var pvProgressEl = document.getElementById('pvProgress');
+  var pvProgressBar = document.getElementById('pvProgressBar');
+  var pvAutoBtn = document.getElementById('pvAutoToggle');
+  // Slideshow: still images advance on their own every few seconds
+  // with the mint progress bar filling under the stage; landing on
+  // a video item pauses the show there (the film is watched, never
+  // advanced past), the pause button holds it, and reduced-motion
+  // visitors start paused until they press play themselves.
+  var PV_AUTO_MS = 3500;
+  var pvAutoOn = !reduceMotion;
+  var pvAutoTimer = null;
+  var pvAutoRemaining = PV_AUTO_MS;
+  var pvAutoLast = 0;
+  function pvIsVideoItem(i) {
+    var vids = GALLERY_VIDEOS[pvCurrent];
+    return !!(vids && vids[i]);
+  }
+  function pvRenderAutoBtn() {
+    if (!pvAutoBtn) return;
+    pvAutoBtn.classList.toggle('is-paused', !pvAutoOn);
+    pvAutoBtn.setAttribute('aria-pressed', pvAutoOn ? 'true' : 'false');
+    var ar = document.documentElement.lang === 'ar';
+    pvAutoBtn.setAttribute('aria-label', pvAutoOn
+      ? (ar ? 'إيقاف العرض التلقائي' : 'Pause slideshow')
+      : (ar ? 'تشغيل العرض التلقائي' : 'Play slideshow'));
+  }
+  function pvUpdateProgress() {
+    if (!pvProgressBar || !pvProgressEl) return;
+    var onVideo = pvIsVideoItem(pvIndex);
+    pvProgressEl.classList.toggle('is-video', onVideo);
+    pvProgressBar.style.width = onVideo
+      ? '100%'
+      : Math.max(0, Math.min(100, (1 - pvAutoRemaining / PV_AUTO_MS) * 100)) + '%';
+  }
+  function pvResetAuto() {
+    pvAutoRemaining = PV_AUTO_MS;
+    pvAutoLast = (window.performance && performance.now) ? performance.now() : Date.now();
+    pvUpdateProgress();
+  }
+  function pvAutoTick() {
+    var now = (window.performance && performance.now) ? performance.now() : Date.now();
+    var dt = now - pvAutoLast;
+    pvAutoLast = now;
+    if (!pvCurrent || !pvAutoOn || pvImgs.length < 2 || pvIsVideoItem(pvIndex) || document.hidden) return;
+    pvAutoRemaining -= dt;
+    if (pvAutoRemaining <= 0) {
+      pvShow(pvIndex + 1);
+      return;
+    }
+    pvUpdateProgress();
+  }
+  function pvStartAutoTimer() {
+    if (pvAutoTimer) return;
+    pvAutoLast = (window.performance && performance.now) ? performance.now() : Date.now();
+    pvAutoTimer = setInterval(pvAutoTick, 50);
+  }
+  function pvStopAutoTimer() {
+    if (pvAutoTimer) { clearInterval(pvAutoTimer); pvAutoTimer = null; }
+  }
+  // Keep the active thumbnail centred in its strip by scrolling the
+  // strip itself (never the page), in either direction of writing.
+  function pvScrollThumb() {
+    var th = pvThumbsEl.children[pvIndex];
+    if (!th || !pvThumbsEl.clientWidth) return;
+    var stripRect = pvThumbsEl.getBoundingClientRect();
+    var thRect = th.getBoundingClientRect();
+    var delta = (thRect.left + thRect.width / 2) - (stripRect.left + stripRect.width / 2);
+    if (Math.abs(delta) < 2) return;
+    try {
+      pvThumbsEl.scrollTo({ left: pvThumbsEl.scrollLeft + delta, behavior: reduceMotion ? 'auto' : 'smooth' });
+    } catch (e) {
+      pvThumbsEl.scrollLeft += delta;
+    }
+  }
+  // A playing film's stage frame takes the clip's own aspect ratio
+  // as soon as its dimensions are known, so no film is cropped or
+  // letterboxed inside a frame of the wrong shape.
+  if (pvPlayer) {
+    pvPlayer.addEventListener('loadedmetadata', function() {
+      if (pvPlayer.videoWidth && pvPlayer.videoHeight) {
+        pvStage.style.setProperty('--pv-ar', pvPlayer.videoWidth + ' / ' + pvPlayer.videoHeight);
+        pvStage.style.setProperty('--pv-arn', String(pvPlayer.videoWidth / pvPlayer.videoHeight));
+      }
+    });
+  }
   // Back to the still thumbnail: pause the player and clear its src
   // (which also stops its sound) and restore the play button for
   // this item.
@@ -4088,8 +4379,21 @@
     pvStage.classList.remove('playing');
     if (pvStopBtn) pvStopBtn.hidden = true;
     pvImgEl.src = pvImgs[pvIndex];
+    // The stage backdrop is a blurred copy of the current item, so a
+    // portrait still or a landscape slide sits complete on its own
+    // colours instead of being cropped to fill the frame.
+    pvStage.style.setProperty('--pv-cover', 'url("' + pvImgs[pvIndex] + '")');
+    pvImgEl.classList.remove('pv-fade');
+    void pvImgEl.offsetWidth;
+    pvImgEl.classList.add('pv-fade');
     var pvT = document.getElementById('pvTitle').textContent;
     pvImgEl.alt = pvT + ' — image ' + (pvIndex + 1) + ' of ' + pvImgs.length;
+    if (pvCounterEl) pvCounterEl.textContent = (pvIndex + 1) + ' / ' + pvImgs.length;
+    // Preload the neighbours so stepping and auto-advance feel instant
+    [pvIndex + 1, pvIndex - 1].forEach(function(n) {
+      var p = new Image();
+      p.src = pvImgs[(n + pvImgs.length) % pvImgs.length];
+    });
     // Stage play button + TikTok fallback link: shown only when this
     // image is one of the sketch videos
     var pvLinks = GALLERY_LINKS[pvCurrent];
@@ -4104,8 +4408,16 @@
     var multi = pvImgs.length > 1;
     document.getElementById('pvPrev').hidden = !multi;
     document.getElementById('pvNext').hidden = !multi;
+    if (pvControlsEl) pvControlsEl.hidden = !multi;
+    if (pvProgressEl) pvProgressEl.hidden = !multi;
     var th = pvThumbsEl.children;
     for (var t = 0; t < th.length; t++) th[t].classList.toggle('active', t === pvIndex);
+    pvScrollThumb();
+    // Every arrival — tap, swipe, arrow, thumbnail or the show
+    // itself — restarts the progress bar for the new item; on a
+    // video item the bar rests full while the slideshow waits.
+    pvResetAuto();
+    pvRenderAutoBtn();
     // A lead gallery film (Karka's brand film, Al Rehab's
     // screen-scroll film, SOLVIA's match-cut film, Luppo's
     // full-screen overlap film) plays by itself
@@ -4158,6 +4470,8 @@
       document.title = pvTitle + ' — Dina Belall Higazy';
       document.getElementById('pvTitle').textContent = pvTitle;
       document.getElementById('pvCat').textContent = pvCard.querySelector('.work-cat') ? pvCard.querySelector('.work-cat').textContent : '';
+      document.getElementById('pvTagline').textContent = pvCard.querySelector('.work-tagline') ? pvCard.querySelector('.work-tagline').textContent : '';
+      document.getElementById('pvMetaSection').textContent = document.getElementById('pvCat').textContent;
       var pvTags = document.getElementById('pvTags');
       pvTags.innerHTML = '';
       pvCard.querySelectorAll('.work-tags span').forEach(function(sp) {
@@ -4198,10 +4512,14 @@
         document.getElementById('pvVideo').hidden = true;
       }
       pvImgs = GALLERIES[pvSlug];
+      // The meta count is the stage's own item total (film included),
+      // so it always agrees with the counter under the stage.
+      document.getElementById('pvMetaCount').textContent = String(pvImgs.length);
+      // Each project opens with the slideshow armed, unless the
+      // visitor prefers reduced motion.
+      pvAutoOn = !reduceMotion;
       var pvThumbs = pvThumbsEl;
-      var pvGrid = document.getElementById('pvGrid');
       pvThumbs.innerHTML = '';
-      pvGrid.innerHTML = '';
       pvIndex = 0;
       pvImgs.forEach(function(src, i) {
         var link = (GALLERY_LINKS[pvSlug] || [])[i];
@@ -4223,29 +4541,18 @@
         if (isVid) tb.appendChild(playBadge());
         tb.addEventListener('click', function() {
           pvShow(i);
-          if (isVid) pvPlayCurrent();
+          // A lead film already autoplays inside pvShow; any other
+          // video item starts on this tap.
+          if (isVid && !(GALLERY_AUTOPLAY[pvSlug] && i === 0 && !reduceMotion)) pvPlayCurrent();
         });
         pvThumbs.appendChild(tb);
-        var gb = document.createElement('button');
-        gb.type = 'button';
-        gb.setAttribute('aria-label', isVid ? 'Play ' + videoNoun(pvSlug) + ' ' + (i + 1) + ' of ' + pvTitle : 'View image ' + (i + 1) + ' of ' + pvTitle);
-        var gim = document.createElement('img');
-        gim.src = src;
-        gim.alt = pvTitle + ' — gallery image ' + (i + 1);
-        gim.loading = 'lazy';
-        gb.appendChild(gim);
-        if (isVid) gb.appendChild(playBadge());
-        gb.addEventListener('click', function() {
-          pvShow(i);
-          if (isVid) pvPlayCurrent();
-          pvStage.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
-        });
-        pvGrid.appendChild(gb);
       });
       pvThumbs.style.display = pvImgs.length > 1 ? '' : 'none';
       pvShow(0);
       document.body.classList.add('pv-mode');
       pvView.hidden = false;
+      pvStartAutoTimer();
+      pvScrollThumb();
       window.scrollTo(0, 0);
       return true;
     }
@@ -4255,19 +4562,42 @@
   // showProject() loaded most recently (pvImgs / pvIndex above).
   document.getElementById('pvPrev').addEventListener('click', function() { pvShow(pvIndex - 1); });
   document.getElementById('pvNext').addEventListener('click', function() { pvShow(pvIndex + 1); });
+  if (pvAutoBtn) pvAutoBtn.addEventListener('click', function() {
+    pvAutoOn = !pvAutoOn;
+    // Resuming keeps the progress where it held; the tick's clock
+    // restarts from now so the held time never counts against it.
+    pvAutoLast = (window.performance && performance.now) ? performance.now() : Date.now();
+    pvRenderAutoBtn();
+    pvUpdateProgress();
+  });
   if (pvPlayBtn) pvPlayBtn.addEventListener('click', pvPlayCurrent);
   if (pvStopBtn) pvStopBtn.addEventListener('click', pvStopPlayback);
   document.addEventListener('keydown', function(ev) {
     if (!pvCurrent) return;
-    if (ev.key === 'ArrowLeft') pvShow(pvIndex - 1);
-    else if (ev.key === 'ArrowRight') pvShow(pvIndex + 1);
+    var tag = ev.target && ev.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'VIDEO') return;
+    // Arrows follow the reading direction: in RTL, "next" is left.
+    var rtl = document.documentElement.dir === 'rtl';
+    if (ev.key === 'ArrowLeft') pvShow(pvIndex + (rtl ? 1 : -1));
+    else if (ev.key === 'ArrowRight') pvShow(pvIndex + (rtl ? -1 : 1));
+    else if (ev.key === 'Escape') {
+      var close = document.getElementById('pvBack');
+      if (close) close.click();
+    }
   });
+  // Swipe on the stage (still or its backdrop, never the player's
+  // own controls): swipe toward the reading direction's end for
+  // next, back for previous — mirrored in RTL.
   var pvTouchX = null;
-  pvImgEl.addEventListener('touchstart', function(ev) { pvTouchX = ev.changedTouches[0].clientX; }, { passive: true });
-  pvImgEl.addEventListener('touchend', function(ev) {
+  pvStage.addEventListener('touchstart', function(ev) {
+    if (ev.target === pvPlayer || (ev.target.closest && ev.target.closest('button'))) { pvTouchX = null; return; }
+    pvTouchX = ev.changedTouches[0].clientX;
+  }, { passive: true });
+  pvStage.addEventListener('touchend', function(ev) {
     if (pvTouchX === null) return;
     var dx = ev.changedTouches[0].clientX - pvTouchX;
-    if (Math.abs(dx) > 42) pvShow(pvIndex + (dx < 0 ? 1 : -1));
+    var rtl = document.documentElement.dir === 'rtl';
+    if (Math.abs(dx) > 42) pvShow(pvIndex + ((dx < 0) !== rtl ? 1 : -1));
     pvTouchX = null;
   }, { passive: true });
   // Open a project in this same tab: remember where the portfolio was
@@ -4295,6 +4625,7 @@
   // changed to the destination entry, so it must not be rewritten.
   function closeProject(fromPopstate) {
     if (!pvCurrent) return;
+    pvStopAutoTimer();
     pvStopPlayback();
     var slug = pvCurrent;
     pvCurrent = null;
@@ -4971,7 +5302,7 @@
     footer: txt($('footer .foot p')),
     cursor: txt($('#cursorDot span')), video: txt($('#galleryVideoLink')),
     watchTikTok: txt($('#galleryFallbackLink')), watchVimeo: 'Watch on Vimeo ↗', playSketch: 'Play this sketch video', playVideo: 'Play this video', stopVideo: 'Stop the video', playSketchN: 'Play sketch video ', playVideoN: 'Play video ',
-    pvBack: txt($('#pvBackText')), pvGallery: txt($('#pvGalleryTitle')), likeProject: 'Like this project',
+    pvBack: txt($('.pv-back-text-2')), pvGallery: 'Project Gallery', likeProject: 'Like this project',
     openPage: 'Open the project page for ', openPageSuffix: '',
     burger: 'Open menu', showFor: 'Show details for ', hideFor: 'Hide details for ', showImage: 'Show image '
   };
@@ -5162,14 +5493,32 @@
     });
     // Like buttons (cards + project page) follow the language too.
     $$('.like-btn').forEach(function(b){ b.setAttribute('aria-label', S.likeProject); });
-    // Dedicated project page (when this tab is one): its title, tags,
-    // description, gallery heading and back links follow the language too.
+    // Project sheet chrome: meta labels and control names follow the
+    // language whether or not a project is open right now, so the
+    // next project opened is already in the right language.
+    setText($('#pvMetaSectionLabel'), ar ? 'القسم' : 'Section');
+    setText($('#pvMetaCountLabel'), ar ? 'عدد الوسائط' : 'Media count');
+    setText($('#pvMetaFieldLabel'), ar ? 'المجال' : 'Field');
+    setText($('#pvMetaDesignLabel'), ar ? 'التصميم' : 'Design');
+    var pvCloseEl = $('#pvBack');
+    if (pvCloseEl) pvCloseEl.setAttribute('aria-label', ar ? 'إغلاق المشروع' : 'Close project');
+    var pvPrevEl = $('#pvPrev'), pvNextEl = $('#pvNext'), pvAutoEl = $('#pvAutoToggle');
+    if (pvPrevEl) pvPrevEl.setAttribute('aria-label', ar ? 'الصورة السابقة' : 'Previous image');
+    if (pvNextEl) pvNextEl.setAttribute('aria-label', ar ? 'الصورة التالية' : 'Next image');
+    if (pvAutoEl) pvAutoEl.setAttribute('aria-label', pvAutoEl.getAttribute('aria-pressed') === 'true'
+      ? (ar ? 'إيقاف العرض التلقائي' : 'Pause slideshow')
+      : (ar ? 'تشغيل العرض التلقائي' : 'Play slideshow'));
+    // Dedicated project page (when this tab is one): its title,
+    // tagline, meta section, field tags, description and back link
+    // follow the language too.
     if (window.__pvSlug) {
       var pvD = ar ? PROJECTS_AR[window.__pvSlug] : null;
       var pvEn = EN.projects[window.__pvSlug];
       if (pvEn) {
         setText($('#pvTitle'), pvD ? pvD.title : pvEn.title);
         setText($('#pvCat'), pvD ? (AR_CATS[pvEn.cat] || pvEn.cat) : pvEn.cat);
+        setText($('#pvMetaSection'), pvD ? (AR_CATS[pvEn.cat] || pvEn.cat) : pvEn.cat);
+        setText($('#pvTagline'), ar ? (TAGLINES_AR[window.__pvSlug] || pvEn.tagline) : pvEn.tagline);
         $$('#pvTags span').forEach(function(sp, i){
           var v = pvD ? pvD.tags[i] : pvEn.tags[i];
           if (v != null) sp.textContent = v;
@@ -5180,9 +5529,7 @@
         });
         document.title = (pvD ? pvD.title : pvEn.title) + ' — Dina Belall Higazy';
       }
-      setText($('#pvBackText'), S.pvBack);
       setText($('.pv-back-text-2'), S.pvBack);
-      setText($('#pvGalleryTitle'), S.pvGallery);
       setText($('#pvVideoLink'), S.video);
     } else {
       document.title = 'Dina Belall Higazy';
