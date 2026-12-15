@@ -2174,39 +2174,39 @@
     html[dir="rtl"] .hover-dots{left:auto;right:12px}
   }
 
-  /* ---------- Project interior: sheet + slideshow stage ----------
-     The inside of a project, in the display system Dina chose from
-     her reference, carried in her own identity: a rounded sheet on
-     the dark-green gradient with mint accents, her Arabic logo and
-     the section label in the header opposite the Like pill and a
-     circular close button, title + tagline, meta rows (section,
-     media count, field, design), then ONE large stage showing a
-     single gallery item complete and never cropped — the still is
-     contain-fit at its natural aspect over a blurred backdrop of
-     itself, a film's frame takes the film's own aspect — with a
-     mint progress bar under it, prev / pause / counter / next
-     controls, and a horizontally scrolling thumbnail strip whose
-     active thumb carries a mint outline. The description sits
-     below the strip. Flex rows and the chevron flip mirror the
-     whole sheet in RTL; no shine ever crosses the stage. */
+  /* ---------- Project interior: Dina's own sheet + stage ----------
+     Deliberately NOT the reference layout she liked the idea of:
+     the section eyebrow carries a mint dash (her heading rule),
+     the title sits beside her Arabic calligraphy signature, the
+     meta is a row of mint chips instead of stacked label rows,
+     the stage wears a mint double frame with corner accents and
+     her logo as a corner watermark, progress is SEGMENTED (one
+     segment per media item, overlaid on the stage), prev / pause
+     / next are mint discs overlaid on the stage itself with the
+     counter as a mint pill in a stage corner, and the thumbnails
+     are numbered rounded squares — a vertical rail beside the
+     stage on desktop, a strip under it on phone. Media still
+     shows complete and never cropped; no shine crosses it. */
   .project-view{padding:92px 0 64px}
-  .pv-wrap{max-width:980px}
+  .pv-wrap{max-width:1020px}
   .pv-sheet{
+    position:relative;overflow:hidden;
     background:linear-gradient(165deg,rgba(13,54,46,.94) 0%,#04120e 52%,#030a08 100%);
-    border:1px solid rgba(33,150,127,.38);border-radius:28px;
+    border:1px solid rgba(33,150,127,.42);border-radius:34px 14px 34px 14px;
     box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);
     padding:clamp(20px,4vw,40px);
     animation:pvSheetIn .45s cubic-bezier(.22,.61,.21,1);
   }
+  .pv-sheet::before{
+    content:"";position:absolute;top:0;inset-inline:0;height:4px;pointer-events:none;
+    background:linear-gradient(90deg,var(--teal-bright),rgba(33,150,127,.25) 55%,transparent);
+  }
+  html[dir="rtl"] .pv-sheet::before{background:linear-gradient(-90deg,var(--teal-bright),rgba(33,150,127,.25) 55%,transparent)}
   @keyframes pvSheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){.pv-sheet{animation:none}}
   .pv-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .pv-brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .pv-logo{
-    width:46px;height:46px;flex:none;border-radius:13px;overflow:hidden;
-    background:var(--teal);border:1px solid rgba(33,150,127,.5);
-  }
-  .pv-logo img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .pv-eyebrow{display:flex;align-items:center;gap:11px;min-width:0;margin:0}
+  .pv-eyebrow-rule{width:36px;height:3px;flex:none;border-radius:2px;background:var(--teal-bright)}
   .pv-cat{margin:0;color:#57c7ab;font-size:12.5px;line-height:1.45}
   .pv-top-actions{display:flex;align-items:center;gap:10px;flex:none}
   .pv-top-actions .like-btn{
@@ -2223,29 +2223,59 @@
   .pv-close svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
   .pv-close:hover{background:var(--teal);border-color:var(--teal-bright);color:#fff}
   .pv-close:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
-  .pv-title{font-size:clamp(32px,5.6vw,50px);margin-top:24px}
+  /* Title block with her calligraphy signature beside it */
+  .pv-head{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px;margin-top:26px;
+  }
+  .pv-title{font-size:clamp(32px,5.6vw,50px);margin:0}
   .pv-tagline{margin:9px 0 0;color:#b9c6c0;font-size:17px;font-weight:600;line-height:1.5}
-  .pv-rule{
-    height:1px;margin:22px 0 4px;
-    background:linear-gradient(90deg,var(--teal-bright),rgba(33,150,127,.12) 72%,transparent);
+  .pv-signature{
+    width:clamp(150px,22vw,215px);height:auto;display:block;opacity:.96;
+    filter:drop-shadow(0 4px 14px rgba(33,150,127,.35));
   }
-  html[dir="rtl"] .pv-rule{background:linear-gradient(-90deg,var(--teal-bright),rgba(33,150,127,.12) 72%,transparent)}
-  .pv-meta{margin:0 0 6px}
+  /* Meta as a wrapping row of mint chips */
+  .pv-meta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
   .pv-meta-row{
-    display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;
-    padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);
+    display:flex;align-items:center;gap:9px;padding:9px 15px;border-radius:999px;
+    background:rgba(30,138,115,.13);border:1px solid rgba(33,150,127,.42);
   }
-  .pv-meta-row dt{color:#57c7ab;font-size:14px;font-weight:800;line-height:1.45}
-  .pv-meta-row dd{margin:0;color:var(--text);font-size:15.5px;font-weight:600;line-height:1.55;min-width:0}
-  .pv-meta-row .pv-tags{margin:0}
+  .pv-meta-row dt{
+    color:#57c7ab;font-size:11px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;line-height:1.3;white-space:nowrap;
+  }
+  html[dir="rtl"] .pv-meta-row dt{letter-spacing:0;font-size:12.5px}
+  .pv-meta-row dd{margin:0;color:var(--text);font-size:14.5px;font-weight:700;line-height:1.4;min-width:0}
+  .pv-meta-field{flex:1 1 280px;border-radius:22px}
+  .pv-meta-row .pv-tags{margin:0;display:flex;flex-wrap:wrap;gap:6px}
   .pv-meta-row .pv-tags span{
-    background:rgba(30,138,115,.14);border-color:rgba(33,150,127,.4);color:#d9f2ea;
+    background:rgba(255,255,255,.07);border-color:rgba(33,150,127,.35);color:#d9f2ea;
+    font-size:12px;padding:4px 10px;min-height:25px;
   }
-  /* Stage — full sheet width, the item complete at natural aspect */
+  /* Stage + thumbnail rail */
+  .pv-media{display:block;margin-top:24px}
+  .pv-stage-frame{
+    position:relative;padding:10px;border-radius:26px;
+    border:1px solid rgba(33,150,127,.45);
+    background:linear-gradient(180deg,rgba(30,138,115,.14),rgba(4,18,14,.35));
+  }
+  .pv-stage-frame::before,.pv-stage-frame::after{
+    content:"";position:absolute;width:36px;height:36px;pointer-events:none;z-index:2;
+  }
+  .pv-stage-frame::before{
+    top:-2px;inset-inline-start:-2px;
+    border-top:3px solid var(--teal-bright);border-inline-start:3px solid var(--teal-bright);
+    border-start-start-radius:26px;
+  }
+  .pv-stage-frame::after{
+    bottom:-2px;inset-inline-end:-2px;
+    border-bottom:3px solid var(--teal-bright);border-inline-end:3px solid var(--teal-bright);
+    border-end-end-radius:26px;
+  }
   #projectView[class] .pv-stage{
-    width:100%;min-height:0;margin:22px auto 0;isolation:isolate;
+    width:100%;min-height:0;margin:0 auto;isolation:isolate;
     background:linear-gradient(180deg,#0a2e24 0%,#04120e 78%);
-    border:1px solid rgba(33,150,127,.34);border-radius:20px;
+    border:1px solid rgba(87,199,171,.55);border-radius:18px;
+    box-shadow:inset 0 0 0 1px rgba(4,18,14,.65);
   }
   #projectView .pv-stage::before{
     content:"";position:absolute;inset:-26px;z-index:0;pointer-events:none;
@@ -2268,84 +2298,143 @@
     height:auto;min-height:0;aspect-ratio:var(--pv-ar,16 / 9);
   }
   #projectView .pv-stage.playing>img{display:none}
+  /* Segmented progress overlaid on the stage: one segment per item */
   .pv-progress{
-    height:3px;border-radius:2px;margin-top:14px;overflow:hidden;
-    background:rgba(255,255,255,.13);
+    position:absolute;top:12px;inset-inline:14px;z-index:6;
+    display:flex;gap:4px;pointer-events:none;
   }
   .pv-progress[hidden]{display:none}
-  .pv-progress i{display:block;height:100%;width:0;border-radius:2px;background:var(--teal-bright)}
-  .pv-progress.is-video i{background:rgba(87,199,171,.55)}
-  .pv-controls{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;
+  .pv-seg{
+    flex:1 1 0;height:4px;border-radius:99px;overflow:hidden;
+    background:rgba(4,18,14,.5);box-shadow:0 1px 4px rgba(0,0,0,.35);
   }
-  .pv-controls[hidden]{display:none}
-  .pv-controls-mid{display:flex;align-items:center;gap:12px}
+  .pv-seg i{display:block;height:100%;width:0;border-radius:99px;background:var(--teal-bright)}
+  .pv-progress.is-video .pv-seg i{background:rgba(87,199,171,.75)}
+  /* Mint disc controls overlaid on the stage */
   .pv-ctl{
-    width:46px;height:46px;min-height:46px;flex:none;border-radius:50%;cursor:pointer;
-    display:grid;place-items:center;padding:0;font-family:inherit;color:#fff;
-    background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.24);
-    transition:background .2s ease,color .2s ease,border-color .2s ease;
+    position:absolute;z-index:6;width:46px;height:46px;min-height:46px;flex:none;
+    border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;
+    font-family:inherit;color:#fff;
+    background:rgba(30,138,115,.86);border:1px solid rgba(255,255,255,.45);
+    box-shadow:0 8px 22px rgba(0,0,0,.42);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    transition:background .2s ease,transform .2s ease;
     -webkit-tap-highlight-color:transparent;
   }
-  .pv-ctl:hover{background:var(--teal);border-color:var(--teal-bright)}
-  .pv-ctl:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  .pv-ctl[hidden]{display:none}
+  .pv-ctl:hover{background:var(--teal-bright)}
+  .pv-ctl:focus-visible{outline:2px solid #fff;outline-offset:3px}
   .pv-ctl svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   html[dir="rtl"] .pv-ctl svg{transform:scaleX(-1)}
-  .pv-auto svg{fill:currentColor;stroke:none}
+  #pvPrev{inset-inline-start:12px;top:50%;transform:translateY(-50%)}
+  #pvNext{inset-inline-end:12px;top:50%;transform:translateY(-50%)}
+  #pvPrev:hover,#pvNext:hover{transform:translateY(-50%) scale(1.07)}
+  .pv-auto{inset-inline-start:12px;top:28px;width:40px;height:40px;min-height:40px}
+  .pv-auto svg{width:17px;height:17px;fill:currentColor;stroke:none}
   html[dir="rtl"] .pv-auto svg{transform:none}
   .pv-auto .icon-play{display:none}
   .pv-auto.is-paused .icon-play{display:block}
   .pv-auto.is-paused .icon-pause{display:none}
   .pv-counter{
-    min-width:78px;text-align:center;padding:10px 16px;border-radius:999px;
-    background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.18);color:#fff;
-    font-size:14.5px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;
-    unicode-bidi:isolate;
+    position:absolute;z-index:6;top:28px;right:12px;
+    min-width:64px;text-align:center;padding:8px 13px;border-radius:999px;
+    background:rgba(30,138,115,.9);border:1px solid rgba(255,255,255,.45);color:#fff;
+    box-shadow:0 8px 22px rgba(0,0,0,.42);
+    font-size:13.5px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;
+    unicode-bidi:isolate;pointer-events:none;
   }
-  /* Thumbnail strip — one scrolling row, thumbs complete/no-crop */
+  html[dir="rtl"] .pv-counter{right:auto;left:12px}
+  .pv-counter[hidden]{display:none}
+  /* Her logo as a small watermark in the stage corner (still only) */
+  #projectView .pv-stage>img.pv-watermark{
+    position:absolute;z-index:4;bottom:12px;inset-inline-start:14px;
+    width:78px;height:auto;max-height:none;opacity:.82;pointer-events:none;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,.65));
+  }
+  #projectView .pv-stage.playing .pv-watermark{display:none}
+  /* Stop sits top-centre while a film plays, clear of the pause
+     disc, the counter pill, the side arrows and the player's own
+     native control bar along the bottom. */
+  #projectView .stage-stop{
+    top:28px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);
+    width:38px;height:38px;min-height:38px;font-size:15px;
+  }
+  html[dir="rtl"] #projectView .stage-stop{left:50%;right:auto}
+  /* Numbered rounded-square thumbnails */
   #projectView .pv-thumbs{
-    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:10px;margin-top:16px;
-    padding:4px 2px 12px;position:relative;scroll-snap-type:x proximity;
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:12px;margin-top:18px;
+    padding:8px 4px 14px;position:relative;scroll-snap-type:x proximity;
     -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--teal) transparent;
   }
-  #projectView .pv-thumbs::-webkit-scrollbar{height:5px}
+  #projectView .pv-thumbs::-webkit-scrollbar{height:5px;width:5px}
   #projectView .pv-thumbs::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px}
   #projectView .pv-thumbs::-webkit-scrollbar-track{background:transparent}
-  #projectView .pv-thumbs button{
-    border-radius:11px;scroll-snap-align:center;background:#04120e;
-    border:2px solid rgba(255,255,255,.1);opacity:.55;
-    transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease;
+  #projectView[class] .pv-thumbs button{
+    width:68px;height:68px;flex:none;border-radius:18px;scroll-snap-align:center;
+    background:#04120e;border:2px solid rgba(255,255,255,.12);opacity:.55;
+    transition:opacity .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease;
   }
   #projectView .pv-thumbs button img{object-fit:contain}
   #projectView .pv-thumbs button.active{
-    border-color:var(--teal-bright);opacity:1;
-    box-shadow:0 0 0 2px rgba(33,150,127,.35),0 8px 20px rgba(0,0,0,.4);
+    border-color:var(--teal-bright);opacity:1;transform:translateY(-4px);
+    box-shadow:0 0 0 2px #04120e,0 0 0 4px var(--teal-bright),0 10px 22px rgba(0,0,0,.45);
   }
   #projectView .pv-thumbs button:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+  .pv-thumb-num{
+    position:absolute;bottom:5px;inset-inline-end:5px;z-index:2;pointer-events:none;
+    min-width:20px;padding:2px 5px;border-radius:99px;text-align:center;
+    background:rgba(4,18,14,.78);color:#a9e6d4;
+    font-size:10px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums;
+  }
+  #projectView .pv-thumbs button.active .pv-thumb-num{background:var(--teal);color:#fff}
   .pv-desc{max-width:none;margin-top:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
   .pv-desc p{color:#c3cec9;font-size:16px;line-height:1.75;margin:0 0 12px}
   .pv-desc p:last-child{margin-bottom:0}
   .pv-back-bottom{margin:30px 0 0}
+  /* Desktop: thumbnails become a vertical rail beside the stage */
+  @media (min-width:861px){
+    .pv-media{position:relative}
+    .pv-stage-frame{margin-inline-end:122px}
+    .pv-media:has(.pv-thumbs[style*="none"]) .pv-stage-frame{margin-inline-end:0}
+    #projectView .pv-thumbs{
+      position:absolute;top:0;bottom:0;inset-inline-end:0;width:104px;
+      flex-direction:column;overflow-x:hidden;overflow-y:auto;margin-top:0;
+      padding:8px 10px;scroll-snap-type:y proximity;min-height:0;
+    }
+    #projectView[class] .pv-thumbs button{width:82px;height:82px}
+    #projectView .pv-thumbs button.active{transform:scale(1.04)}
+  }
   @media (max-width:640px){
     .project-view{padding:84px 0 48px}
     .pv-wrap{padding:0 12px}
-    .pv-sheet{border-radius:24px;padding:20px 16px 24px}
-    .pv-logo{width:40px;height:40px;border-radius:11px}
-    .pv-brand{gap:9px}
+    .pv-sheet{border-radius:26px 12px 26px 12px;padding:20px 16px 24px}
+    .pv-eyebrow{gap:8px}
+    .pv-eyebrow-rule{width:24px}
     .pv-cat{font-size:11px;letter-spacing:.1em}
     html[dir="rtl"] .pv-cat{letter-spacing:0}
     .pv-top-actions{gap:8px}
     .pv-top-actions .like-btn{padding:6px 10px;min-height:36px;font-size:12.5px}
     .pv-close{width:40px;height:40px}
-    .pv-title{margin-top:18px}
+    .pv-head{display:block;margin-top:18px}
+    .pv-signature{width:122px;margin:0 0 8px auto}
+    html[dir="rtl"] .pv-signature{margin:0 auto 8px 0}
     .pv-tagline{font-size:15.5px}
-    .pv-meta-row{grid-template-columns:104px 1fr;gap:12px;padding:11px 0}
-    .pv-meta-row dt{font-size:13px}
-    .pv-meta-row dd{font-size:14.5px}
+    .pv-meta{gap:8px;margin-top:18px}
+    .pv-meta-row{padding:8px 12px;gap:7px}
+    .pv-meta-row dd{font-size:13.5px}
+    .pv-meta-field{flex-basis:100%}
+    .pv-media{margin-top:20px}
+    .pv-stage-frame{padding:7px;border-radius:22px}
     #projectView .pv-stage>img#pvImg{max-height:min(64svh,640px)}
     #projectView[class] .pv-stage.playing{width:min(100%,calc(64svh * var(--pv-arn,1.7778)))}
-    .pv-ctl{width:44px;height:44px;min-height:44px}
-    .pv-counter{min-width:70px;padding:9px 13px;font-size:13.5px}
+    .pv-ctl{width:40px;height:40px;min-height:40px;background:rgba(30,138,115,.8)}
+    #pvPrev{inset-inline-start:9px}
+    #pvNext{inset-inline-end:9px}
+    .pv-auto{width:36px;height:36px;min-height:36px;inset-inline-start:9px;top:26px}
+    .pv-counter{top:26px;right:9px;min-width:56px;padding:7px 11px;font-size:12.5px}
+    html[dir="rtl"] .pv-counter{right:auto;left:9px}
+    #projectView .pv-stage>img.pv-watermark{width:60px;bottom:10px;inset-inline-start:11px}
+    #projectView[class] .pv-thumbs button{width:62px;height:62px;border-radius:16px}
     .pv-desc p{font-size:15px}
   }
 </style>
@@ -2404,55 +2493,59 @@
 
 <!-- DEDICATED PROJECT PAGE — hidden on the portfolio itself; shown when
      a cover image is clicked or the page is opened with ?project=<slug>.
-     The project interior is a rounded sheet in the site's dark-green /
-     mint identity: logo + section label and Like / close in the header,
-     title and tagline, a meta block (section, media count, field,
-     design), then one large stage showing a single gallery item at a
-     time — images auto-advance with a mint progress bar, a video item
-     pauses the slideshow — with prev / pause / counter / next controls
-     and a scrolling thumbnail strip under it. The description sits
-     below the strip. Populated by the script from the project's card
-     data and its full gallery; routing and Back behaviour are the
-     project page's own, exactly as before. -->
+     The project interior is Dina's own sheet in the site's dark-green /
+     mint identity, deliberately structured differently from any
+     reference: a mint-dash section eyebrow opposite Like / close, the
+     title beside her Arabic calligraphy signature, meta as mint chips
+     (section, media count, design, field), then one large stage in a
+     mint double frame with corner accents showing a single gallery
+     item at a time — segmented progress, mint disc controls and a
+     counter pill overlaid on the stage, her logo watermarked in its
+     corner — beside numbered rounded-square thumbnails (a vertical
+     rail on desktop). The description sits below. Populated by the
+     script from the project's card data and its full gallery;
+     routing and Back behaviour are the project page's own. -->
 <div class="project-view" id="projectView" hidden>
   <div class="wrap pv-wrap">
     <div class="pv-sheet">
       <div class="pv-top">
-        <div class="pv-brand">
-          <span class="pv-logo" aria-hidden="true"><img src="assets/b8d40bd8be7e.webp" alt="" decoding="async" /></span>
-          <p class="pv-cat" id="pvCat"></p>
-        </div>
+        <p class="pv-eyebrow"><span class="pv-eyebrow-rule" aria-hidden="true"></span><span class="pv-cat" id="pvCat"></span></p>
         <div class="pv-top-actions">
           <button class="like-btn" type="button" id="pvLike" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
           <a class="pv-close pv-back-link" id="pvBack" href="#" aria-label="Close project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
         </div>
       </div>
-      <h1 class="pv-title" id="pvTitle"></h1>
-      <p class="pv-tagline" id="pvTagline"></p>
-      <div class="pv-rule" aria-hidden="true"></div>
+      <div class="pv-head">
+        <div>
+          <h1 class="pv-title" id="pvTitle"></h1>
+          <p class="pv-tagline" id="pvTagline"></p>
+        </div>
+        <img class="pv-signature" src="assets/fb705f9fc806.webp" alt="" aria-hidden="true" decoding="async" />
+      </div>
       <dl class="pv-meta">
         <div class="pv-meta-row"><dt id="pvMetaSectionLabel">Section</dt><dd id="pvMetaSection"></dd></div>
         <div class="pv-meta-row"><dt id="pvMetaCountLabel">Media count</dt><dd id="pvMetaCount"></dd></div>
-        <div class="pv-meta-row"><dt id="pvMetaFieldLabel">Field</dt><dd><div class="work-tags pv-tags" id="pvTags"></div></dd></div>
         <div class="pv-meta-row"><dt id="pvMetaDesignLabel">Design</dt><dd>Dina Belall Higazy</dd></div>
+        <div class="pv-meta-row pv-meta-field"><dt id="pvMetaFieldLabel">Field</dt><dd><div class="work-tags pv-tags" id="pvTags"></div></dd></div>
       </dl>
-      <div class="gallery-stage pv-stage">
-        <img width="1200" height="674" decoding="async" id="pvImg" src="assets/f15d4e7862ff.webp" alt="" />
-        <video class="stage-video" id="pvPlayer" controls playsinline preload="none" hidden></video>
-        <button class="stage-play" id="pvPlay" type="button" hidden aria-label="Play this video"><span aria-hidden="true">▶</span></button>
-        <button class="stage-stop" id="pvStop" type="button" hidden aria-label="Stop the video">✕</button>
-      </div>
-      <div class="pv-progress" id="pvProgress" aria-hidden="true"><i id="pvProgressBar"></i></div>
-      <div class="pv-controls" id="pvControls">
-        <button class="pv-ctl" id="pvPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
-        <div class="pv-controls-mid">
-          <button class="pv-ctl pv-auto" id="pvAutoToggle" type="button" aria-pressed="true" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1.2"/><rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1.2"/><path class="icon-play" d="M8 5.2v13.6L19 12z"/></svg></button>
-          <span class="pv-counter" id="pvCounter" dir="ltr">1 / 1</span>
+      <div class="pv-media">
+        <div class="pv-stage-frame">
+          <div class="gallery-stage pv-stage">
+            <img width="1200" height="674" decoding="async" id="pvImg" src="assets/f15d4e7862ff.webp" alt="" />
+            <video class="stage-video" id="pvPlayer" controls playsinline preload="none" hidden></video>
+            <button class="stage-play" id="pvPlay" type="button" hidden aria-label="Play this video"><span aria-hidden="true">▶</span></button>
+            <button class="stage-stop" id="pvStop" type="button" hidden aria-label="Stop the video">✕</button>
+            <div class="pv-progress" id="pvProgress" aria-hidden="true"></div>
+            <button class="pv-ctl pv-auto" id="pvAutoToggle" type="button" aria-pressed="true" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-pause" x="6" y="5" width="4" height="14" rx="1.2"/><rect class="icon-pause" x="14" y="5" width="4" height="14" rx="1.2"/><path class="icon-play" d="M8 5.2v13.6L19 12z"/></svg></button>
+            <span class="pv-counter" id="pvCounter" dir="ltr">1 / 1</span>
+            <button class="pv-ctl" id="pvPrev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+            <button class="pv-ctl" id="pvNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+            <img class="pv-watermark" src="assets/fb705f9fc806.webp" alt="" aria-hidden="true" decoding="async" />
+          </div>
         </div>
-        <button class="pv-ctl" id="pvNext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+        <div class="gallery-thumbs pv-thumbs" id="pvThumbs"></div>
       </div>
       <p class="stage-fallback" id="pvFallback" hidden><a id="pvFallbackLink" href="#" target="_blank" rel="noopener">Watch on TikTok ↗</a></p>
-      <div class="gallery-thumbs pv-thumbs" id="pvThumbs"></div>
       <div class="pv-desc" id="pvDesc"></div>
       <div class="gallery-video" id="pvVideo" hidden>
         <a class="btn btn-teal" id="pvVideoLink" href="#" target="_blank" rel="noopener">Watch the project video ↗</a>
@@ -4266,12 +4359,11 @@
   var pvFallback = document.getElementById('pvFallback');
   var pvFallbackLink = document.getElementById('pvFallbackLink');
   var pvCounterEl = document.getElementById('pvCounter');
-  var pvControlsEl = document.getElementById('pvControls');
   var pvProgressEl = document.getElementById('pvProgress');
-  var pvProgressBar = document.getElementById('pvProgressBar');
   var pvAutoBtn = document.getElementById('pvAutoToggle');
   // Slideshow: still images advance on their own every few seconds
-  // with the mint progress bar filling under the stage; landing on
+  // with the active segment of the overlaid segmented progress
+  // filling; landing on
   // a video item pauses the show there (the film is watched, never
   // advanced past), the pause button holds it, and reduced-motion
   // visitors start paused until they press play themselves.
@@ -4293,13 +4385,22 @@
       ? (ar ? 'إيقاف العرض التلقائي' : 'Pause slideshow')
       : (ar ? 'تشغيل العرض التلقائي' : 'Play slideshow'));
   }
+  // Segmented progress: one segment per media item overlaid on the
+  // stage — earlier segments rest full, the active one fills with
+  // the slideshow clock (full and dimmer on a video item, where the
+  // show waits), later ones rest empty.
   function pvUpdateProgress() {
-    if (!pvProgressBar || !pvProgressEl) return;
+    if (!pvProgressEl) return;
     var onVideo = pvIsVideoItem(pvIndex);
     pvProgressEl.classList.toggle('is-video', onVideo);
-    pvProgressBar.style.width = onVideo
-      ? '100%'
-      : Math.max(0, Math.min(100, (1 - pvAutoRemaining / PV_AUTO_MS) * 100)) + '%';
+    var active = onVideo
+      ? 100
+      : Math.max(0, Math.min(100, (1 - pvAutoRemaining / PV_AUTO_MS) * 100));
+    var segs = pvProgressEl.children;
+    for (var i = 0; i < segs.length; i++) {
+      var fill = segs[i].firstChild;
+      if (fill) fill.style.width = (i < pvIndex ? 100 : i === pvIndex ? active : 0) + '%';
+    }
   }
   function pvResetAuto() {
     pvAutoRemaining = PV_AUTO_MS;
@@ -4326,19 +4427,29 @@
   function pvStopAutoTimer() {
     if (pvAutoTimer) { clearInterval(pvAutoTimer); pvAutoTimer = null; }
   }
-  // Keep the active thumbnail centred in its strip by scrolling the
-  // strip itself (never the page), in either direction of writing.
+  // Keep the active thumbnail centred by scrolling the thumbnail
+  // container itself (never the page): sideways in the phone strip,
+  // vertically in the desktop rail beside the stage.
   function pvScrollThumb() {
     var th = pvThumbsEl.children[pvIndex];
     if (!th || !pvThumbsEl.clientWidth) return;
     var stripRect = pvThumbsEl.getBoundingClientRect();
     var thRect = th.getBoundingClientRect();
-    var delta = (thRect.left + thRect.width / 2) - (stripRect.left + stripRect.width / 2);
+    var vertical = pvThumbsEl.scrollHeight > pvThumbsEl.clientHeight + 4 &&
+      pvThumbsEl.scrollWidth <= pvThumbsEl.clientWidth + 4;
+    var delta = vertical
+      ? (thRect.top + thRect.height / 2) - (stripRect.top + stripRect.height / 2)
+      : (thRect.left + thRect.width / 2) - (stripRect.left + stripRect.width / 2);
     if (Math.abs(delta) < 2) return;
     try {
-      pvThumbsEl.scrollTo({ left: pvThumbsEl.scrollLeft + delta, behavior: reduceMotion ? 'auto' : 'smooth' });
+      if (vertical) {
+        pvThumbsEl.scrollTo({ top: pvThumbsEl.scrollTop + delta, behavior: reduceMotion ? 'auto' : 'smooth' });
+      } else {
+        pvThumbsEl.scrollTo({ left: pvThumbsEl.scrollLeft + delta, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
     } catch (e) {
-      pvThumbsEl.scrollLeft += delta;
+      if (vertical) pvThumbsEl.scrollTop += delta;
+      else pvThumbsEl.scrollLeft += delta;
     }
   }
   // A playing film's stage frame takes the clip's own aspect ratio
@@ -4408,14 +4519,15 @@
     var multi = pvImgs.length > 1;
     document.getElementById('pvPrev').hidden = !multi;
     document.getElementById('pvNext').hidden = !multi;
-    if (pvControlsEl) pvControlsEl.hidden = !multi;
+    if (pvAutoBtn) pvAutoBtn.hidden = !multi;
+    if (pvCounterEl) pvCounterEl.hidden = !multi;
     if (pvProgressEl) pvProgressEl.hidden = !multi;
     var th = pvThumbsEl.children;
     for (var t = 0; t < th.length; t++) th[t].classList.toggle('active', t === pvIndex);
     pvScrollThumb();
     // Every arrival — tap, swipe, arrow, thumbnail or the show
-    // itself — restarts the progress bar for the new item; on a
-    // video item the bar rests full while the slideshow waits.
+    // itself — restarts the active progress segment for the new
+    // item; on a video item it rests full while the show waits.
     pvResetAuto();
     pvRenderAutoBtn();
     // A lead gallery film (Karka's brand film, Al Rehab's
@@ -4538,6 +4650,11 @@
         var tim = document.createElement('img');
         tim.src = src; tim.alt = ''; tim.loading = 'lazy';
         tb.appendChild(tim);
+        var tnum = document.createElement('span');
+        tnum.className = 'pv-thumb-num';
+        tnum.setAttribute('aria-hidden', 'true');
+        tnum.textContent = String(i + 1);
+        tb.appendChild(tnum);
         if (isVid) tb.appendChild(playBadge());
         tb.addEventListener('click', function() {
           pvShow(i);
@@ -4548,6 +4665,16 @@
         pvThumbs.appendChild(tb);
       });
       pvThumbs.style.display = pvImgs.length > 1 ? '' : 'none';
+      // One progress segment per media item, rebuilt per project.
+      if (pvProgressEl) {
+        pvProgressEl.innerHTML = '';
+        pvImgs.forEach(function() {
+          var seg = document.createElement('span');
+          seg.className = 'pv-seg';
+          seg.appendChild(document.createElement('i'));
+          pvProgressEl.appendChild(seg);
+        });
+      }
       pvShow(0);
       document.body.classList.add('pv-mode');
       pvView.hidden = false;
