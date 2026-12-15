@@ -599,7 +599,7 @@
     position:absolute;left:12px;right:12px;bottom:10px;z-index:2;
     font-weight:800;font-size:14px;color:#fff;line-height:1.25;
     text-shadow:0 1px 6px rgba(0,0,0,.65);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:40px;
   }
   /* Slots left→right: SOLVIA, Hibrayer 2026, Karka (centre,
      upright, front-most), Canon, Luppo Dream, Nabd Clinic.
@@ -2031,6 +2031,148 @@
     .hero-actions .btn{width:100%}
     form{padding:20px}
   }
+
+  /* ---------- Project cards: portrait overlay system ----------
+     The home / section project grid in the reference system Dina
+     chose: tall portrait cards side by side (2 across on phones,
+     3 on tablets, 4 on desktop), each card a full-bleed cover
+     with a dark gradient rising from the bottom, the bold title,
+     a short tagline and a "N media • category" line over it.
+     Her identity stays: dark-green card ground, mint accents.
+     No artwork is ever cropped: the cover image/video is
+     contain-fit whole inside the portrait frame, centred toward
+     the top, over a blurred, darkened backdrop of the same cover
+     (the --cover custom property set on each .work-media), so
+     landscape covers fill the card with their own colours
+     instead of being cut. Card films keep autoplaying muted and
+     looping as the card media, with no shine over covers. The
+     Like pill sits in the top corner (its click never opens the
+     project), Preview is a round arrow button opposite it, and
+     the expand chevron rests in the bottom corner; expanding a
+     card still opens its tags + description below the portrait
+     stage, and clicking the card still opens the project page. */
+  .work-grid{grid-template-columns:repeat(4,1fr);gap:20px 18px}
+  @media (max-width:1100px){.work-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:900px){.work-grid{grid-template-columns:repeat(2,1fr);gap:16px 14px}}
+  @media (max-width:640px){
+    .work-grid{gap:12px}
+    #work .wrap{padding:0 14px}
+  }
+  .work-card{
+    border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,#07231c 0%,#04120e 100%);
+    border-color:rgba(33,150,127,.28);
+  }
+  .work-card-in{position:relative}
+  .work-media{
+    aspect-ratio:3/4;border-radius:0;cursor:pointer;
+    background:linear-gradient(180deg,#0a2e24 0%,#04120e 72%);
+  }
+  .work-media::before{
+    content:"";position:absolute;inset:-24px;z-index:0;pointer-events:none;
+    background-image:var(--cover);background-size:cover;background-position:center;
+    filter:blur(22px) brightness(.5) saturate(1.15);transform:scale(1.05);
+  }
+  .work-media::after{
+    opacity:1;z-index:3;
+    background:linear-gradient(180deg,rgba(3,12,9,.2) 0%,rgba(3,12,9,0) 32%,rgba(3,12,9,.52) 60%,rgba(2,10,7,.95) 100%);
+  }
+  .work-media:focus-visible{outline:2px solid var(--teal-bright);outline-offset:-2px}
+  .work-media>img:not(.hslide),.work-media>video.card-video{
+    position:absolute;inset:0;width:100%;height:100%;z-index:2;
+    object-fit:contain;object-position:center 30%;
+  }
+  .work-media>img.card-poster{z-index:1}
+  .work-card[data-project="guideline"] .work-media>video.card-video{aspect-ratio:auto}
+  .work-media .hslide{object-fit:contain;object-position:center 30%;background:transparent}
+  .work-media .badge{display:none}
+  .hover-dots{left:14px;right:auto;bottom:auto;top:56px;z-index:6}
+  html[dir="rtl"] .hover-dots{left:auto;right:14px}
+  /* Preview — round arrow button, top corner opposite the Like */
+  .preview-btn{
+    top:12px;left:12px;right:auto;bottom:auto;z-index:7;
+    width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;
+    display:grid;place-items:center;font-size:0;line-height:1;
+    background:rgba(4,18,14,.72);border:1px solid rgba(255,255,255,.24);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+  }
+  .preview-btn span{font-size:15px;line-height:1}
+  html[dir="rtl"] .preview-btn{left:auto;right:12px}
+  @media (hover:hover) and (pointer:fine){
+    .preview-btn{opacity:0;transform:translateY(-4px);pointer-events:none}
+    .work-card:hover .preview-btn,.work-card.expanded .preview-btn,
+    .work-card:focus-within .preview-btn{opacity:1;transform:none;pointer-events:auto}
+  }
+  /* Like — pill in the top corner over the cover */
+  .work-media .like-btn{
+    position:absolute;top:12px;right:12px;z-index:7;margin-top:0;
+    padding:7px 11px;min-height:34px;color:#fff;
+    background:rgba(4,18,14,.72);border-color:rgba(255,255,255,.24);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  html[dir="rtl"] .work-media .like-btn{right:auto;left:12px}
+  .work-media .like-btn.liked{background:rgba(30,138,115,.9);border-color:var(--teal-bright);color:#fff}
+  .work-media .like-btn.liked svg{fill:#fff;stroke:#fff}
+  /* Title / tagline / meta over the bottom gradient */
+  .work-head{
+    position:absolute;left:0;right:0;bottom:0;z-index:6;
+    padding:44px 14px 14px;
+  }
+  
+  .work-card.expanded .work-head{padding-bottom:14px}
+  .work-cat{display:none}
+  .work-head h3,.work-card.featured .work-head h3,
+  .work-card.expanded .work-head h3,.work-card.featured.expanded .work-head h3{
+    font-family:"Manrope",system-ui,sans-serif;font-size:19px;font-weight:800;
+    line-height:1.22;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.55);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  html[dir="rtl"] .work-head h3{font-family:"Cairo",sans-serif}
+  .work-tagline{
+    margin:5px 0 0;color:rgba(244,239,232,.9);font-size:13.5px;font-weight:600;line-height:1.45;
+    text-shadow:0 1px 8px rgba(0,0,0,.6);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .work-meta{
+    margin:7px 0 0;color:#63cdb2;font-size:12.5px;font-weight:700;line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:40px;
+    text-shadow:0 1px 8px rgba(0,0,0,.65);
+  }
+  html[dir="rtl"] .work-meta{padding-right:0;padding-left:40px}
+  /* Expand chevron — bottom corner, clear of the meta line */
+  .work-toggle{
+    left:auto;right:12px;bottom:12px;transform:none;z-index:7;
+    width:36px;height:36px;min-height:36px;
+    background:rgba(30,138,115,.94);border:1px solid rgba(255,255,255,.28);
+  }
+  html[dir="rtl"] .work-toggle{right:auto;left:12px}
+  @media (hover:hover) and (pointer:fine){
+    .work-card:hover .work-toggle{transform:scale(1.08)}
+  }
+  /* Expanded details below the portrait stage */
+  .work-expand-pad{padding:16px 16px 20px;background:linear-gradient(180deg,#061c16 0%,#04120e 100%)}
+  .work-tags{margin:0 0 12px;gap:7px}
+  .work-tags span{font-size:11.5px;padding:5px 10px;min-height:27px}
+  .work-expand-pad p{font-size:14px;line-height:1.6}
+  @media (max-width:640px){
+    .work-head{padding:38px 12px 12px}
+    
+    .work-card.expanded .work-head{padding-bottom:12px}
+    .work-head h3,.work-card.featured .work-head h3,
+    .work-card.expanded .work-head h3,.work-card.featured.expanded .work-head h3{font-size:15px}
+    .work-tagline{font-size:12.5px}
+    .work-meta{font-size:11px;margin-top:6px;padding-right:32px}
+    html[dir="rtl"] .work-meta{padding-right:0;padding-left:32px}
+    .preview-btn{width:34px;height:34px;min-height:34px;top:10px;left:10px}
+    html[dir="rtl"] .preview-btn{left:auto;right:10px}
+    .work-media .like-btn{top:10px;right:10px;padding:6px 9px;min-height:32px;font-size:12.5px}
+    html[dir="rtl"] .work-media .like-btn{right:auto;left:10px}
+    .work-toggle{width:30px;height:30px;min-height:30px;right:8px;bottom:8px}
+    html[dir="rtl"] .work-toggle{right:auto;left:8px}
+    .hover-dots{top:50px;left:12px}
+    html[dir="rtl"] .hover-dots{left:auto;right:12px}
+  }
 </style>
 <meta property="og:image" content="https://portfolio.dinabelall.workers.dev/og-image.png">
 <meta property="og:url" content="https://portfolio.dinabelall.workers.dev/">
@@ -2207,16 +2349,18 @@
 
       <article class="work-card reveal featured" data-cat="branding" data-project="karka">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/90eb1f159f0e.jpeg')">
           <img class="card-poster" src="assets/90eb1f159f0e.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/90eb1f159f0e.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-f6c44dc7c4cc.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +14 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="karka" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Karka</h3>
-          <button class="like-btn" type="button" data-like="karka" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Egyptian heritage, bold and playful</p>
+          <p class="work-meta" data-count="14">14 media • Branding</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Packaging</span><span>Egyptian Heritage</span></div>
@@ -2228,16 +2372,18 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="alk-company-profile">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/3e5de75785bb.jpeg')">
           <img class="card-poster" src="assets/3e5de75785bb.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/3e5de75785bb.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-f4391ad6c472.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +52 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="alk-company-profile" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Al-Khalil Contracting — Company Portfolio</h3>
-          <button class="like-btn" type="button" data-like="alk-company-profile" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">52 pages of projects and capability</p>
+          <p class="work-meta" data-count="52">52 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Company Profile</span><span>Presentation</span><span>Construction</span></div>
@@ -2249,16 +2395,18 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="think-company-profile">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/d7cebbd9c4ea.jpeg')">
           <img class="card-poster" src="assets/d7cebbd9c4ea.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/d7cebbd9c4ea.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-1a3563cd075b.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +26 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="think-company-profile" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>THINK — Company Profile 2026–2027</h3>
-          <button class="like-btn" type="button" data-like="think-company-profile" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">A consultancy profile with confidence</p>
+          <p class="work-meta" data-count="26">26 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Company Profile</span><span>Corporate</span></div>
@@ -2270,16 +2418,18 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="cyberani-presentation">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/03438b69619a.jpeg')">
           <img class="card-poster" src="assets/03438b69619a.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/03438b69619a.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-4399b290996e.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +24 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="cyberani-presentation" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Cyberani — Services Presentation</h3>
-          <button class="like-btn" type="button" data-like="cyberani-presentation" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Cybersecurity services, clearly presented</p>
+          <p class="work-meta" data-count="24">24 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Company Profile</span><span>Cybersecurity</span></div>
@@ -2291,16 +2441,18 @@
 
       <article class="work-card reveal featured" data-cat="presentation" data-project="healthcare">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/c209d8ef2d42.jpeg')">
           <img class="card-poster" src="assets/c209d8ef2d42.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="1280" height="720" autoplay muted loop playsinline preload="metadata" poster="assets/c209d8ef2d42.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-4559afc6aa8e.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +19 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="healthcare" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Healthcare Branding &amp; Digital Communication</h3>
-          <button class="like-btn" type="button" data-like="healthcare" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Care, trust and a human touch</p>
+          <p class="work-meta" data-count="19">19 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Digital Communication</span><span>Healthcare</span></div>
@@ -2312,16 +2464,18 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="samsonite">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/fb8ad64a034c.jpeg')">
           <img class="card-poster" src="assets/fb8ad64a034c.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="metadata" poster="assets/fb8ad64a034c.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-fe89ce72b499.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="samsonite" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Samsonite — Built to Bear the Weight</h3>
-          <button class="like-btn" type="button" data-like="samsonite" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Strength you can see</p>
+          <p class="work-meta" data-count="6">6 media • Social</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Advertising Campaign</span><span>Key Visuals</span></div>
@@ -2333,16 +2487,18 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="canon">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/f02d4eea16c5.jpeg')">
           <img class="card-poster" src="assets/f02d4eea16c5.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="1186" autoplay muted loop playsinline preload="metadata" poster="assets/f02d4eea16c5.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-0a1f60f6fff1.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +4 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="canon" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Canon — Smart Security Cameras</h3>
-          <button class="like-btn" type="button" data-like="canon" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Limitless vision, constant protection</p>
+          <p class="work-meta" data-count="4">4 media • Social</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Advertising Campaign</span><span>Key Visuals</span></div>
@@ -2354,16 +2510,18 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="solvia">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/0f486c07e344.jpeg')">
           <img class="card-poster" src="assets/0f486c07e344.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="1200" autoplay muted loop playsinline preload="metadata" poster="assets/0f486c07e344.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-b2802170b492.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +5 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="solvia" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>SOLVIA</h3>
-          <button class="like-btn" type="button" data-like="solvia" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Sun protection as a lifestyle</p>
+          <p class="work-meta" data-count="5">5 media • Social</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Campaign</span><span>Art Direction</span></div>
@@ -2375,15 +2533,17 @@
 
       <article class="work-card reveal" data-cat="social" data-project="think">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/d53497f57af4.webp')">
           <img width="772" height="505" decoding="async" src="assets/d53497f57af4.webp" alt="THINK — Business Consultancy carousel series, all six posts in a grid" loading="lazy" />
           <span class="badge">+6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="think" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>THINK — Business Consultancy Carousel</h3>
-          <button class="like-btn" type="button" data-like="think" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Consulting insights, made scannable</p>
+          <p class="work-meta" data-count="6">6 media • Social</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Carousel</span><span>Corporate Content</span></div>
@@ -2395,16 +2555,18 @@
 
       <article class="work-card reveal featured" data-cat="social" data-project="luppo">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/b185e25feb58.jpeg')">
           <img class="card-poster" src="assets/b185e25feb58.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="1050" autoplay muted loop playsinline preload="metadata" poster="assets/b185e25feb58.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-89b1ab256da4.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +6 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="luppo" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Luppo Dream</h3>
-          <button class="like-btn" type="button" data-like="luppo" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">The dream is to eat</p>
+          <p class="work-meta" data-count="6">6 media • Social</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Campaign</span><span>Art Direction</span></div>
@@ -2417,15 +2579,17 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="nabd">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/8142bec783ca.webp')">
           <img width="1200" height="445" decoding="async" src="assets/8142bec783ca.webp" alt="Nabd Clinic visual identity — modern healthcare branding" loading="lazy" />
           <span class="badge">+12 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="nabd" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Nabd Clinic</h3>
-          <button class="like-btn" type="button" data-like="nabd" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Modern healthcare, built on trust</p>
+          <p class="work-meta" data-count="12">12 media • Branding</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Healthcare</span><span>Visual Identity</span></div>
@@ -2437,16 +2601,18 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="guideline">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/5b026bf0ad98.jpeg')">
           <img class="card-poster" src="assets/5b026bf0ad98.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/5b026bf0ad98.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-b40ae6c678b4.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +32 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="guideline" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Brand Guideline — Enhance</h3>
-          <button class="like-btn" type="button" data-like="guideline" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">A guideline for trust and growth</p>
+          <p class="work-meta" data-count="32">32 media • Branding</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Guidelines</span><span>Brand Identity</span><span>Print</span></div>
@@ -2458,14 +2624,16 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="kafaah">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/9ef83eb23555.webp')">
           <img width="1200" height="675" decoding="async" src="assets/9ef83eb23555.webp" alt="Kafaah Business Consulting company profile presentation" loading="lazy" />
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="kafaah" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Company Profile — Kafaah</h3>
-          <button class="like-btn" type="button" data-like="kafaah" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Financial compliance, clearly structured</p>
+          <p class="work-meta" data-count="1">1 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Company Profile</span><span>Layout</span></div>
@@ -2477,15 +2645,17 @@
 
       <article class="work-card reveal" data-cat="infographic" data-project="infographic2">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/598c82d20a20.webp')">
           <img width="507" height="913" decoding="async" src="assets/598c82d20a20.webp" alt="Infographic 2 — Saudi heritage infographic poster with Arabic typography" loading="lazy" />
           <span class="badge">+3 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="infographic2" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Infographic</p>
           <h3>Infographic 2</h3>
-          <button class="like-btn" type="button" data-like="infographic2" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Saudi heritage in data and type</p>
+          <p class="work-meta" data-count="3">3 media • Infographic</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Infographic</span><span>Arabic Typography</span><span>Saudi Heritage</span></div>
@@ -2497,15 +2667,17 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="kaizen">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/a387e43d376c.webp')">
           <img width="1200" height="685" decoding="async" src="assets/a387e43d376c.webp" alt="Kaizen — KAIZEN Coffee brand, barista preparing specialty coffee" loading="lazy" />
           <span class="badge">▶ Video · +1 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="kaizen" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Kaizen</h3>
-          <button class="like-btn" type="button" data-like="kaizen" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">From origin to cup, no compromises</p>
+          <p class="work-meta" data-count="1">1 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Coffee Brand</span><span>Layout</span></div>
@@ -2517,15 +2689,17 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="bouklet">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/b420c96e74de.webp')">
           <img width="493" height="701" decoding="async" src="assets/b420c96e74de.webp" alt="Bouklet — digital security awareness presentation with Arabic headline" loading="lazy" />
           <span class="badge">▶ Video · +4 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="bouklet" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Bouklet</h3>
-          <button class="like-btn" type="button" data-like="bouklet" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Digital security for everyday life</p>
+          <p class="work-meta" data-count="4">4 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Awareness</span><span>Layout</span></div>
@@ -2537,15 +2711,17 @@
 
       <article class="work-card reveal" data-cat="social" data-project="skincare">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/ba51b3eef10a.webp')">
           <img width="645" height="537" decoding="async" src="assets/ba51b3eef10a.webp" alt="Skincare — six-piece skincare routine campaign in warm peach tones" loading="lazy" />
           <span class="badge">+8 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="skincare" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Skincare</h3>
-          <button class="like-btn" type="button" data-like="skincare" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">A complete routine, soft and luxurious</p>
+          <p class="work-meta" data-count="8">8 media • Social</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Social Media</span><span>Campaign</span><span>Beauty</span></div>
@@ -2557,15 +2733,17 @@
 
       <article class="work-card reveal" data-cat="logo" data-project="hibrayer">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/d324a4d84a29.webp')">
           <img width="1200" height="661" decoding="async" src="assets/d324a4d84a29.webp" alt="Hibrayer 2026 — hybrid Arabic typography compositions" loading="lazy" />
           <span class="badge">▶ Video · +18 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="hibrayer" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Logo &amp; Typography</p>
           <h3>Hibrayer 2026</h3>
-          <button class="like-btn" type="button" data-like="hibrayer" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Arabic letters with contemporary rhythm</p>
+          <p class="work-meta" data-count="18">18 media • Logo &amp; Type</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Arabic Typography</span><span>Lettering</span><span>Composition</span></div>
@@ -2577,15 +2755,17 @@
 
       <article class="work-card reveal" data-cat="logo" data-project="hibrayer2025">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/dd99becac35a.webp')">
           <img width="626" height="899" decoding="async" src="assets/dd99becac35a.webp" alt="Hibrayer 2025 — Arabic calligraphy compositions on black" loading="lazy" />
           <span class="badge">▶ Video · +14 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="hibrayer2025" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Logo &amp; Typography</p>
           <h3>Hibrayer 2025</h3>
-          <button class="like-btn" type="button" data-like="hibrayer2025" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Calligraphy as visual storytelling</p>
+          <p class="work-meta" data-count="14">14 media • Logo &amp; Type</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Arabic Typography</span><span>Calligraphy</span><span>Composition</span></div>
@@ -2597,16 +2777,18 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="kaas">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/835a3ba16fe2.jpeg')">
           <img class="card-poster" src="assets/835a3ba16fe2.jpeg" alt="" aria-hidden="true" />
           <video class="card-video" width="960" height="540" autoplay muted loop playsinline preload="metadata" poster="assets/835a3ba16fe2.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-c2a9672e9e93.mp4" type="video/mp4" /></video>
           <span class="badge">▶ Video · +10 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="kaas" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>KAAS — Coffee Shop Brand Identity</h3>
-          <button class="like-btn" type="button" data-like="kaas" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">A warm cup of Arabic calligraphy</p>
+          <p class="work-meta" data-count="10">10 media • Branding</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Logo Design</span><span>Packaging</span></div>
@@ -2618,15 +2800,17 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="khubza">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/b0ea55682972.webp')">
           <img width="1200" height="662" decoding="async" src="assets/b0ea55682972.webp" alt="KHUBZA — bakery brand identity, hands holding a rustic loaf with Arabic logo" loading="lazy" />
           <span class="badge">+4 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="khubza" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>KHUBZA</h3>
-          <button class="like-btn" type="button" data-like="khubza" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">A bakery identity with character</p>
+          <p class="work-meta" data-count="4">4 media • Branding</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Logo Design</span><span>Bakery</span></div>
@@ -2638,15 +2822,17 @@
 
       <article class="work-card reveal" data-cat="infographic" data-project="infographic">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/8fa97680357d.webp')">
           <img width="1082" height="1922" decoding="async" src="assets/8fa97680357d.webp" alt="Infographic design presenting data in a clear visual format" loading="lazy" />
           <span class="badge">+4 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="infographic" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Infographic</p>
           <h3>Infographic Design</h3>
-          <button class="like-btn" type="button" data-like="infographic" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Complex data, clear at a glance</p>
+          <p class="work-meta" data-count="4">4 media • Infographic</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Infographic</span><span>Data Visualization</span><span>Layout</span></div>
@@ -2658,15 +2844,17 @@
 
       <article class="work-card reveal" data-cat="branding" data-project="wabar" data-video="https://vimeo.com/1179030669?share=copy&fl=sv&fe=ci">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/c45bef8ab150.webp')">
           <img width="1200" height="821" decoding="async" src="assets/c45bef8ab150.webp" alt="Wabar — home accessories brand, app and website screens in soft sage tones" loading="lazy" />
           <span class="badge">▶ Video · +3 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="wabar" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Wabar</h3>
-          <button class="like-btn" type="button" data-like="wabar" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Calm, minimal home accessories</p>
+          <p class="work-meta" data-count="3">3 media • Branding</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Home Accessories</span><span>Digital</span></div>
@@ -2678,15 +2866,17 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="contractors">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/92298bf565dd.webp')">
           <img width="960" height="540" decoding="async" src="assets/92298bf565dd.webp" alt="The Saudi Contractors Authority — presentation slide with Riyadh skyline" loading="lazy" />
           <span class="badge">+19 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="contractors" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>The Saudi Contractors Authority</h3>
-          <button class="like-btn" type="button" data-like="contractors" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Contracts and regulations, explained</p>
+          <p class="work-meta" data-count="19">19 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Corporate</span><span>Layout</span></div>
@@ -2698,15 +2888,17 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="denata">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/26b4828086f0.webp')">
           <img width="960" height="540" decoding="async" src="assets/26b4828086f0.webp" alt="De Nata — dessert brand identity, pastel de nata tarts with Portuguese tiles" loading="lazy" />
           <span class="badge">▶ Video · +13 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="denata" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>De Nata</h3>
-          <button class="like-btn" type="button" data-like="denata" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Artisanal dessert, Portuguese soul</p>
+          <p class="work-meta" data-count="13">13 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Brand Identity</span><span>Presentation</span><span>Food Brand</span></div>
@@ -2718,15 +2910,17 @@
 
       <article class="work-card reveal" data-cat="presentation" data-project="cybrani">
         <div class="work-card-in">
-        <div class="work-media">
+        <div class="work-media" style="--cover:url('assets/1d44192145b5.webp')">
           <img width="960" height="540" decoding="async" src="assets/1d44192145b5.webp" alt="Cybrani — Cyberani by Aramco Digital, profile and service portfolio cover" loading="lazy" />
           <span class="badge">+17 media</span>
           <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
-        </div>
+          <button class="like-btn" type="button" data-like="cybrani" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Cybrani</h3>
-          <button class="like-btn" type="button" data-like="cybrani" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+          <p class="work-tagline">Profile and services, structured</p>
+          <p class="work-meta" data-count="17">17 media • Slides</p>
+        </div>
         </div>
         <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
           <div class="work-tags"><span>Presentation</span><span>Service Portfolio</span><span>Technology</span></div>
@@ -3684,24 +3878,10 @@
       });
     }
   });
-  // Adaptive cover framing: each card's image area takes its cover
-  // image's own natural aspect ratio, so the cover fills the card
-  // edge to edge at full size with zero cropping and no backdrop
-  // bars — landscape and portrait covers alike, in every section.
-  // The ratio comes from the cover's width/height attributes right
-  // away (so the frame is reserved before the file arrives) and is
-  // refined from the loaded image's intrinsic dimensions.
-  document.querySelectorAll('.work-card[data-project] .work-media').forEach(function(media) {
-    var cover = media.querySelector('img:not(.hslide):not(.card-poster)');
-    if (!cover) return;
-    function fitCoverFrame() {
-      var w = cover.naturalWidth || parseInt(cover.getAttribute('width'), 10);
-      var h = cover.naturalHeight || parseInt(cover.getAttribute('height'), 10);
-      if (w && h) media.style.aspectRatio = w + ' / ' + h;
-    }
-    fitCoverFrame();
-    if (!cover.complete) cover.addEventListener('load', fitCoverFrame);
-  });
+  // Card covers sit in the fixed portrait frame (see the portrait
+  // overlay card CSS): contain-fit whole over a blurred backdrop
+  // of the same cover, so no artwork is cropped and every card in
+  // the grid shares one height.
   // Hover slideshow: while the pointer is over a card — or pressed and
   // moving over it on touch — the cover crossfades through the project's
   // own gallery images one after another; when the pointer leaves, the
@@ -4684,6 +4864,36 @@
     denata: { title:'دي ناتا', tags:['هوية بصرية','عرض تقديمي','علامة طعام'], paras:['تصميم هوية بصرية لـ«دي ناتا» يبرز الطبيعة الحِرفية للحلويات بلمسة عصرية أنيقة. يجمع بين التصوير المقرّب والألوان الراقية والزخارف المستوحاة من البرتغال لخلق إحساس بالأصالة والجودة الفاخرة.'] },
     cybrani: { title:'سايبراني', tags:['عرض تقديمي','ملف الخدمات','تقنية'], paras:['يغطي العرض التقديمي «الملف التعريفي وملف الخدمات» الخاص بـ«سايبراني» من أرامكو الرقمية، مسلّطًا الضوء على عروض الشركة في التقنية الرقمية والخدمات المتخصصة في قطاع التقنية.'] }
   };
+  var SHORT_CATS = { 'Branding':'Branding', 'Social Media':'Social', 'Presentation & Layout':'Slides', 'Logo & Typography':'Logo & Type', 'Infographic':'Infographic' };
+  var SHORT_CATS_AR = { 'Branding':'هوية بصرية', 'Social Media':'سوشيال', 'Presentation & Layout':'عروض', 'Logo & Typography':'شعار وخط', 'Infographic':'إنفوجرافيك' };
+  var TAGLINES_AR = {
+    karka: 'تراث مصري بروح جريئة ومرحة',
+    'alk-company-profile': '52 صفحة من المشاريع والقدرات',
+    'think-company-profile': 'ملف استشاري بثقة وحضور',
+    'cyberani-presentation': 'خدمات أمن سيبراني بعرض واضح',
+    healthcare: 'رعاية وثقة ولمسة إنسانية',
+    samsonite: 'قوة تراها بعينك',
+    canon: 'رؤية بلا حدود وحماية دائمة',
+    solvia: 'الحماية من الشمس كأسلوب حياة',
+    think: 'أفكار استشارية سهلة القراءة',
+    luppo: 'الحلم هو أن تأكل',
+    nabd: 'رعاية صحية عصرية تبني الثقة',
+    guideline: 'دليل هوية للثقة والنمو',
+    kafaah: 'امتثال مالي ببنية واضحة',
+    infographic2: 'تراث سعودي بالبيانات والخط',
+    kaizen: 'من المنشأ إلى الكوب دون تنازلات',
+    bouklet: 'أمن رقمي للحياة اليومية',
+    skincare: 'روتين متكامل بنعومة وفخامة',
+    hibrayer: 'حروف عربية بإيقاع عصري',
+    hibrayer2025: 'الخط العربي كسرد بصري',
+    kaas: 'كوب دافئ من الخط العربي',
+    khubza: 'هوية مخبز لها طابعها',
+    infographic: 'بيانات معقدة واضحة من نظرة واحدة',
+    wabar: 'إكسسوارات منزل هادئة وبسيطة',
+    contractors: 'العقود واللوائح بشرح واضح',
+    denata: 'حلويات حرفية بروح برتغالية',
+    cybrani: 'الملف والخدمات ببنية منظمة'
+  };
   var SERVICES_AR = [
     { t:'الهوية البصرية', d:'تصميم الشعارات وأنظمة الألوان والخطوط وأدلة هوية شاملة تُعرّف من أنت.', b:['تصميم الشعار والشعار العربي','أدلة الهوية البصرية','أنظمة الألوان والخطوط'] },
     { t:'سوشيال ميديا', d:'تصاميم سوشيال ميديا ومحتوى بهوية بصرية يحافظ على حضورك الرقمي متّسقًا وجذابًا.', b:['مفاهيم الحملات','تصميم المنشورات والقصص','الإخراج الفني'] },
@@ -4786,6 +4996,8 @@
     EN.projects[slug] = {
       title: txt(card.querySelector('h3')),
       cat: txt(card.querySelector('.work-cat')),
+      tagline: txt(card.querySelector('.work-tagline')),
+      count: card.querySelector('.work-meta') ? card.querySelector('.work-meta').getAttribute('data-count') : '',
       tags: $$('.work-tags span', card).map(txt),
       paras: $$('.work-expand-pad > p', card).map(function(p){ return p.innerHTML; })
     };
@@ -4867,7 +5079,7 @@
     setText($('#work .title'), S.workTitle);
     setText($('#work .lead'), S.workLead);
     $$('.filter').forEach(function(b){ var v = S.filters[b.getAttribute('data-filter')]; if (v != null) b.textContent = v; });
-    $$('.preview-btn').forEach(function(b){ setFirstText(b, S.preview); });
+    $$('.preview-btn').forEach(function(b){ setFirstText(b, S.preview); b.setAttribute('aria-label', S.preview.trim()); });
     setText($('a.btn-ghost[href*="behance"]'), S.behance);
     syncMoreLabel();
     setText($('#services .kicker'), S.svcKicker);
@@ -4928,6 +5140,10 @@
       var d = ar ? PROJECTS_AR[slug] : null;
       setText(card.querySelector('h3'), d ? d.title : en.title);
       setText(card.querySelector('.work-cat'), d ? (AR_CATS[en.cat] || en.cat) : en.cat);
+      setText(card.querySelector('.work-tagline'), ar ? (TAGLINES_AR[slug] || en.tagline) : en.tagline);
+      setText(card.querySelector('.work-meta'), ar
+        ? (en.count + ' صورة \u2022 ' + (SHORT_CATS_AR[en.cat] || en.cat))
+        : (en.count + ' media \u2022 ' + (SHORT_CATS[en.cat] || en.cat)));
       $$('.work-tags span', card).forEach(function(sp, i){
         var v = d ? d.tags[i] : en.tags[i];
         if (v != null) sp.textContent = v;
