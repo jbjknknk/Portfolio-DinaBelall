@@ -1413,20 +1413,34 @@
      full-width player stage while playing, with the player
      itself contain-fit so its poster frame also displays
      complete. */
-  #projectView.is-samsonite .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
-  #projectView.is-samsonite .pv-stage:not(.playing){min-height:0}
-  #projectView.is-samsonite .pv-stage.playing{width:100%}
-  #projectView.is-samsonite .stage-video{object-fit:contain}
-  #projectView.is-samsonite .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh;object-fit:contain}
-  #projectView.is-samsonite .pv-grid{align-items:start}
+  #projectView.is-samsonite .pv-stage,
+  #projectView.is-wego-campaign .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-samsonite .pv-stage:not(.playing),
+  #projectView.is-wego-campaign .pv-stage:not(.playing){min-height:0}
+  #projectView.is-samsonite .pv-stage.playing,
+  #projectView.is-wego-campaign .pv-stage.playing{width:100%}
+  #projectView.is-samsonite .stage-video,
+  #projectView.is-wego-campaign .stage-video{object-fit:contain}
+  #projectView.is-samsonite .gallery-stage img,
+  #projectView.is-wego-campaign .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh;object-fit:contain}
+  #projectView.is-samsonite .pv-grid,
+  #projectView.is-wego-campaign .pv-grid{align-items:start}
   #projectView.is-samsonite .pv-grid button img,
-  #projectView.is-samsonite .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-samsonite .pv-grid a img,
+  #projectView.is-wego-campaign .pv-grid button img,
+  #projectView.is-wego-campaign .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
   #projectView.is-samsonite .pv-grid button:hover img,
-  #projectView.is-samsonite .pv-grid a:hover img{transform:none}
+  #projectView.is-samsonite .pv-grid a:hover img,
+  #projectView.is-wego-campaign .pv-grid button:hover img,
+  #projectView.is-wego-campaign .pv-grid a:hover img{transform:none}
   #projectView.is-samsonite .gallery-thumbs button,
-  #projectView.is-samsonite .gallery-thumbs a{width:54px;height:68px}
+  #projectView.is-samsonite .gallery-thumbs a,
+  #projectView.is-wego-campaign .gallery-thumbs button,
+  #projectView.is-wego-campaign .gallery-thumbs a{width:54px;height:68px}
   #projectView.is-samsonite .gallery-thumbs button img,
-  #projectView.is-samsonite .gallery-thumbs a img{object-fit:contain}
+  #projectView.is-samsonite .gallery-thumbs a img,
+  #projectView.is-wego-campaign .gallery-thumbs button img,
+  #projectView.is-wego-campaign .gallery-thumbs a img{object-fit:contain}
   #projectView.is-think .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
   #projectView.is-think .pv-stage.playing{width:100%}
   #projectView.is-think .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
@@ -2784,6 +2798,29 @@
         </div>
       </article>
 
+      <article class="work-card reveal featured" data-cat="social" data-project="wego-campaign">
+        <div class="work-card-in">
+        <div class="work-media" style="--cover:url('assets/b0a3d1be7d9f.jpeg')">
+          <img class="card-poster" src="assets/b0a3d1be7d9f.jpeg" alt="" aria-hidden="true" />
+          <video class="card-video" width="720" height="1026" autoplay muted loop playsinline preload="metadata" poster="assets/b0a3d1be7d9f.jpeg" aria-hidden="true" tabindex="-1"><source src="assets/videos/v-50c659958fe6.mp4" type="video/mp4" /></video>
+          <span class="badge">▶ Video · +6 media</span>
+          <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
+          <button class="like-btn" type="button" data-like="wego-campaign" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+        <div class="work-head">
+          <p class="work-cat">Social Media</p>
+          <h3>Wego — One Step to Your Journey</h3>
+          <p class="work-tagline">Book your ticket in seconds</p>
+          <p class="work-meta" data-count="6">6 media • Social</p>
+        </div>
+        </div>
+        <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
+          <div class="work-tags"><span>Social Media</span><span>Advertising Campaign</span><span>App Campaign</span></div>
+          <p>A social media advertising campaign for the Wego travel app, built around one promise: one step and your journey begins. Six key visuals wrap a ring of boarding passes around Saudi travellers — at the airport, at home and on the terrace — each holding the app in hand, closing on a phone hero above the clouds: book your ticket in seconds, with every destination in the world between your hands. Wego's green carries through every frame, keeping the series instantly recognizable across every placement.</p>
+        </div></div></div>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Wego — One Step to Your Journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
+      </article>
+
       <article class="work-card reveal featured" data-cat="social" data-project="samsonite">
         <div class="work-card-in">
         <div class="work-media" style="--cover:url('assets/fb8ad64a034c.jpeg')">
@@ -3777,6 +3814,7 @@
   var GALLERIES = {
     karka:        ['assets/90eb1f159f0e.jpeg', 'assets/f15d4e7862ff.webp', 'assets/ca9d4b83c16c.webp', 'assets/e269877f41d8.webp', 'assets/8c1fb49155a2.webp', 'assets/8859a4fdbce7.webp', 'assets/be895f34c130.webp', 'assets/1bbd8dad93b6.webp', 'assets/260119307d4f.webp', 'assets/3ad92581ee84.webp', 'assets/e58a734df340.webp', 'assets/6f38ea4b962b.webp', 'assets/27e82b00b2a7.webp', 'assets/bdbad2022122.jpeg', 'assets/7db97e1e9765.jpeg'],
     healthcare:   ['assets/c209d8ef2d42.jpeg', 'assets/279bb016f7c5.webp', 'assets/2e9784b1d385.webp', 'assets/9708073bf928.webp', 'assets/ba5397d541d5.webp', 'assets/626336c01527.webp', 'assets/9cb9ea6d17d8.webp', 'assets/d9d5e8c288d3.webp', 'assets/b40f1f9659f4.webp', 'assets/cefd35e66b6e.webp', 'assets/2539846306d8.webp', 'assets/64bdd317d7af.webp', 'assets/f73b2d7fc396.webp', 'assets/5321c221ed84.webp', 'assets/c643159d9118.webp', 'assets/1bed13a63b46.webp', 'assets/6d5c9d6f2be3.webp', 'assets/39de1ae951f6.webp', 'assets/64b68e3a7b8d.webp', 'assets/ac0c8fbdc331.webp'],
+    'wego-campaign': ['assets/b0a3d1be7d9f.jpeg', 'assets/b8a61eac7501.jpeg', 'assets/e2cba1dd0301.jpeg', 'assets/0c100505796e.jpeg', 'assets/4538eb16b8ce.jpeg', 'assets/ffc6ae965547.jpeg', 'assets/d7ef3539cd2a.jpeg'],
     samsonite:    ['assets/fb8ad64a034c.jpeg', 'assets/04e40c45d2f8.webp', 'assets/2345b14c11ec.jpeg', 'assets/ef9a903080ff.jpeg', 'assets/043a6b89e071.jpeg', 'assets/3651f9e77283.jpeg', 'assets/c3ff320a0f11.jpeg'],
     canon:        ['assets/f02d4eea16c5.jpeg', 'assets/07ef68c081bf.webp', 'assets/4d576f1e5203.jpeg', 'assets/c5c93615f875.jpeg', 'assets/6886d3490798.jpeg'],
     solvia:       ['assets/0f486c07e344.jpeg', 'assets/c9595b4396ca.webp', 'assets/24937f5846cf.webp', 'assets/51a39ee2e6a3.webp', 'assets/651be6f4e31d.webp', 'assets/fdb9a734a419.webp'],
@@ -3846,6 +3884,7 @@
     // poster frame (samsonite-home-poster.jpg) being the gallery
     // still at that index. On the project page it also plays by
     // itself, muted and looping (GALLERY_AUTOPLAY).
+    'wego-campaign': ['assets/videos/v-6ff02bcda729.mp4'],
     samsonite: ['assets/videos/v-2056b2617940.mp4'],
     // The Canon film: the same treatment — a single self-hosted
     // clip as the canon gallery's first item, its poster frame
@@ -3919,7 +3958,7 @@
   // gallery the same way.
   // Only the LEAD item (index 0) autoplays — see pvShow — so the
   // full Al Rehab film at index 1 keeps its click-to-play behaviour.
-  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, samsonite: true, 'think-company-profile': true, 'alk-company-profile': true, 'cyberani-presentation': true, kaas: true, guideline: true };
+  var GALLERY_AUTOPLAY = { karka: true, healthcare: true, solvia: true, luppo: true, canon: true, samsonite: true, 'wego-campaign': true, 'think-company-profile': true, 'alk-company-profile': true, 'cyberani-presentation': true, kaas: true, guideline: true };
   var GALLERY_LINKS = {
     // Fallback for the hospital film: the same video on Vimeo,
     // offered as the "Watch on Vimeo" link under the stage. The
@@ -4597,6 +4636,7 @@
       pvView.classList.toggle('is-luppo', pvSlug === 'luppo');
       pvView.classList.toggle('is-canon', pvSlug === 'canon');
       pvView.classList.toggle('is-samsonite', pvSlug === 'samsonite');
+      pvView.classList.toggle('is-wego-campaign', pvSlug === 'wego-campaign');
       pvView.classList.toggle('is-think', pvSlug === 'think');
       pvView.classList.toggle('is-think-profile', pvSlug === 'think-company-profile');
       pvView.classList.toggle('is-alk-company-profile', pvSlug === 'alk-company-profile');
@@ -4787,7 +4827,7 @@
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-alk-company-profile'); pvView.classList.remove('is-cyberani-presentation'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); pvView.classList.remove('is-karka'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-wego-campaign'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-alk-company-profile'); pvView.classList.remove('is-cyberani-presentation'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); pvView.classList.remove('is-karka'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -5324,6 +5364,7 @@
   var PROJECTS_AR = {
     karka: { title:'كركة', tags:['هوية بصرية','تغليف','تراث مصري'], paras:['كركة هي علامة دجاج مقلي مصرية مستوحاة من روح ثقافة الشارع المصري النابضة بالحياة والجماليات المحلية التقليدية. يركّز المشروع على بناء هوية بصرية مميزة تمزج التراث الثقافي بأسلوب عصري ومرح ومتجدد. يجمع التوجّه الإبداعي بين الألوان الجريئة والزخارف المصرية التقليدية وعناصر جرافيكية فريدة لبناء شخصية قوية وسهلة التعرّف عليها للعلامة.'] },
     healthcare: { title:'هوية الرعاية الصحية والتواصل الرقمي', tags:['هوية بصرية','تواصل رقمي','رعاية صحية'], paras:['ركّز المشروع على تطوير الحضور البصري والرقمي للمستشفى من خلال استراتيجية هوية متكاملة تجمع بين هوية بصرية متّسقة ومحتوى تعليمي وترويجي وإنساني. استُخدمت ألوان دافئة وعناصر بصرية متماسكة للتعبير عن القيم الجوهرية للعلامة: الرعاية والثقة والاحترافية، مع إبراز المرافق الطبية المتقدمة والخبرات الطبية وتجارب المرضى الحقيقية.'] },
+    'wego-campaign': { title:'ويجو — خطوة واحدة وتبدأ رحلتك', tags:['سوشيال ميديا','حملة إعلانية','حملة تطبيق'], paras:['حملة إعلانية على السوشيال ميديا لتطبيق ويجو للسفر، مبنية على وعد واحد: خطوة واحدة وتبدأ رحلتك. ستة تصميمات رئيسية تلفّ حلقة من بطاقات الصعود حول مسافرين سعوديين — في المطار وفي البيت وعلى التراس — وكل منهم يمسك التطبيق في يده، وتُختتم بتصميم للهاتف فوق السحاب: احجز تذكرتك في ثواني، وكل وجهات العالم بين إيديك. أخضر ويجو يمرّ في كل تصميم، فيجعل السلسلة سهلة التمييز في كل ظهور.'] },
     samsonite: { title:'سامسونايت — صُممت لتحمّل الوزن', tags:['سوشيال ميديا','حملة إعلانية','عناصر بصرية رئيسية'], paras:['حملة إعلانية على السوشيال ميديا لحقيبة سامسونايت Proxis Spinner 75، مبنية على وعد واحد: قوة تراها بعينك. ستة عناصر بصرية رئيسية تضع الحقيبة أمام اختبارات مستحيلة — صخور تتحطم حولها تحت عنوان «أقوى من القوة»، ثم تحت عنوان «صُممت لتحمّل الوزن»: كوبري خرساني يستند على هيكلها، وتروس فولاذية متشققة، وقالب فولاذي مضغوط على شكل هيكلها، وقطع زجاجية هشة سليمة بجوار صخور متطايرة، وكتلة تلج تتشقق حولها. لوحة ألوان سينمائية داكنة بإضاءات درامية تجعل المنتج بطل المشهد والسلسلة سهلة التمييز في كل ظهور.'] },
     canon: { title:'كانون — كاميرات مراقبة ذكية', tags:['سوشيال ميديا','حملة إعلانية','تصميمات إعلانية'], paras:['حملة إعلانية على السوشيال ميديا لكاميرات مراقبة Canon، مبنية على وعد واحد: رؤية بلا حدود وحماية دائمة. أربع تصميمات رئيسية تجمع مشاهد ليلية سينمائية مع عناوين عربية جريئة — متابعة المنزل من الهاتف، حماية مع كل اتجاه، تغطية مستمرة للمنازل والأعمال، وكاميرات تتحرك مع كل تفصيلة. لوحة ليلية زرقاء موحدة مع رسومات درع مضيئة تربط السلسلة كلها في كل التصميمات.'] },
     solvia: { title:'سولفيا', tags:['سوشيال ميديا','حملة','إخراج فني'], paras:['حملة صيفية | المفهوم الإبداعي والإخراج الفني. سولفيا هي حملة واقٍ شمسي مستوحاة من الصيف، تحوّل الحماية اليومية من الشمس إلى تجربة نمط حياة مرغوبة. يدور المفهوم الإبداعي حول حرية الاستمتاع باللحظات المشمسة، جامعًا بين طاقة الصيف ورقيّ الإجازات الساحلية الفاخرة. يتميّز التوجّه البصري بلوحة ألوان نابضة من البرتقالي المشمس والأزرق المحيطي والدرجات المحايدة الدافئة.'] },
@@ -5357,6 +5398,7 @@
     'think-company-profile': 'ملف استشاري بثقة وحضور',
     'cyberani-presentation': 'خدمات أمن سيبراني بعرض واضح',
     healthcare: 'رعاية وثقة ولمسة إنسانية',
+    'wego-campaign': 'احجز تذكرتك في ثواني',
     samsonite: 'قوة تراها بعينك',
     canon: 'رؤية بلا حدود وحماية دائمة',
     solvia: 'الحماية من الشمس كأسلوب حياة',
