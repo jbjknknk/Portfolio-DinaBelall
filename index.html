@@ -404,11 +404,11 @@
     font-family:"Playfair Display",serif;font-weight:400;
     font-size:clamp(26px,3.8vw,38px);line-height:1.12;margin:0 0 14px;letter-spacing:.005em;
   }
-  /* Name + availability pill on one centred line beside the name;
-     on narrow phones the pill wraps to its own centred line
-     directly under the name instead of crowding it. In RTL the
-     flex row flips, so the pill sits on the other side. */
-  .hero-name-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px}
+  /* Name + a single small availability dot on one centred line
+     beside the name, phone and laptop alike — no text, so nothing
+     crowds the name. In RTL the flex row flips, so the dot sits
+     on the other side. */
+  .hero-name-row{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:10px;margin:0 0 14px}
   .hero-name-row h1{margin:0}
   .hero-role{
     margin:0 0 20px;color:var(--teal-bright);font-weight:700;
@@ -494,17 +494,12 @@
     background:var(--teal);border-color:var(--teal);color:#fff;border-radius:12px;
   }
   .btn-hero-solid:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
-  /* Availability pill beside the name (see .hero-name-row) and the
-     WhatsApp link centred under the hero buttons, in the site's
-     own dark-green/mint palette. */
+  /* Availability dot beside the name (see .hero-name-row) — just a
+     small pulsing mint dot, no text or pill — and the WhatsApp
+     link centred under the hero buttons, in the site's own
+     dark-green/mint palette. */
   .hero-avail{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
-  .avail-badge{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:7px 14px;border-radius:999px;
-    background:rgba(4,17,15,.55);border:1px solid rgba(33,150,127,.55);
-    color:rgba(244,239,232,.92);font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;
-  }
-  .avail-dot{position:relative;width:8px;height:8px;flex:none;border-radius:50%;background:var(--teal-bright)}
+  .avail-dot{position:relative;width:11px;height:11px;flex:none;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 0 3px rgba(33,150,127,.22),0 0 10px rgba(33,150,127,.55)}
   .avail-dot::after{
     content:"";position:absolute;inset:-4px;border-radius:50%;
     border:1px solid rgba(33,150,127,.8);opacity:0;
@@ -525,7 +520,7 @@
   .btn-hero-wa:active{transform:scale(.98)}
   .btn-hero-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
   .btn-hero-wa:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
-  html[dir="rtl"] .hero-avail,html[dir="rtl"] .avail-badge{font-family:"Cairo",sans-serif}
+  html[dir="rtl"] .hero-avail{font-family:"Cairo",sans-serif}
   @media (prefers-reduced-motion: reduce){
     .avail-dot::after{animation:none}
     .btn-hero-wa{transition:none}
@@ -2729,7 +2724,7 @@
     </div>
     <div class="hero-name-row">
       <h1>Dina Belall Higazy</h1>
-      <span class="avail-badge"><span class="avail-dot" aria-hidden="true"></span><span class="avail-text">Available for remote projects</span></span>
+      <span class="avail-dot" role="img" title="Available for remote projects" aria-label="Available for remote projects"></span>
     </div>
     <p class="hero-role">Brand Identity &amp; Graphic Design</p>
     <h2 class="hero-headline"><span class="hl-line" data-text="Creating Visual Identities">Creating Visual Identities</span><span class="hl-line" data-text="With Meaning &amp; Character.">With Meaning &amp; Character.</span></h2>
@@ -5645,7 +5640,7 @@
     heroSub: txt($('.hero-sub')),
     ctaWork: txt($('.cta-work')),
     ctaExplore: ($('.cta-explore') && $('.cta-explore').firstChild) ? $('.cta-explore').firstChild.textContent : '',
-    availBadge: txt($('.avail-text')), waHero: txt($('.wa-hero-text')),
+    availBadge: ($('.avail-dot') ? $('.avail-dot').getAttribute('aria-label') : ''), waHero: txt($('.wa-hero-text')),
     cvDownload: txt($('.cv-download')),
     marquee: $$('#marqueeTrack > span').slice(0, 7).map(function(s){ return s.firstChild ? s.firstChild.textContent : ''; }),
     fanKicker: txt($('#fanKicker')),
@@ -5759,7 +5754,8 @@
     if (heroSubEl && S.heroSub != null) heroSubEl.setAttribute('data-text', S.heroSub);
     setText($('.cta-work'), S.ctaWork);
     setFirstText($('.cta-explore'), S.ctaExplore);
-    setText($('.avail-text'), S.availBadge);
+    var availDotEl = $('.avail-dot');
+    if (availDotEl && S.availBadge){ availDotEl.setAttribute('title', S.availBadge); availDotEl.setAttribute('aria-label', S.availBadge); }
     setText($('.wa-hero-text'), S.waHero);
     var waHeroEl = $('.btn-hero-wa');
     if (waHeroEl && S.waHero) waHeroEl.setAttribute('aria-label', S.waHero);
