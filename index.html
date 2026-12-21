@@ -404,6 +404,12 @@
     font-family:"Playfair Display",serif;font-weight:400;
     font-size:clamp(26px,3.8vw,38px);line-height:1.12;margin:0 0 14px;letter-spacing:.005em;
   }
+  /* Name + availability pill on one centred line beside the name;
+     on narrow phones the pill wraps to its own centred line
+     directly under the name instead of crowding it. In RTL the
+     flex row flips, so the pill sits on the other side. */
+  .hero-name-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px}
+  .hero-name-row h1{margin:0}
   .hero-role{
     margin:0 0 20px;color:var(--teal-bright);font-weight:700;
     letter-spacing:.12em;text-transform:uppercase;font-size:clamp(11.5px,1.8vw,14.5px);text-indent:.12em;
@@ -429,13 +435,13 @@
      is what the ~ combinator keys on. If the logo never plays, its
      own fallbacks (load / error / timeout) still add .play, so the
      text can never be stranded invisible. */
-  html.js-reveal .hero-inner h1,
+  html.js-reveal .hero-inner .hero-name-row,
   html.js-reveal .hero-inner .hero-role,
   html.js-reveal .hero-inner .hero-headline,
   html.js-reveal .hero-inner .hero-sub,
   html.js-reveal .hero-inner .hero-actions,
   html.js-reveal .hero-inner .hero-avail{opacity:0}
-  html.js-reveal .hero-logo.play ~ h1{animation:heroTextIn .9s cubic-bezier(.22,.61,.21,1) .6s both}
+  html.js-reveal .hero-logo.play ~ .hero-name-row{animation:heroTextIn .9s cubic-bezier(.22,.61,.21,1) .6s both}
   html.js-reveal .hero-logo.play ~ .hero-role{animation:heroTextIn .9s cubic-bezier(.22,.61,.21,1) .85s both}
   html.js-reveal .hero-logo.play ~ .hero-headline{animation:heroTextIn .9s cubic-bezier(.22,.61,.21,1) 1.12s both}
   html.js-reveal .hero-logo.play ~ .hero-sub{animation:heroTextIn .9s cubic-bezier(.22,.61,.21,1) 1.39s both}
@@ -445,7 +451,7 @@
      seconds after load no matter what happened with the logo
      timing, ending any running entrance and resting the words at
      full opacity, so the hero copy can never be stranded hidden. */
-  html.js-reveal .hero-inner.text-done h1,
+  html.js-reveal .hero-inner.text-done .hero-name-row,
   html.js-reveal .hero-inner.text-done .hero-role,
   html.js-reveal .hero-inner.text-done .hero-headline,
   html.js-reveal .hero-inner.text-done .hero-sub,
@@ -456,13 +462,13 @@
     to{opacity:1;transform:translateY(0)}
   }
   @media (prefers-reduced-motion: reduce){
-    html.js-reveal .hero-inner h1,
+    html.js-reveal .hero-inner .hero-name-row,
     html.js-reveal .hero-inner .hero-role,
     html.js-reveal .hero-inner .hero-headline,
     html.js-reveal .hero-inner .hero-sub,
     html.js-reveal .hero-inner .hero-actions,
     html.js-reveal .hero-inner .hero-avail{opacity:1}
-    html.js-reveal .hero-logo.play ~ h1,
+    html.js-reveal .hero-logo.play ~ .hero-name-row,
     html.js-reveal .hero-logo.play ~ .hero-role,
     html.js-reveal .hero-logo.play ~ .hero-headline,
     html.js-reveal .hero-logo.play ~ .hero-sub,
@@ -488,16 +494,15 @@
     background:var(--teal);border-color:var(--teal);color:#fff;border-radius:12px;
   }
   .btn-hero-solid:hover{background:var(--teal-bright);border-color:var(--teal-bright)}
-  /* Availability row — a quiet pill + WhatsApp link centred under
-     the hero buttons, in the site's own dark-green/mint palette.
-     Self-contained (one block of markup + these rules) so it can
-     be lifted out without touching anything else in the hero. */
+  /* Availability pill beside the name (see .hero-name-row) and the
+     WhatsApp link centred under the hero buttons, in the site's
+     own dark-green/mint palette. */
   .hero-avail{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:16px}
   .avail-badge{
     display:inline-flex;align-items:center;gap:8px;
     padding:7px 14px;border-radius:999px;
     background:rgba(4,17,15,.55);border:1px solid rgba(33,150,127,.55);
-    color:rgba(244,239,232,.92);font-size:13px;font-weight:600;line-height:1.35;
+    color:rgba(244,239,232,.92);font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;
   }
   .avail-dot{position:relative;width:8px;height:8px;flex:none;border-radius:50%;background:var(--teal-bright)}
   .avail-dot::after{
@@ -520,7 +525,7 @@
   .btn-hero-wa:active{transform:scale(.98)}
   .btn-hero-wa svg{width:16px;height:16px;fill:currentColor;flex:none}
   .btn-hero-wa:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
-  html[dir="rtl"] .hero-avail{font-family:"Cairo",sans-serif}
+  html[dir="rtl"] .hero-avail,html[dir="rtl"] .avail-badge{font-family:"Cairo",sans-serif}
   @media (prefers-reduced-motion: reduce){
     .avail-dot::after{animation:none}
     .btn-hero-wa{transition:none}
@@ -2722,7 +2727,10 @@
         </div>
       </div>
     </div>
-    <h1>Dina Belall Higazy</h1>
+    <div class="hero-name-row">
+      <h1>Dina Belall Higazy</h1>
+      <span class="avail-badge"><span class="avail-dot" aria-hidden="true"></span><span class="avail-text">Available for remote projects</span></span>
+    </div>
     <p class="hero-role">Brand Identity &amp; Graphic Design</p>
     <h2 class="hero-headline"><span class="hl-line" data-text="Creating Visual Identities">Creating Visual Identities</span><span class="hl-line" data-text="With Meaning &amp; Character.">With Meaning &amp; Character.</span></h2>
     <p class="hero-sub" data-text="I create distinctive brand identities, Arabic logos, and visual communication systems that bring brands to life.">I create distinctive brand identities, Arabic logos, and visual communication systems that bring brands to life.</p>
@@ -2731,7 +2739,6 @@
       <a class="btn btn-hero-outline cta-work" href="#contact">Let's Work Together</a>
     </div>
     <div class="hero-avail">
-      <span class="avail-badge"><span class="avail-dot" aria-hidden="true"></span><span class="avail-text">Available for remote projects</span></span>
       <a class="btn-hero-wa" href="https://wa.me/201026544787" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg><span class="wa-hero-text">WhatsApp</span></a>
     </div>
   </div>
