@@ -967,7 +967,7 @@
      number's own glyphs with the gradient; with the band
      parked off-canvas, parts of the glyphs fell outside the
      no-repeat background and vanished between sweeps.) The
-     numbers are language-neutral ("30+", "AR + EN" in both
+     numbers are language-neutral ("100+", "4+", "AR + EN" in both
      languages) and the language script never rewrites them,
      so the data-text copies stay in step on their own. The
      second stat is phased after the first. */
@@ -983,6 +983,7 @@
     animation:shineSweep 4.5s ease-in-out .5s infinite;
   }
   .about-stats .stat:nth-child(2) b::after{animation-delay:1.75s}
+  .about-stats .stat:nth-child(3) b::after{animation-delay:3s}
   @media (prefers-reduced-motion: reduce){
     .scroll-cue-icon,.work-card .work-toggle svg,.more-wrap .more-btn svg,
     .preview-btn span,.cta-explore>span,.pv-back .pv-arrow,.soc,.svc-ind,
@@ -2254,7 +2255,7 @@
   }
   html[dir="rtl"] .work-head h3{font-family:"Cairo",sans-serif}
   .work-tagline{
-    margin:5px 0 0;color:rgba(244,239,232,.9);font-size:13.5px;font-weight:600;line-height:1.45;
+    margin:5px 0 0;color:rgba(244,239,232,.92);font-size:12.8px;font-weight:600;line-height:1.45;
     text-shadow:0 1px 8px rgba(0,0,0,.6);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
   }
@@ -2285,7 +2286,7 @@
     .work-card.expanded .work-head{padding-bottom:12px}
     .work-head h3,.work-card.featured .work-head h3,
     .work-card.expanded .work-head h3,.work-card.featured.expanded .work-head h3{font-size:15px}
-    .work-tagline{font-size:12.5px}
+    .work-tagline{font-size:11.8px;line-height:1.42}
     .work-meta{font-size:11px;margin-top:6px;padding-right:32px}
     html[dir="rtl"] .work-meta{padding-right:0;padding-left:32px}
     .preview-btn{width:34px;height:34px;min-height:34px;top:10px;left:10px}
@@ -2811,7 +2812,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Karka</h3>
-          <p class="work-tagline">Egyptian heritage, bold and playful</p>
+          <p class="work-tagline">Folk identity from khayamiya, khamsa &amp; lantern — no characters.</p>
           <p class="work-meta" data-count="14">14 media • Branding</p>
         </div>
         </div>
@@ -2834,7 +2835,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Al-Khalil Contracting — Company Portfolio</h3>
-          <p class="work-tagline">52 pages of projects and capability</p>
+          <p class="work-tagline">52 pages proving capability, project by project, in teal &amp; bronze.</p>
           <p class="work-meta" data-count="52">52 media • Slides</p>
         </div>
         </div>
@@ -2857,7 +2858,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>THINK — Company Profile 2026–2027</h3>
-          <p class="work-tagline">A consultancy profile with confidence</p>
+          <p class="work-tagline">Navy, orange &amp; bold type carrying a consultancy story with confidence.</p>
           <p class="work-meta" data-count="26">26 media • Slides</p>
         </div>
         </div>
@@ -2880,7 +2881,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Cyberani — Services Presentation</h3>
-          <p class="work-tagline">Cybersecurity services, clearly presented</p>
+          <p class="work-tagline">Cybersecurity expertise organised into one clear, structured system.</p>
           <p class="work-meta" data-count="24">24 media • Slides</p>
         </div>
         </div>
@@ -2903,7 +2904,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Healthcare Branding &amp; Digital Communication</h3>
-          <p class="work-tagline">Care, trust and a human touch</p>
+          <p class="work-tagline">Warm colour and human stories turning a hospital into a trusted brand.</p>
           <p class="work-meta" data-count="19">19 media • Slides</p>
         </div>
         </div>
@@ -2926,7 +2927,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Wego — One Step to Your Journey</h3>
-          <p class="work-tagline">Book your ticket in seconds</p>
+          <p class="work-tagline">A ring of boarding passes around travellers, app always in hand.</p>
           <p class="work-meta" data-count="6">6 media • Social</p>
         </div>
         </div>
@@ -2949,7 +2950,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Samsonite — Built to Bear the Weight</h3>
-          <p class="work-tagline">Strength you can see</p>
+          <p class="work-tagline">Impossible tests — bridge, steel, ice — proving strength you can see.</p>
           <p class="work-meta" data-count="6">6 media • Social</p>
         </div>
         </div>
@@ -2972,7 +2973,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Canon — Smart Security Cameras</h3>
-          <p class="work-tagline">Limitless vision, constant protection</p>
+          <p class="work-tagline">Night scenes and a glowing shield: protection in every direction.</p>
           <p class="work-meta" data-count="4">4 media • Social</p>
         </div>
         </div>
@@ -2995,7 +2996,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>SOLVIA</h3>
-          <p class="work-tagline">Sun protection as a lifestyle</p>
+          <p class="work-tagline">Sun protection as a luxury summer holiday, orange &amp; ocean blue.</p>
           <p class="work-meta" data-count="5">5 media • Social</p>
         </div>
         </div>
@@ -3017,7 +3018,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>THINK — Business Consultancy Carousel</h3>
-          <p class="work-tagline">Consulting insights, made scannable</p>
+          <p class="work-tagline">Consulting topics in one navy-orange system, scannable in seconds.</p>
           <p class="work-meta" data-count="6">6 media • Social</p>
         </div>
         </div>
@@ -3040,7 +3041,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Luppo Dream</h3>
-          <p class="work-tagline">The dream is to eat</p>
+          <p class="work-tagline">“The dream is to eat” — first bite, chocolate wave, caramel stairway.</p>
           <p class="work-meta" data-count="6">6 media • Social</p>
         </div>
         </div>
@@ -3063,7 +3064,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Nabd Clinic</h3>
-          <p class="work-tagline">Modern healthcare, built on trust</p>
+          <p class="work-tagline">A clean, modern identity carrying trust from print to app.</p>
           <p class="work-meta" data-count="12">12 media • Branding</p>
         </div>
         </div>
@@ -3086,7 +3087,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Brand Guideline — Enhance</h3>
-          <p class="work-tagline">A guideline for trust and growth</p>
+          <p class="work-tagline">Dark blue for trust, bright green for growth — one simple system.</p>
           <p class="work-meta" data-count="32">32 media • Branding</p>
         </div>
         </div>
@@ -3107,7 +3108,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Company Profile — Kafaah</h3>
-          <p class="work-tagline">Financial compliance, clearly structured</p>
+          <p class="work-tagline">Financial compliance and accounting systems, structured for clarity.</p>
           <p class="work-meta" data-count="1">1 media • Slides</p>
         </div>
         </div>
@@ -3129,7 +3130,7 @@
         <div class="work-head">
           <p class="work-cat">Infographic</p>
           <h3>Infographic 2</h3>
-          <p class="work-tagline">Saudi heritage in data and type</p>
+          <p class="work-tagline">Saudi heritage in green &amp; gold, Arabic type meets bold data.</p>
           <p class="work-meta" data-count="3">3 media • Infographic</p>
         </div>
         </div>
@@ -3151,7 +3152,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Kaizen</h3>
-          <p class="work-tagline">From origin to cup, no compromises</p>
+          <p class="work-tagline">Continuous improvement in every stage, from origin to cup.</p>
           <p class="work-meta" data-count="1">1 media • Slides</p>
         </div>
         </div>
@@ -3173,7 +3174,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Bouklet</h3>
-          <p class="work-tagline">Digital security for everyday life</p>
+          <p class="work-tagline">Warm, calm scenes making digital security part of everyday life.</p>
           <p class="work-meta" data-count="4">4 media • Slides</p>
         </div>
         </div>
@@ -3195,7 +3196,7 @@
         <div class="work-head">
           <p class="work-cat">Social Media</p>
           <h3>Skincare</h3>
-          <p class="work-tagline">A complete routine, soft and luxurious</p>
+          <p class="work-tagline">Six steps, one soft ritual — warm light and flowing forms.</p>
           <p class="work-meta" data-count="8">8 media • Social</p>
         </div>
         </div>
@@ -3217,7 +3218,7 @@
         <div class="work-head">
           <p class="work-cat">Logo &amp; Typography</p>
           <h3>Hibrayer 2026</h3>
-          <p class="work-tagline">Arabic letters with contemporary rhythm</p>
+          <p class="work-tagline">Each word a composition: meaning drawn through form and rhythm.</p>
           <p class="work-meta" data-count="18">18 media • Logo &amp; Type</p>
         </div>
         </div>
@@ -3239,7 +3240,7 @@
         <div class="work-head">
           <p class="work-cat">Logo &amp; Typography</p>
           <h3>Hibrayer 2025</h3>
-          <p class="work-tagline">Calligraphy as visual storytelling</p>
+          <p class="work-tagline">A February of letters — hierarchy, colour and visual storytelling.</p>
           <p class="work-meta" data-count="14">14 media • Logo &amp; Type</p>
         </div>
         </div>
@@ -3262,7 +3263,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>KAAS — Coffee Shop Brand Identity</h3>
-          <p class="work-tagline">A warm cup of Arabic calligraphy</p>
+          <p class="work-tagline">The word “cup” in flowing calligraphy, diamond pattern throughout.</p>
           <p class="work-meta" data-count="10">10 media • Branding</p>
         </div>
         </div>
@@ -3284,7 +3285,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>KHUBZA</h3>
-          <p class="work-tagline">A bakery identity with character</p>
+          <p class="work-tagline">A full bakery identity — logo and palette built around its character.</p>
           <p class="work-meta" data-count="4">4 media • Branding</p>
         </div>
         </div>
@@ -3306,7 +3307,7 @@
         <div class="work-head">
           <p class="work-cat">Infographic</p>
           <h3>Infographic Design</h3>
-          <p class="work-tagline">Complex data, clear at a glance</p>
+          <p class="work-tagline">Complex data turned into a story you grasp at a glance.</p>
           <p class="work-meta" data-count="4">4 media • Infographic</p>
         </div>
         </div>
@@ -3328,7 +3329,7 @@
         <div class="work-head">
           <p class="work-cat">Branding</p>
           <h3>Wabar</h3>
-          <p class="work-tagline">Calm, minimal home accessories</p>
+          <p class="work-tagline">Soft neutrals and clean imagery for a calm, premium home.</p>
           <p class="work-meta" data-count="3">3 media • Branding</p>
         </div>
         </div>
@@ -3350,7 +3351,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>The Saudi Contractors Authority</h3>
-          <p class="work-tagline">Contracts and regulations, explained</p>
+          <p class="work-tagline">Execution contracts and regulations, explained step by step.</p>
           <p class="work-meta" data-count="19">19 media • Slides</p>
         </div>
         </div>
@@ -3372,7 +3373,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>De Nata</h3>
-          <p class="work-tagline">Artisanal dessert, Portuguese soul</p>
+          <p class="work-tagline">Close-up craft and Portuguese patterns, artisanal yet elegant.</p>
           <p class="work-meta" data-count="13">13 media • Slides</p>
         </div>
         </div>
@@ -3394,7 +3395,7 @@
         <div class="work-head">
           <p class="work-cat">Presentation &amp; Layout</p>
           <h3>Cybrani</h3>
-          <p class="work-tagline">Profile and services, structured</p>
+          <p class="work-tagline">Digital technology services in one structured profile system.</p>
           <p class="work-meta" data-count="17">17 media • Slides</p>
         </div>
         </div>
@@ -3565,9 +3566,14 @@
     </div>
     <div class="about-stats reveal">
       <div class="stat">
-        <b data-text="30+">30+</b>
+        <b data-text="100+">100+</b>
         <span>Projects Completed</span>
         <p>Identities, campaigns, and design systems delivered across branding, social, and print.</p>
+      </div>
+      <div class="stat">
+        <b data-text="4+">4+</b>
+        <span>Years Experience</span>
+        <p>Brand identity, Arabic logos, social media and presentations, delivered remotely.</p>
       </div>
       <div class="stat">
         <b data-text="AR + EN">AR + EN</b>
@@ -5541,33 +5547,33 @@
   var SHORT_CATS = { 'Branding':'Branding', 'Social Media':'Social', 'Presentation & Layout':'Slides', 'Logo & Typography':'Logo & Type', 'Infographic':'Infographic' };
   var SHORT_CATS_AR = { 'Branding':'هوية بصرية', 'Social Media':'سوشيال', 'Presentation & Layout':'عروض', 'Logo & Typography':'شعار وخط', 'Infographic':'إنفوجرافيك' };
   var TAGLINES_AR = {
-    karka: 'تراث مصري بروح جريئة ومرحة',
-    'alk-company-profile': '52 صفحة من المشاريع والقدرات',
-    'think-company-profile': 'ملف استشاري بثقة وحضور',
-    'cyberani-presentation': 'خدمات أمن سيبراني بعرض واضح',
-    healthcare: 'رعاية وثقة ولمسة إنسانية',
-    'wego-campaign': 'احجز تذكرتك في ثواني',
-    samsonite: 'قوة تراها بعينك',
-    canon: 'رؤية بلا حدود وحماية دائمة',
-    solvia: 'الحماية من الشمس كأسلوب حياة',
-    think: 'أفكار استشارية سهلة القراءة',
-    luppo: 'الحلم هو أن تأكل',
-    nabd: 'رعاية صحية عصرية تبني الثقة',
-    guideline: 'دليل هوية للثقة والنمو',
-    kafaah: 'امتثال مالي ببنية واضحة',
-    infographic2: 'تراث سعودي بالبيانات والخط',
-    kaizen: 'من المنشأ إلى الكوب دون تنازلات',
-    bouklet: 'أمن رقمي للحياة اليومية',
-    skincare: 'روتين متكامل بنعومة وفخامة',
-    hibrayer: 'حروف عربية بإيقاع عصري',
-    hibrayer2025: 'الخط العربي كسرد بصري',
-    kaas: 'كوب دافئ من الخط العربي',
-    khubza: 'هوية مخبز لها طابعها',
-    infographic: 'بيانات معقدة واضحة من نظرة واحدة',
-    wabar: 'إكسسوارات منزل هادئة وبسيطة',
-    contractors: 'العقود واللوائح بشرح واضح',
-    denata: 'حلويات حرفية بروح برتغالية',
-    cybrani: 'الملف والخدمات ببنية منظمة'
+    karka: 'هوية شعبية من الخيامية والخمسة والفانوس، بلا شخصيات مرسومة.',
+    'alk-company-profile': '52 صفحة تثبت القدرة مشروعًا بعد مشروع، بالأخضر والبرونزي.',
+    'think-company-profile': 'كحلي وبرتقالي وخط جريء يحمل قصة استشارية بثقة.',
+    'cyberani-presentation': 'خبرة أمن سيبراني منظمة في نظام بصري واضح ومرتب.',
+    healthcare: 'ألوان دافئة وقصص إنسانية تحوّل المستشفى لعلامة موثوقة.',
+    'wego-campaign': 'حلقة بطاقات صعود حول المسافرين، والتطبيق دائمًا في اليد.',
+    samsonite: 'اختبارات مستحيلة — كوبري وفولاذ وتلج — تثبت قوة تراها بعينك.',
+    canon: 'مشاهد ليلية ودرع مضيء: حماية في كل اتجاه.',
+    solvia: 'حماية شمس بروح إجازة صيفية فاخرة، ببرتقالي وأزرق محيطي.',
+    think: 'موضوعات استشارية بنظام كحلي وبرتقالي، تُقرأ في ثوانٍ.',
+    luppo: '«الحلم هو أن تأكل» — قضمة أولى وموجة شوكولاتة وسلّم كراميل.',
+    nabd: 'هوية نظيفة وعصرية تحمل الثقة من المطبوعات للتطبيق.',
+    guideline: 'أزرق داكن للثقة وأخضر زاهٍ للنمو — نظام واحد بسيط.',
+    kafaah: 'امتثال مالي وأنظمة محاسبية ببنية واضحة وسهلة القراءة.',
+    infographic2: 'تراث سعودي بالأخضر والذهبي، خط عربي يلتقي ببيانات جريئة.',
+    kaizen: 'تحسين مستمر في كل مرحلة، من المنشأ إلى الكوب.',
+    bouklet: 'مشاهد دافئة وهادئة تجعل الأمن الرقمي جزءًا من اليوم.',
+    skincare: 'ست خطوات وطقس واحد ناعم — إضاءة دافئة وعناصر انسيابية.',
+    hibrayer: 'كل كلمة تكوين بصري: المعنى مرسوم بالشكل والإيقاع.',
+    hibrayer2025: 'فبراير من الحروف — تسلسل بصري ولون وسرد بالخط.',
+    kaas: 'كلمة «كأس» بخط انسيابي ونقشة معيّنات في كل مكان.',
+    khubza: 'هوية مخبز كاملة — شعار وألوان مبنية على طابع العلامة.',
+    infographic: 'بيانات معقدة تتحول لقصة تُفهم من نظرة واحدة.',
+    wabar: 'درجات محايدة ناعمة وصور نظيفة لبيت هادئ وراقٍ.',
+    contractors: 'عقود التنفيذ واللوائح، مشروحة خطوة بخطوة.',
+    denata: 'حِرفة مقرّبة وزخارف برتغالية بروح أصيلة وأنيقة.',
+    cybrani: 'خدمات تقنية رقمية في نظام ملف تعريفي منظم.'
   };
   var SERVICES_AR = [
     { t:'الهوية البصرية', d:'تصميم الشعارات وأنظمة الألوان والخطوط وأدلة هوية شاملة تُعرّف من أنت.', b:['تصميم الشعار والشعار العربي','أدلة الهوية البصرية','أنظمة الألوان والخطوط'] },
@@ -5607,6 +5613,7 @@
     aiToolsTitle:'أدوات مدعومة بالذكاء الاصطناعي',
     stats:[
       { s:'مشروع مكتمل', p:'هويات وحملات وأنظمة تصميم تم تسليمها في مجالات الهوية والسوشيال ميديا والمطبوعات.' },
+      { s:'سنين خبرة', p:'هوية بصرية وشعارات عربية وسوشيال ميديا وعروض تقديمية، تُسلَّم عن بُعد.' },
       { s:'تصميم ثنائي اللغة', p:'الخط العربي والخط اللاتيني، مصمّمان ليعملا معًا بجمال.' }
     ],
     skillsKicker:'مهاراتي', skillsTitle:'الأدوات التي أعمل بها',
