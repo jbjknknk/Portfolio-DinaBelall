@@ -16,7 +16,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
-<script>document.documentElement.classList.add('js-reveal');</script>
+<script>
+document.documentElement.classList.add('js-reveal');
+/* Intro showreel gate — decided before first paint so the overlay
+   never flashes on loads that should not see it: once per browser
+   session only, never for direct section/project links (shared
+   links open straight to their content), never with reduced
+   motion. The overlay markup + player script sit at the top of
+   <body>; this only stamps the class the CSS keys on. */
+(function(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('section') || params.get('project')) return;
+    if (window.location.hash && window.location.hash !== '#top') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (sessionStorage.getItem('portfolio-intro-seen')) return;
+    sessionStorage.setItem('portfolio-intro-seen', '1');
+    document.documentElement.classList.add('intro-on');
+  } catch (e) {}
+})();
+</script>
 <style>
   :root{
     color-scheme: dark;
@@ -67,6 +86,47 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
   .serif{font-family:"Playfair Display",Georgia,serif}
   .ar{font-family:"Cairo",sans-serif}
+
+  /* ---------- Intro showreel (first load of a session) ----------
+     Full-screen dark-green overlay playing the showreel the moment
+     the site opens. Hidden unless the head gate stamped .intro-on
+     on <html> (once per session; direct section/project links and
+     reduced-motion never get it). The video is contain-fit — never
+     cropped — letterboxing on the site's dark green, which matters
+     most on portrait phones. Skip sits in the top corner from the
+     first frame; skipping or the video ending fades the overlay
+     out over the hero. No text besides Skip. */
+  .intro-overlay{display:none}
+  html.intro-on{overflow:hidden}
+  html.intro-on body{overflow:hidden}
+  html.intro-on .intro-overlay{
+    display:block;position:fixed;inset:0;z-index:300;
+    background:
+      radial-gradient(1200px 800px at 50% 38%, rgba(13,54,46,.9) 0%, rgba(9,39,34,.55) 48%, rgba(4,15,12,0) 78%),
+      linear-gradient(180deg,#061c16 0%,#040e0b 55%,#050807 100%);
+    opacity:1;transition:opacity .65s ease;
+  }
+  html.intro-on .intro-overlay.intro-leaving{opacity:0;pointer-events:none}
+  .intro-video{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;background:transparent;
+  }
+  .intro-skip{
+    position:absolute;z-index:2;
+    top:max(18px,env(safe-area-inset-top,0px));
+    inset-inline-end:max(18px,env(safe-area-inset-right,0px));
+    min-height:44px;padding:10px 24px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--teal-bright);color:#eafff8;
+    background:rgba(4,17,15,.55);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-family:"Manrope",system-ui,sans-serif;font-size:15px;font-weight:700;
+    letter-spacing:.04em;line-height:1;
+    transition:background .25s ease,border-color .25s ease,transform .15s ease;
+  }
+  html[dir="rtl"] .intro-skip{font-family:"Cairo",sans-serif;letter-spacing:0}
+  .intro-skip:hover{background:rgba(30,138,115,.28)}
+  .intro-skip:active{transform:scale(.97)}
+  .intro-skip:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
 
   /* ---------- Header ---------- */
   header{
@@ -2610,6 +2670,71 @@
 </head>
 <body>
 
+<!-- INTRO SHOWREEL — plays first thing on the first load of a
+     session (the head gate stamps html.intro-on; without it this
+     stays display:none and the video file is never fetched, since
+     the src is only set by the script below when the intro runs).
+     Muted + playsinline so it autoplays everywhere; the file has
+     no audio track. Skip, the video ending, a load/play failure,
+     or the hard timeout all fade it out over the hero — a visitor
+     is never trapped on this screen. -->
+<div class="intro-overlay" id="introOverlay">
+  <video class="intro-video" id="introVideo" muted playsinline preload="auto" data-poster="assets/dfe0cfd555fd.jpeg" data-src="assets/videos/v-8bdf85ef3653.mp4" aria-hidden="true" tabindex="-1"></video>
+  <button type="button" class="intro-skip" id="introSkip">Skip</button>
+</div>
+<script>
+(function(){
+  var overlay = document.getElementById('introOverlay');
+  var video = document.getElementById('introVideo');
+  var skip = document.getElementById('introSkip');
+  if (!overlay || !video || !skip) return;
+  if (!document.documentElement.classList.contains('intro-on')) {
+    overlay.parentNode.removeChild(overlay);
+    return;
+  }
+  try {
+    if (sessionStorage.getItem('portfolio-lang') === 'ar') skip.textContent = 'تخطي';
+  } catch (e) {}
+  var done = false;
+  var timers = [];
+  function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+  function dismiss(){
+    if (done) return;
+    done = true;
+    timers.forEach(clearTimeout);
+    document.removeEventListener('keydown', onKey);
+    try { video.pause(); } catch (e) {}
+    overlay.classList.add('intro-leaving');
+    /* Hero entrance waits for this, so the logo drawing and the
+       staggered hero text play as the overlay fades, exactly as
+       they do on a load without the intro. */
+    try { document.dispatchEvent(new Event('intro-done')); } catch (e) {}
+    setTimeout(function(){
+      document.documentElement.classList.remove('intro-on');
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    }, 700);
+  }
+  function onKey(e){ if (e.key === 'Escape') dismiss(); }
+  skip.addEventListener('click', dismiss);
+  document.addEventListener('keydown', onKey);
+  video.addEventListener('ended', dismiss);
+  video.addEventListener('error', dismiss);
+  /* Failsafes: if playback has not actually started within a few
+     seconds (slow network, blocked autoplay, missing file), fade
+     out rather than hold the visitor; and whatever happens, the
+     overlay is gone shortly after the video's own duration. */
+  var started = false;
+  video.addEventListener('playing', function(){ started = true; });
+  later(function(){ if (!started) dismiss(); }, 5000);
+  later(dismiss, 24500);
+  video.poster = video.getAttribute('data-poster');
+  video.src = video.getAttribute('data-src');
+  var playPromise = null;
+  try { playPromise = video.play(); } catch (e) { dismiss(); }
+  if (playPromise && playPromise.catch) playPromise.catch(function(){ dismiss(); });
+})();
+</script>
+
 <!-- Custom cursor — mint-teal circle; grows to "Enter" over project cards (fine pointers only, driven by JS) -->
 <div class="cursor-dot" id="cursorDot" aria-hidden="true"><span>Enter</span></div>
 
@@ -3751,7 +3876,8 @@
       setTimeout(function() { heroLogo.classList.add('entered'); }, 3100);
     }
   }
-  if (heroLogo && heroLogoImg) {
+  function startHeroLogoEntrance() {
+    if (!heroLogo || !heroLogoImg) return;
     if (reduceMotion) {
       heroLogo.classList.add('play');
     } else if (heroLogoImg.complete && heroLogoImg.naturalWidth > 0) {
@@ -3762,6 +3888,23 @@
       setTimeout(playLogo, 1800);
       window.addEventListener('load', playLogo);
     }
+  }
+  /* While the intro showreel covers the screen, hold the hero
+     entrance so the logo drawing + staggered text are seen as the
+     overlay fades, not spent unseen underneath it. The intro
+     script dispatches intro-done on skip/end/failure; the long
+     timeout is only a backstop so the hero can never stay hidden. */
+  if (document.documentElement.classList.contains('intro-on')) {
+    var heroEntranceStarted = false;
+    var startHeroOnce = function() {
+      if (heroEntranceStarted) return;
+      heroEntranceStarted = true;
+      startHeroLogoEntrance();
+    };
+    document.addEventListener('intro-done', startHeroOnce);
+    setTimeout(startHeroOnce, 26000);
+  } else {
+    startHeroLogoEntrance();
   }
   // Tap / click on the logo: replay the 3D spin once (touch has no
   // hover). The class toggle alone cannot restart the spin while the
@@ -5763,6 +5906,7 @@
     setFirstText($('.cta-explore'), S.ctaExplore);
     var availDotEl = $('.avail-dot');
     if (availDotEl && S.availBadge){ availDotEl.setAttribute('title', S.availBadge); availDotEl.setAttribute('aria-label', S.availBadge); }
+    setText($('#introSkip'), ar ? 'تخطي' : 'Skip');
     setText($('.wa-hero-text'), S.waHero);
     var waHeroEl = $('.btn-hero-wa');
     if (waHeroEl && S.waHero) waHeroEl.setAttribute('aria-label', S.waHero);
