@@ -23,15 +23,19 @@ document.documentElement.classList.add('js-reveal');
    session only, never for direct section/project links (shared
    links open straight to their content), never with reduced
    motion. The overlay markup + player script sit at the top of
-   <body>; this only stamps the class the CSS keys on. */
+   <body>; this only stamps the class the CSS keys on. The key is
+   versioned (v2): the first cut could be dismissed before the
+   video ever started on a phone, yet the key was already stamped,
+   so that session never saw the intro again — bumping the key
+   lets those sessions see the fixed autoplay intro once more. */
 (function(){
   try {
     var params = new URLSearchParams(window.location.search);
     if (params.get('section') || params.get('project')) return;
     if (window.location.hash && window.location.hash !== '#top') return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (sessionStorage.getItem('portfolio-intro-seen')) return;
-    sessionStorage.setItem('portfolio-intro-seen', '1');
+    if (sessionStorage.getItem('portfolio-intro-seen-v2')) return;
+    sessionStorage.setItem('portfolio-intro-seen-v2', '1');
     document.documentElement.classList.add('intro-on');
   } catch (e) {}
 })();
@@ -127,6 +131,28 @@ document.documentElement.classList.add('js-reveal');
   .intro-skip:hover{background:rgba(30,138,115,.28)}
   .intro-skip:active{transform:scale(.97)}
   .intro-skip:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  /* Fallback play disc — only ever revealed if autoplay has not
+     started after a couple of seconds (e.g. iOS Low Power Mode or
+     a data-saver setting blocking muted autoplay); when autoplay
+     works, as it should, this never appears. One tap then plays
+     the video in place over its poster. */
+  .intro-play{
+    position:absolute;z-index:2;left:50%;top:50%;
+    transform:translate(-50%,-50%);
+    width:78px;height:78px;min-height:78px;border-radius:50%;cursor:pointer;
+    border:1.5px solid var(--teal-bright);color:#eafff8;
+    background:rgba(4,17,15,.55);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:26px;line-height:1;padding:0 0 0 5px;
+    animation:introPlayPulse 1.8s ease-in-out infinite;
+  }
+  .intro-play[hidden]{display:none}
+  .intro-play:hover{background:rgba(30,138,115,.32)}
+  .intro-play:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px}
+  @keyframes introPlayPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(33,150,127,.45)}
+    50%{box-shadow:0 0 0 16px rgba(33,150,127,0)}
+  }
 
   /* ---------- Header ---------- */
   header{
@@ -2670,16 +2696,21 @@ document.documentElement.classList.add('js-reveal');
 </head>
 <body>
 
-<!-- INTRO SHOWREEL — plays first thing on the first load of a
+<!-- INTRO SHOWREEL — autoplays first thing on the first load of a
      session (the head gate stamps html.intro-on; without it this
-     stays display:none and the video file is never fetched, since
-     the src is only set by the script below when the intro runs).
-     Muted + playsinline so it autoplays everywhere; the file has
-     no audio track. Skip, the video ending, a load/play failure,
-     or the hard timeout all fade it out over the hero — a visitor
-     is never trapped on this screen. -->
+     stays display:none and the script below removes it at once,
+     aborting any fetch). Everything autoplay needs is in the
+     markup itself — autoplay + muted + playsinline +
+     webkit-playsinline + src + poster + preload="auto" — so the
+     browser can start the video at first paint without waiting
+     for any site JS; the file has no audio track. The script
+     below only reinforces that (muted/defaultMuted properties,
+     play() retries) and handles Skip / ending / failsafes, all
+     of which fade the overlay out over the hero — a visitor is
+     never trapped on this screen. -->
 <div class="intro-overlay" id="introOverlay">
-  <video class="intro-video" id="introVideo" muted playsinline preload="auto" data-poster="assets/dfe0cfd555fd.jpeg" data-src="assets/videos/v-8bdf85ef3653.mp4" aria-hidden="true" tabindex="-1"></video>
+  <video class="intro-video" id="introVideo" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/dfe0cfd555fd.jpeg" src="assets/videos/v-8bdf85ef3653.mp4" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  <button type="button" class="intro-play" id="introPlay" aria-label="Play" hidden><span aria-hidden="true">▶</span></button>
   <button type="button" class="intro-skip" id="introSkip">Skip</button>
 </div>
 <script>
@@ -2687,15 +2718,27 @@ document.documentElement.classList.add('js-reveal');
   var overlay = document.getElementById('introOverlay');
   var video = document.getElementById('introVideo');
   var skip = document.getElementById('introSkip');
+  var playBtn = document.getElementById('introPlay');
   if (!overlay || !video || !skip) return;
   if (!document.documentElement.classList.contains('intro-on')) {
+    /* No intro this load (repeat session, direct link, reduced
+       motion): stop the markup-autoplay fetch before it costs
+       anything and take the overlay out of the page. */
+    try { video.pause(); } catch (e) {}
+    video.removeAttribute('autoplay');
+    video.removeAttribute('src');
+    try { video.load(); } catch (e) {}
     overlay.parentNode.removeChild(overlay);
     return;
   }
   try {
-    if (sessionStorage.getItem('portfolio-lang') === 'ar') skip.textContent = 'تخطي';
+    if (sessionStorage.getItem('portfolio-lang') === 'ar') {
+      skip.textContent = 'تخطي';
+      if (playBtn) playBtn.setAttribute('aria-label', 'تشغيل');
+    }
   } catch (e) {}
   var done = false;
+  var started = false;
   var timers = [];
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
   function dismiss(){
@@ -2718,20 +2761,76 @@ document.documentElement.classList.add('js-reveal');
   skip.addEventListener('click', dismiss);
   document.addEventListener('keydown', onKey);
   video.addEventListener('ended', dismiss);
-  video.addEventListener('error', dismiss);
-  /* Failsafes: if playback has not actually started within a few
-     seconds (slow network, blocked autoplay, missing file), fade
-     out rather than hold the visitor; and whatever happens, the
-     overlay is gone shortly after the video's own duration. */
-  var started = false;
-  video.addEventListener('playing', function(){ started = true; });
-  later(function(){ if (!started) dismiss(); }, 5000);
-  later(dismiss, 24500);
-  video.poster = video.getAttribute('data-poster');
-  video.src = video.getAttribute('data-src');
-  var playPromise = null;
-  try { playPromise = video.play(); } catch (e) { dismiss(); }
-  if (playPromise && playPromise.catch) playPromise.catch(function(){ dismiss(); });
+  /* A load failure leaves the poster up briefly, then fades —
+     never a black screen, never an instant vanish. */
+  video.addEventListener('error', function(){ later(dismiss, 600); });
+
+  /* Autoplay, reinforced. The markup already asks the browser to
+     autoplay muted inline; here the muted properties are set in
+     JS as well (some mobile browsers only honour the property,
+     not the attribute, once JS touches the element) and play()
+     is retried instead of giving up: immediately, as data
+     arrives, when the page becomes visible, and on any tap on
+     the overlay. A rejected play() never dismisses the intro —
+     it schedules another muted attempt. Only the failsafe timer
+     below ends an intro that truly cannot start. */
+  var attempts = 0;
+  var retryTimer = null;
+  function scheduleRetry(){
+    if (done || started || retryTimer || attempts > 24) return;
+    retryTimer = setTimeout(function(){ retryTimer = null; tryPlay(); }, 350);
+  }
+  function tryPlay(){
+    if (done || started || !video.paused) return;
+    attempts++;
+    video.muted = true;
+    video.defaultMuted = true;
+    try { video.playsInline = true; } catch (e) {}
+    video.setAttribute('webkit-playsinline', '');
+    var p = null;
+    try { p = video.play(); } catch (e) { scheduleRetry(); return; }
+    if (p && p.catch) p.catch(scheduleRetry);
+  }
+  video.addEventListener('playing', function(){
+    if (started) return;
+    started = true;
+    if (playBtn) playBtn.hidden = true;
+    /* Whatever happens, the overlay leaves shortly after the
+       video's own remaining duration. */
+    var remaining = ((video.duration || 21.5) - video.currentTime + 2) * 1000;
+    later(dismiss, Math.max(remaining, 3000));
+  });
+  video.addEventListener('loadedmetadata', tryPlay);
+  video.addEventListener('loadeddata', tryPlay);
+  video.addEventListener('canplay', tryPlay);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tryPlay);
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden) tryPlay();
+  });
+  window.addEventListener('pageshow', tryPlay);
+  /* If the browser blocked autoplay outright (Low Power Mode,
+     data saver), a tap anywhere on the overlay — or on the play
+     disc revealed below — starts it inside that gesture. */
+  overlay.addEventListener('pointerdown', function(e){
+    if (e.target !== skip) tryPlay();
+  });
+  if (playBtn) playBtn.addEventListener('click', tryPlay);
+  tryPlay();
+
+  /* Failsafes: if playback still has not started after a couple
+     of seconds, reveal the play disc over the poster and keep
+     retrying; if it truly cannot start, fade out over the hero
+     rather than hold the visitor on a still poster. The absolute
+     cap bounds even a late start. */
+  later(function(){
+    if (!started && playBtn) playBtn.hidden = false;
+    tryPlay();
+  }, 2500);
+  later(tryPlay, 5000);
+  later(function(){ if (!started) dismiss(); }, 8000);
+  later(dismiss, 32000);
 })();
 </script>
 
@@ -3902,7 +4001,7 @@ document.documentElement.classList.add('js-reveal');
       startHeroLogoEntrance();
     };
     document.addEventListener('intro-done', startHeroOnce);
-    setTimeout(startHeroOnce, 26000);
+    setTimeout(startHeroOnce, 34000);
   } else {
     startHeroLogoEntrance();
   }
