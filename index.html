@@ -1600,6 +1600,20 @@ document.documentElement.classList.add('js-reveal');
   #projectView.is-samsonite .gallery-thumbs a img,
   #projectView.is-wego-campaign .gallery-thumbs button img,
   #projectView.is-wego-campaign .gallery-thumbs a img{object-fit:contain}
+  /* Logofolio — square logo sheets (one wide oval) shown complete,
+     no crop, in stage, grid and thumbnails. */
+  #projectView.is-logofolio .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+  #projectView.is-logofolio .pv-stage:not(.playing){min-height:0}
+  #projectView.is-logofolio .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh;object-fit:contain}
+  #projectView.is-logofolio .pv-grid{align-items:start}
+  #projectView.is-logofolio .pv-grid button img,
+  #projectView.is-logofolio .pv-grid a img{height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+  #projectView.is-logofolio .pv-grid button:hover img,
+  #projectView.is-logofolio .pv-grid a:hover img{transform:none}
+  #projectView.is-logofolio .gallery-thumbs button,
+  #projectView.is-logofolio .gallery-thumbs a{width:68px;height:68px}
+  #projectView.is-logofolio .gallery-thumbs button img,
+  #projectView.is-logofolio .gallery-thumbs a img{object-fit:contain}
   #projectView.is-think .pv-stage{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
   #projectView.is-think .pv-stage.playing{width:100%}
   #projectView.is-think .gallery-stage img{width:auto;height:auto;max-width:100%;max-height:86vh}
@@ -3462,6 +3476,28 @@ document.documentElement.classList.add('js-reveal');
         </div>
       </article>
 
+      <article class="work-card reveal" data-cat="logo" data-project="logofolio">
+        <div class="work-card-in">
+        <div class="work-media" style="--cover:url('assets/76b2f63d982d.webp')">
+          <img width="1600" height="1588" decoding="async" src="assets/76b2f63d982d.webp" alt="Logofolio — Juhayna Arabic logo" loading="lazy" />
+          <span class="badge">+14 media</span>
+          <button class="preview-btn" type="button">Preview Project <span aria-hidden="true">↗</span></button>
+          <button class="like-btn" type="button" data-like="logofolio" aria-pressed="false" aria-label="Like this project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="like-count">0</span></button>
+        <div class="work-head">
+          <p class="work-cat">Logo &amp; Typography</p>
+          <h3>Logofolio</h3>
+          <p class="work-tagline">Arabic logos for heritage brands, redrawn with respect for the original.</p>
+          <p class="work-meta" data-count="14">14 media • Logo &amp; Type</p>
+        </div>
+        </div>
+        <div class="work-expand"><div class="work-expand-inner"><div class="work-expand-pad">
+          <div class="work-tags"><span>Logo Design</span><span>Arabic Typography</span><span>Heritage Brands</span></div>
+          <p>A collection of Arabic logo designs and redesigns for well-known heritage brands — Juhayna, Omar Effendi, Cerameca Cleopatra, Tamimi Markets, Bait El-Shawerma, Groupi, Obour Land, El Arosa Tea, Misr for Spinning &amp; Weaving, Danube, Kriazi and Rashidi Elmizan. Each mark keeps the spirit and recognition of the original while redrawing its Arabic letterforms with cleaner structure, balanced proportions and a contemporary finish.</p>
+        </div></div></div>
+        <button class="work-toggle" type="button" aria-expanded="false" aria-label="Show details for Logofolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5l7 7 7-7"/></svg></button>
+        </div>
+      </article>
+
       <article class="work-card reveal" data-cat="logo" data-project="hibrayer">
         <div class="work-card-in">
         <div class="work-media" style="--cover:url('assets/d324a4d84a29.webp')">
@@ -4256,6 +4292,7 @@ document.documentElement.classList.add('js-reveal');
     kaizen:       ['assets/0d7f19f82d6e.webp', 'assets/a387e43d376c.webp'],
     bouklet: ['assets/7f830a8f9fea.webp', 'assets/b420c96e74de.webp', 'assets/bf84e2c4cfe1.webp', 'assets/9602413c7e27.webp'],
     skincare: ['assets/ba51b3eef10a.webp', 'assets/1d9730e705a9.webp', 'assets/12dc94dcf02b.webp', 'assets/5a8d2ae4606a.webp', 'assets/f4d09157e0cd.webp', 'assets/d64b5d58a47c.webp', 'assets/50bdf9ec6e86.webp'],
+    logofolio:    ['assets/76b2f63d982d.webp', 'assets/43d5d990a542.webp', 'assets/b24fac59c02e.webp', 'assets/4b94a2774f94.webp', 'assets/6975466e5078.webp', 'assets/bf8e18c4a779.webp', 'assets/cbb23103c97c.webp', 'assets/442d1448862e.webp', 'assets/a0a05d1c453f.webp', 'assets/3f452fa3dcbc.webp', 'assets/b3c93cecb474.webp', 'assets/ea7cece6a4c5.webp', 'assets/36224cc16dba.webp', 'assets/74985aa291b8.webp'],
     hibrayer: ['assets/fa1b5d3064c0.webp', 'assets/d324a4d84a29.webp', 'assets/0ad80c85ec2d.webp', 'assets/2dde45769c80.webp', 'assets/5446e19412ea.webp', 'assets/e9ab583ba58b.webp', 'assets/387f41299e9b.webp', 'assets/6ab6a8599ca7.webp', 'assets/833ce8da4aa3.webp', 'assets/632b018685eb.webp', 'assets/02d6aa00c213.webp'],
     hibrayer2025: ['assets/fe15275af052.webp', 'assets/31ec12b23e43.webp', 'assets/dd99becac35a.webp', 'assets/41fbd5671d1a.webp', 'assets/487adc0b86e0.webp', 'assets/12188e3544ed.webp', 'assets/b071fb5862f6.webp', 'assets/ac9ac182bdfe.webp', 'assets/a7fa3542b4e5.webp', 'assets/5ef6f3153c91.webp', 'assets/60499bdf2ccd.webp', 'assets/158d26c70161.webp', 'assets/222bccc014ca.webp', 'assets/0e69580fcb5e.webp', 'assets/2b5042a1e336.webp'],
     kaas:         ['assets/835a3ba16fe2.jpeg', 'assets/550c013dee81.webp', 'assets/48800aabda88.webp', 'assets/5c64f2a9edf3.webp', 'assets/6e644d016f05.webp', 'assets/0fe685f59e82.webp', 'assets/c67f5c7cb7c3.webp', 'assets/66197b522781.webp', 'assets/26b0310150bc.webp', 'assets/6ecc54fa333b.webp', 'assets/5b09d5b659c4.webp'],
@@ -5070,6 +5107,7 @@ document.documentElement.classList.add('js-reveal');
       pvView.classList.toggle('is-kaas', pvSlug === 'kaas');
       pvView.classList.toggle('is-guideline', pvSlug === 'guideline');
       pvView.classList.toggle('is-karka', pvSlug === 'karka');
+      pvView.classList.toggle('is-logofolio', pvSlug === 'logofolio');
       pvInPage = !!inPage;
       var pvTitle = pvCard.querySelector('h3') ? pvCard.querySelector('h3').textContent : pvSlug;
       document.title = pvTitle + ' — Dina Belall Higazy';
@@ -5253,7 +5291,7 @@ document.documentElement.classList.add('js-reveal');
     window.__pvSlug = null;
     updateSectionHeading();
     document.body.classList.remove('pv-mode');
-    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-wego-campaign'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-alk-company-profile'); pvView.classList.remove('is-cyberani-presentation'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); pvView.classList.remove('is-karka'); }
+    if (pvView) { pvView.hidden = true; pvView.classList.remove('is-solvia'); pvView.classList.remove('is-luppo'); pvView.classList.remove('is-canon'); pvView.classList.remove('is-samsonite'); pvView.classList.remove('is-wego-campaign'); pvView.classList.remove('is-think'); pvView.classList.remove('is-think-profile'); pvView.classList.remove('is-alk-company-profile'); pvView.classList.remove('is-cyberani-presentation'); pvView.classList.remove('is-kaas'); pvView.classList.remove('is-guideline'); pvView.classList.remove('is-karka'); pvView.classList.remove('is-logofolio'); }
     if (!fromPopstate) {
       try {
         history.replaceState(null, '', urlForSection(currentFilter) + '#work');
@@ -5806,6 +5844,7 @@ document.documentElement.classList.add('js-reveal');
     kaizen: { title:'كايزن', tags:['عرض تقديمي','علامة قهوة','تخطيط'], paras:['«كايزن كوفي» هي علامة قهوة مختصة تركّز على الجودة والتحسين المستمر في كل مرحلة — من المنشأ إلى الكوب. تقدّم تجربة قهوة راقية ودافئة دون أي تنازلات، مدعومة بحرفية خبيرة وحبوب مختارة بعناية.'] },
     bouklet: { title:'بوكليت', tags:['عرض تقديمي','توعية','تخطيط'], paras:['صمّمت هذا العرض التقديمي لتقديم رسالة توعية بسيطة وجذابة حول الأمن الرقمي. استخدمت ألوانًا دافئة وتكوينًا هادئًا مع عنصر بشري طبيعي لإظهار أن الأمن مهم في حياتنا اليومية، حتى في اللحظات العادية.'] },
     skincare: { title:'العناية بالبشرة', tags:['سوشيال ميديا','حملة','تجميل'], paras:['صمّمت هذه التصاميم الستة لتقديم روتين متكامل للعناية بالبشرة، من التنظيف والترطيب إلى التغذية العميقة، باستخدام أسلوب بصري ناعم ومتماسك يعكس إحساسًا بالفخامة والراحة. استُخدمت درجات دافئة وإضاءة لطيفة وعناصر انسيابية حول المنتجات لإبراز فوائد كل منتج وخلق تجربة بصرية جذابة ومتناغمة.'] },
+    logofolio: { title:'لوجوفوليو', tags:['تصميم شعارات','خط عربي','براندات تراثية'], paras:['مجموعة من تصميمات وإعادة تصميم شعارات عربية لبراندات تراثية معروفة — جهينة، عمر أفندي، سيراميكا كليوباترا، أسواق التميمي، بيت الشاورما، جروبي، عبور لاند، شاي العروسة، مصر للغزل والنسيج، الدانوب، كريازي ورشيدي الميزان. كل شعار يحافظ على روح الأصل وسهولة التعرف عليه، مع إعادة رسم حروفه العربية ببنية أنظف ونِسب متوازنة ولمسة عصرية.'] },
     hibrayer: { title:'حبراير ٢٠٢٦', tags:['خط عربي','حروف عربية','تكوين'], paras:['يستكشف المشروع الخط العربي الهجين، جامعًا بين أصالة الحروف العربية ولغة بصرية معاصرة. تُعامَل كل كلمة كتكوين بصري فريد، مصمّم ليعكس معناها من خلال الشكل والبنية والإيقاع. والنتيجة توازن ديناميكي بين التراث والتعبير العصري.'] },
     hibrayer2025: { title:'حبراير ٢٠٢٥', tags:['خط عربي','فن الخط','تكوين'], paras:['أُنجز هذا المشروع خلال شهر فبراير كجزء من ممارستي المستمرة للتصميم. كان الهدف استكشاف السرد البصري والتخطيطات النظيفة والتسلسل البصري القوي. ركّزت على موازنة الخط والألوان والتكوين لخلق تصميم واضح وجذاب.'] },
     kaas: { title:'كأس — هوية بصرية لمقهى قهوة', tags:['هوية بصرية','تصميم شعار','تغليف'], paras:['هوية بصرية متكاملة لمقهى «كأس» المتخصص في القهوة، مبنية حول كلمة «كأس» بالخط العربي الانسيابي. يجمع الشعار بين لوحة ألوان دافئة من الطيني والأخضر المزرق والذهبي، ونقشة معيّنات متكررة مستوحاة من الزخارف العربية، وتمتد الهوية عبر اللافتات والتغليف والأكواب والزي الموحد وديكور المقهى لتجربة قهوة دافئة ومرحّبة.'] },
@@ -5837,6 +5876,7 @@ document.documentElement.classList.add('js-reveal');
     kaizen: 'تحسين مستمر في كل مرحلة، من المنشأ إلى الكوب.',
     bouklet: 'مشاهد دافئة وهادئة تجعل الأمن الرقمي جزءًا من اليوم.',
     skincare: 'ست خطوات وطقس واحد ناعم — إضاءة دافئة وعناصر انسيابية.',
+    logofolio: 'شعارات عربية لبراندات تراثية، مرسومة باحترام للأصل.',
     hibrayer: 'كل كلمة تكوين بصري: المعنى مرسوم بالشكل والإيقاع.',
     hibrayer2025: 'فبراير من الحروف — تسلسل بصري ولون وسرد بالخط.',
     kaas: 'كلمة «كأس» بخط انسيابي ونقشة معيّنات في كل مكان.',
