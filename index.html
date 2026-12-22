@@ -24,18 +24,18 @@ document.documentElement.classList.add('js-reveal');
    links open straight to their content), never with reduced
    motion. The overlay markup + player script sit at the top of
    <body>; this only stamps the class the CSS keys on. The key is
-   versioned (v5): the v11 cut shows one image per project with
-   no titles or added text over the same flowing-waves background
-   as the page, so bumping the key lets earlier sessions see the
-   new intro once more. */
+   versioned: the v12 cut is the same flowing outline + shine
+   intro re-encoded smaller (1024×576, faststart) so it starts
+   without delay, and bumping the key lets earlier sessions see
+   the new intro once more. */
 (function(){
   try {
     var params = new URLSearchParams(window.location.search);
     if (params.get('section') || params.get('project')) return;
     if (window.location.hash && window.location.hash !== '#top') return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (sessionStorage.getItem('portfolio-intro-seen-v9')) return;
-    sessionStorage.setItem('portfolio-intro-seen-v9', '1');
+    if (sessionStorage.getItem('portfolio-intro-seen-v12')) return;
+    sessionStorage.setItem('portfolio-intro-seen-v12', '1');
     document.documentElement.classList.add('intro-on');
   } catch (e) {}
 })();
@@ -2765,7 +2765,7 @@ document.documentElement.classList.add('js-reveal');
      of which fade the overlay out over the hero — a visitor is
      never trapped on this screen. -->
 <div class="intro-overlay" id="introOverlay">
-  <video class="intro-video" id="introVideo" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/8bfff8191e7b.jpeg" src="assets/videos/v-69b9f68ff93c.mp4" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+  <video class="intro-video" id="introVideo" autoplay muted playsinline webkit-playsinline preload="auto" poster="assets/b3a282c732f0.jpeg" src="assets/videos/v-e9efee1ca336.mp4" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
   <button type="button" class="intro-play" id="introPlay" aria-label="Play" hidden><span aria-hidden="true">▶</span></button>
   <button type="button" class="intro-skip" id="introSkip">Skip</button>
 </div>
